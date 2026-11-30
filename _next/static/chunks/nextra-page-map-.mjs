@@ -169,7 +169,7 @@ export const pageMap = [{
     name: "use-multi-site-metafox-mobile-apps",
     route: "/build-mobile-apps/use-multi-site-metafox-mobile-apps",
     frontMatter: {
-      "title": "Use multi-site MetaFox Mobile apps"
+      "title": "Use multi-site phpFox Mobile apps"
     }
   }]
 }, {
