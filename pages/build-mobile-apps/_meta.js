@@ -1,5 +1,5 @@
 export default {
-  "use-multi-site-metafox-mobile-apps": "Use multi-site MetaFox Mobile apps",
+  "use-multi-site-metafox-mobile-apps": "Use multi-site phpFox Mobile apps",
   "premium-mobile-build-process": "Premium Mobile Build Process",
   "accounts-and-mobile-assets-to-build-mobile-apps": "Accounts and mobile assets to build mobile apps",
   "build-android-app-with-mobile-source-code": "Build Android app with Mobile source code",
