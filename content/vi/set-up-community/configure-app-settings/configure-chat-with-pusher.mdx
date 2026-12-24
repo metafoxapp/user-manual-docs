@@ -1,0 +1,31 @@
+---
+title: Cấu hình chat với Pusher
+---
+
+# Cấu hình chat với Pusher
+
+Bài viết này hướng dẫn từng bước cấu hình ứng dụng Chat.
+
+Ứng dụng Chat dùng Pusher ([https://pusher.com/](https://pusher.com/)) để đẩy tin nhắn theo thời gian thực. Giả sử bạn đã đăng ký tài khoản Pusher và chọn gói Pusher phù hợp. Bây giờ hãy đăng nhập vào tài khoản Pusher và tạo một ứng dụng **Channel**.
+
+Trong biểu mẫu **Create your Channels app**, điền **Name of your app** và chọn **Select Cluster**.
+
+Bạn nên chọn cluster gần với người dùng mục tiêu để có hiệu năng tốt nhất.
+
+![Screen Shot 2023-04-10 at 14.45.27.png](/images/Screen%20Shot%202023-04-10%20at%2014.45.27.png)
+
+Sau khi tạo ứng dụng, vào trang chi tiết ứng dụng > **App Keys** để lấy các khoá Pusher.
+
+![Screen Shot 2023-04-10 at 14.45.27.png](/images/Screen%20Shot%202023-04-10%20at%2014.45.27.png)
+
+Bây giờ, vào Trang quản trị của trang MetaFox > **App Settings > Chat** (Cài đặt ứng dụng > Chat) để cấu hình Chat với Pusher.
+
+![Screen Shot 2023-04-10 at 15.10.14.png](/images/Screen%20Shot%202023-04-10%20at%2015.10.14.png)
+
+Cuối cùng, [xoá bộ nhớ đệm](/advanced-setups/configure-cache/clear-cache/) để áp dụng cấu hình Chat.
+
+Vậy là xong! Bạn đã hoàn tất cấu hình Chat với Pusher.
+
+LƯU Ý: Hãy đảm bảo các cron của MetaFox đã được cấu hình đúng để Chat hoạt động. Xem [hướng dẫn thiết lập cron](/getting-started/install-metafox/).
+
+Bây giờ bạn có thể ra giao diện người dùng để xem Chat hoạt động.

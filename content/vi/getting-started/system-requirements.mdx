@@ -1,0 +1,74 @@
+---
+title: Yêu cầu hệ thống
+---
+
+# Yêu cầu hệ thống
+
+Bài viết này trình bày chi tiết các khuyến nghị tiêu chuẩn về máy chủ để chạy MetaFox.
+
+### Cấu hình máy chủ tối thiểu
+
+-   CPU: 1 nhân (2 GHz)
+-   RAM: 2GB
+-   Ổ đĩa: SSD
+
+MetaFox có thể được cài đặt bằng **Docker** hoặc trên **dịch vụ hosting thông thường**. Dưới đây là yêu cầu cụ thể cho từng cách cài đặt.
+
+### Cài đặt bằng Docker
+
+Đây là cách cài đặt dễ nhất và được khuyến nghị cho MetaFox, vì có thể cài nhanh và chạy ổn định trên các máy chủ hoặc cloud hosting hỗ trợ ứng dụng [Docker](https://www.docker.com/). Bạn có thể cân nhắc các loại hosting sau cho trang MetaFox:
+
+-   ***Máy chủ riêng (dedicated server)***: Bạn có quyền root để thiết lập môi trường Docker và cài đặt MetaFox nhanh chóng, dễ dàng.
+-   ***VPS / Cloud Hosting***: Tài khoản SSH của bạn cần có quyền chạy ứng dụng Docker.
+-   ***Nền tảng hosting cho Docker***: Có nhiều nền tảng cung cấp hạ tầng và dịch vụ mạnh mẽ, tin cậy cho ứng dụng Docker như Amazon ECS, Digital Ocean, Google Cloud Run, v.v.
+
+### Cài đặt thông thường trên hosting dùng LAMP hoặc LEMP
+
+Các gói hosting thường hỗ trợ sẵn một **bộ công nghệ phần mềm** để chạy website, chẳng hạn LAMP hoặc LEMP. MetaFox cũng có thể cài đặt trên các máy chủ hoặc web hosting như vậy nếu đáp ứng các yêu cầu sau:
+
+-   ***Hệ điều hành máy chủ***: Linux
+-   ***Web server***: Apache hoặc (Nginx + PHP-FPM)
+    -   Nếu dùng Apache, bắt buộc phải có mod\_rewrite
+-   ***Cơ sở dữ liệu***: Postgres (13.0 trở lên), MySQL (8.0 trở lên), MariaDB (10.6 trở lên)
+    -   Khuyến nghị dùng Postgres
+-   ***PHP***: PHP 8.2 trở lên
+    -   *PHP 8.4 vừa được phát hành và sẽ sớm được MetaFox hỗ trợ đầy đủ.*
+-   **Tham số PHP**:
+    -   *disable\_function* không được chứa:
+        -   exec
+        -   shell\_exec
+        -   proc\_open
+        -   proc\_close
+    -   *memory\_limit*: tối thiểu 256MB
+-   ***PHP Extension***:
+    -   *Bắt buộc*:
+        -   **mysqlnd** (nd\_pdo\_mysql) (khuyến nghị) hoặc MySQLi: nếu dùng MySQL
+        -   pgsql: nếu dùng Postgres
+        -   gd
+        -   cURL
+        -   zip
+        -   mbstring
+        -   xml
+        -   dom
+        -   json
+        -   bcmath
+        -   ctype
+        -   openssl
+        -   pcntl
+        -   pcre
+        -   fileinfo
+        -   tokenizer
+        -   exif
+        -   sodium
+        -   intl
+        -   socket
+    -   *Tuỳ chọn*:
+        -   imagick
+        -   redis
+        -   apcu
+        -   opcache
+-   ***Yêu cầu bổ sung cho [ứng dụng Video](https://store.phpfox.com/product/1819/videos):***
+
+    -   Nếu muốn cho phép người dùng ***tải video lên từ máy tính***, máy chủ của bạn phải encode/transcode được video để hiển thị đúng trên website. Vì vậy cần cài [FFMPEG](https://www.ffmpeg.org/) trên máy chủ. Lưu ý rằng **encode/transcode video là tác vụ tốn nhiều CPU** và có thể chạy lâu, bạn chỉ nên cài trên môi trường riêng như dedicated server. Nếu dùng Shared Hosting hoặc VPS / Cloud Hosting, hãy hỏi nhà cung cấp hosting xem họ có cho phép tác vụ encode này không.
+
+Nếu không chắc máy chủ của mình có đáp ứng yêu cầu hay không, hãy liên hệ nhà cung cấp hosting và gửi cho họ trang này.

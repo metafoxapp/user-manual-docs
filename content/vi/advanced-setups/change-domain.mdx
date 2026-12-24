@@ -1,0 +1,57 @@
+---
+title: Đổi tên miền
+---
+
+# Đổi tên miền
+
+Bài viết này hướng dẫn bạn đổi tên miền của trang MetaFox. Giả sử trang MetaFox đã được cài đặt thành công tại URL ***https://olddomain.com***, và bạn muốn đổi sang ***https://newdomain.com***.
+
+Bạn nên cập nhật tên miền của giấy phép trong Khu vực khách hàng trước khi đổi tên miền trên trang MetaFox.
+
+### Cấu hình tên miền mới trên máy chủ
+
+Giả sử bạn đã mua tên miền mới từ nhà cung cấp tên miền. Bạn cần đảm bảo tên miền mới (newdomain.com) đã được thiết lập đúng như sau:
+
+-   DNS của tên miền mới trỏ về máy chủ hiện tại
+-   Tên miền mới đã được thiết lập trên máy chủ web (Apache hoặc Nginx)
+-   Thiết lập SSL cho tên miền mới trên máy chủ (không bắt buộc)
+
+Nếu không biết cách thiết lập tên miền mới trên máy chủ, bạn có thể nhờ nhà cung cấp hosting hỗ trợ.
+
+### Cập nhật file .env
+
+File ***.env*** được tạo tự động trong thư mục webroot khi cài đặt trang MetaFox. File này chứa nhiều cấu hình quan trọng về cơ sở dữ liệu và URL của trang.
+
+Để mở và cập nhật file này với tên miền mới, bạn cần thông tin đăng nhập FTP từ nhà cung cấp hosting, hoặc dùng Trình quản lý file của công cụ quản lý máy chủ (như cPanel, Plesk).
+
+Khi đã truy cập được máy chủ, vào thư mục webroot (ví dụ public\_html) và sửa file ***.env***. Bạn sẽ thấy nội dung tương tự như sau:
+
+```bash
+APP_ENV="production"
+APP_DEBUG=false
+APP_URL="https://olddomain.com"
+MFOX_LICENSE_ID="7dc6f977bf1836xxxxxxxxx"
+MFOX_LICENSE_KEY="9a0506e57c0335xxxxxxxxx"
+MFOX_DAT_DRIVER="pgsql"
+MFOX_DAT_HOST="localhost"
+MFOX_DAT_PORT=5432
+MFOX_DAT_DBNAME="metafoxdb"
+MFOX_DAT_USR="metafox"
+MFOX_DAT_PW="wLcktnCxxxxxxxxxx"
+# Other configurations
+.....
+```
+
+Tìm cấu hình **APP\_URL** và cập nhật sang tên miền mới như sau:
+
+```bash
+APP_URL="https://newdomain.com"
+```
+
+Sau đó lưu file .env.
+
+### Xoá bộ nhớ đệm và build lại frontend trong Trang quản trị
+
+Đăng nhập vào Trang quản trị để [xoá bộ nhớ đệm](/advanced-setups/configure-cache/clear-cache/) và [build lại frontend](/set-up-community/configure-appearances-layout-and-themes/rebuild-web-frontend/).
+
+Chúc mừng. Bạn đã hoàn tất việc đổi tên miền. Bây giờ bạn có thể kiểm tra trang với tên miền mới.

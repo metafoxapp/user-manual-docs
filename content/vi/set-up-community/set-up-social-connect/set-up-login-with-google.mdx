@@ -1,0 +1,45 @@
+---
+title: Thiết lập đăng nhập bằng Google
+---
+
+# Thiết lập đăng nhập bằng Google
+
+Tính năng "Đăng nhập bằng Google" giúp người dùng truy cập nền tảng của bạn thuận tiện bằng tài khoản Google. Để bật tính năng này, bạn cần lấy Client ID và Client Secret từ Google API Console. Bài viết này hướng dẫn chi tiết từng bước.
+
+**Tạo dự án trên Google API Console**
+
+Đăng nhập vào [Google API Console](https://console.developers.google.com/) bằng tài khoản Google. Sau đó tạo và chọn dự án mới.
+
+![Screenshot 2023-08-31 at 09.54.41.png](/images/Screenshot%202023-08-31%20at%2009.54.41.png)
+
+**Tạo thông tin xác thực (Credentials)**
+
+Vào "Credentials" ở thanh bên. Nhấn nút "Create Credentials" và chọn "OAuth client ID".
+
+![Screenshot 2023-08-31 at 09.59.10.png](/images/Screenshot%202023-08-31%20at%2009.59.10.png)
+
+Chọn "Web application" làm loại ứng dụng.
+
+Cấu hình **Authorized Redirect URIs** và **Authorized JavaScript Origins**: nhập các URI chuyển hướng mà người dùng sẽ được đưa tới sau khi cấp quyền. Thường đây là URL của trang MetaFox như ảnh, nhưng với tên miền của bạn.
+
+![Screenshot 2023-08-31 at 10.02.49.png](/images/Screenshot%202023-08-31%20at%2010.02.49.png)
+
+![Screenshot 2024-05-30 at 11.10.56.png](/images/Screenshot%202024-05-30%20at%2011.10.56.png)
+
+**Lấy Client ID và Client Secret**
+
+Trong "Credentials", bạn sẽ thấy danh sách thông tin xác thực. Tìm OAuth client ID vừa tạo và nhấn vào. Tại đây bạn sẽ thấy Client ID và Client Secret.
+
+![Screenshot 2023-08-31 at 10.05.25.png](/images/Screenshot%202023-08-31%20at%2010.05.25.png)
+
+Đây là thông tin cần thiết để tích hợp tính năng "Đăng nhập bằng Google".
+
+**Điền Client ID và Client Secret trên trang MetaFox**
+
+Đăng nhập vào Trang quản trị của trang MetaFox. Vào **App Settings** > **Social Connect** (Cài đặt ứng dụng > Đăng nhập mạng xã hội). Chọn menu **Google** ở phía trên và điền Client ID, Client Secret đã lấy.
+
+Đừng quên đánh dấu ô **Enable Google Login** (Bật đăng nhập bằng Google).
+
+![Screenshot 2023-08-31 at 09.45.01.png](/images/Screenshot%202023-08-31%20at%2009.45.01.png)
+
+Chúc mừng! Bạn đã thiết lập xong Đăng nhập bằng Google. Nút đăng nhập Google sẽ hiển thị trên biểu mẫu Đăng nhập và Đăng ký.

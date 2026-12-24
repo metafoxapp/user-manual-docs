@@ -1,0 +1,68 @@
+---
+title: Benutzerdefinierte Felder hinzufügen und bearbeiten
+---
+
+# Benutzerdefinierte Felder hinzufügen und bearbeiten
+
+**Benutzerdefinierte Felder** (Custom Fields) im Benutzerprofil sind zusätzliche Datenfelder, mit denen du Informationen über die Standardattribute wie Benutzername, E-Mail-Adresse und Passwort hinaus speicherst. So kannst du bestimmte Informationen über Benutzer auf deiner MetaFox-Website erfassen, speichern und anzeigen. MetaFox enthält standardmäßig die benutzerdefinierte Gruppe "About" (Über mich) und einige Felder. Unten siehst du, wie benutzerdefinierte Felder im Profil angezeigt werden.
+
+![Screenshot 2023-10-18 at 16.02.28.png](/images/Screenshot%202023-10-18%20at%2016.02.28.png)
+
+In diesem Artikel zeigen wir dir Schritt für Schritt, wie du neue benutzerdefinierte Gruppen und Felder erstellst. Als Beispiel fügen wir die Gruppe "Working Info" (Berufliche Angaben) und darin das Feld "Company Name" (Firmenname) hinzu.
+
+## Neue benutzerdefinierte Gruppe hinzufügen
+
+Melde dich im AdminCP Dashboard (Adminbereich) an und gehe zu **Members** > **Custom Fields** > **Manage Custom Section** (Mitglieder > Benutzerdefinierte Felder > Benutzerdefinierte Abschnitte verwalten).
+
+Auf dieser Seite siehst du alle verfügbaren benutzerdefinierten Gruppen. Die Abschnitte **About** und **Basic Information** (Basisinformationen) sind standardmäßig vorhanden.
+
+![Screenshot 2024-12-03 at 09.27.22.png](/images/Screenshot%202024-12-03%20at%2009.27.22.png)
+
+Klicke in der oberen Menüleiste auf **Add Section** (Abschnitt hinzufügen) und fülle das Formular wie unten mit den Angaben zur neuen Gruppe aus.
+
+![Screenshot 2024-12-03 at 09.31.54.png](/images/Screenshot%202024-12-03%20at%2009.31.54.png)
+
+Klicke dann auf **Create** (Erstellen). Die aktive benutzerdefinierte Gruppe "working" ist jetzt angelegt.
+
+![Screenshot 2024-12-03 at 09.32.54.png](/images/Screenshot%202024-12-03%20at%2009.32.54.png)
+
+## Benutzerdefinierte Felder zum Abschnitt hinzufügen
+
+Jetzt fügen wir das Feld "Company Name" zur im vorherigen Schritt erstellten Gruppe "Working Info" hinzu.
+
+Gehe zur Seite **AdminCP** > **Members** > **Custom Fields** > **Add Custom Field** (Benutzerdefiniertes Feld hinzufügen) und fülle das Formular wie im Screenshot unten aus.
+
+![Screenshot 2023-10-18 at 16.26.36.png](/images/Screenshot%202023-10-18%20at%2016.26.36.png)
+
+Für `Editing Component` (Eingabekomponente) gibt es viele Optionen wie Radios, Checkbox, TextArea usw. In diesem Beispiel wählen wir Text zur freien Eingabe.
+
+Fülle die weiteren Pflichtfelder aus:
+   - **Name**: der Name des Feldes.
+   - **Label** (Beschriftung): die Beschriftung, die Benutzer sehen. Bei Bedarf kannst du sie in mehreren Sprachen angeben.
+   - **Type** (Typ): der Feldtyp (z. B. Text, Dropdown usw.).
+   - **Section** (Abschnitt): der Abschnitt, in dem das Feld angezeigt wird (z. B. About, Working Info usw.).
+   - **Applicable Roles** (Gültige Rollen): die Benutzerrollen, für die das Feld gilt.
+   - **Viewable Roles** (Sichtbar für Rollen): die Benutzerrollen, die das Feld sehen dürfen.
+   - **Active** (Aktiv): aktiviert oder deaktiviert das Feld.
+   - **Registration** (Registrierung): aktivieren, wenn das Feld bei der Registrierung erscheinen soll.
+   - **Include in Search** (In Suche einbeziehen): aktivieren, wenn das Feld in den Suchkriterien erscheinen soll.
+   - **Is required** (Pflichtfeld): aktivieren, um das Feld verpflichtend zu machen.
+
+Klicke nach dem Ausfüllen auf **Create**.
+
+Glückwunsch! Du hast ein benutzerdefiniertes Feld zum Benutzerprofil hinzugefügt. Benutzer können es beim Bearbeiten ihres Profils ausfüllen. Das neue Feld erscheint jetzt im Tab **About** der Profilseite.
+
+![Screenshot 2023-10-18 at 16.29.17.png](/images/Screenshot%202023-10-18%20at%2016.29.17.png)
+
+## Phrasen benutzerdefinierter Felder übersetzen
+
+Wenn deine MetaFox-Website mehrere Sprachen unterstützt, kannst du die Phrasen des neuen Feldes ganz einfach übersetzen.
+
+Gehe zu **AdminCP** > **Localization** > **Phrases** (Adminbereich > Lokalisierung > Phrasen). Die Übersetzungsschlüssel für Beschriftung und Beschreibung des Feldes "companyname" lauten:
+
+-   profile::phrase.companyname\_description
+-   profile::phrase.companyname\_label
+
+Füge diese Schlüssel mit ihren Phrasen zu den unterstützten Sprachen hinzu. Klicke dann auf **Save Changes** (Änderungen speichern).
+
+[Leere jetzt den Website-Cache](/advanced-setups/configure-cache/clear-cache/) und lade die Profilseite(n) in dieser Sprache neu: Beschriftung und Beschreibung des Feldes erscheinen übersetzt.

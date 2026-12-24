@@ -1,0 +1,61 @@
+---
+title: Configurar compras no app
+---
+
+# Configurar compras no app
+
+Neste artigo, você vai aprender a configurar as compras no app (in-app purchases) da sua plataforma phpFox V5. As compras no app permitem que os usuários comprem assinaturas diretamente no aplicativo. Configurando-as corretamente, você oferece uma experiência de compra fluida e gera receita para a comunidade.
+
+Para configurar as compras no app, primeiro instale o aplicativo In-App Purchases da phpFox App Store.
+
+## Configurar o aplicativo In-App Purchases
+
+1. Entre no AdminCP (Painel de administração) com uma conta de administrador.
+2. Vá para **Apps** > **App Settings** > **In-App Purchases** > **Settings** (Aplicativos > Configurações de aplicativos > Compras no app > Configurações).
+3. Nas configurações de In-App Purchases, você verá as opções de compras no app para os aplicativos iOS e Android.
+
+### Configurar compras no app para o aplicativo iOS
+
+#### Apple App Store Connect
+
+Você precisa ativar as notificações servidor a servidor (Server-to-Server Notifications) para que os pacotes de assinatura com renovação automática funcionem no aplicativo iOS. Veja [a documentação oficial da Apple](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/enter-server-urls-for-app-store-server-notifications) para mais detalhes.
+
+No Apple App Store Connect, adicione a seguinte URL no campo **Subscription Status URL**: https://[yourdomain.com]/api/v1/in-app-purchase/callback/ios
+
+Para gerar as chaves das compras no app, siga as instruções desta [documentação oficial da Apple](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/generate-keys-for-in-app-purchases/).
+
+#### Configurar as opções de iOS no AdminCP
+
+1. Entre no AdminCP com uma conta de administrador.
+2. Vá para **Apps** > **App Settings** > **In-App Purchases** > **Settings**.
+3. Nas configurações de In-App Purchases, você verá as opções para iOS:
+    - **Enable In-App Purchases for iOS** (Ativar compras no app para iOS): ativa ou desativa as compras no aplicativo iOS.
+    - **Apple App ID**: o Apple App ID, que conecta o aplicativo iOS ao sistema de compras no app.
+    - **Apple Issuer ID**: o Apple Issuer ID, usado na autenticação.
+    - **Apple Key ID**: o Apple Key ID, que permite a comunicação segura entre o aplicativo e os servidores da Apple.
+    - **Apple Private Key**: envie o arquivo da chave privada da Apple para concluir a configuração no iOS.
+    - **Apple Bundle ID**: o Apple Bundle ID, que identifica o aplicativo nas compras no app.
+
+### Configurar compras no app para o aplicativo Android
+
+#### Configurar compras no app no Google Play Console
+
+Para configurar as compras no app do aplicativo Android, configure os produtos no Google Play Console.
+
+Para suportar assinaturas recorrentes, configure as notificações do desenvolvedor em tempo real (Real-time developer notifications) no Google Cloud Console e no Google Play Console. Siga o passo a passo [deste link](https://developer.android.com/google/play/billing/getting-ready#configure-rtdn) para conceder as permissões e criar um novo "Topic" no Google Cloud Console (Pub/Sub).
+
+Também é preciso criar uma "Subscription" com tipo de entrega "Push" e adicionar https://your_domain_here/api/v1/in-app-purchase/callback/android em **Endpoint URL**.
+
+#### Configurar as opções de Android no AdminCP
+
+1. Entre no AdminCP com uma conta de administrador.
+2. Vá para **Apps** > **App Settings** > **In-App Purchases** > **Settings**.
+3. Nas configurações de In-App Purchases, você verá as opções para Android:
+    - **Enable In-App Purchases for Android** (Ativar compras no app para Android): ativa ou desativa as compras no aplicativo Android.
+    - **Google Package Name** (Nome do pacote no Google): o nome do pacote, que conecta o aplicativo Android ao sistema de compras no app.
+
+### Observação
+
+- Os aplicativos móveis (iOS e Android) precisam ser recompilados para ativar as compras no app.
+
+Pronto! Você configurou as compras no app da sua plataforma phpFox V5.

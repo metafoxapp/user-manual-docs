@@ -1,0 +1,62 @@
+---
+title: Installation auf einem LAMP-Server vorbereiten
+---
+
+# Installation auf einem LAMP-Server vorbereiten
+
+Angenommen, dein Server erfüllt bereits die [MetaFox-Systemanforderungen](/getting-started/system-requirements). In diesem Artikel zeigen wir dir die Vorbereitungsschritte für die Installation von MetaFox auf einem normalen Server mit LAMP-Stack (Apache2, PHP und MySQL):
+
+1.  MetaFox-Quellcode auf den Server hochladen
+2.  Passende Ordnerberechtigungen setzen
+3.  Datenbank und Datenbankbenutzer anlegen
+
+## MetaFox-Quellcode auf den Server hochladen
+
+Lade die ZIP-Datei der neuesten MetaFox-Version im [Kundenbereich](https://clients.phpfox.com/) herunter und entpacke sie lokal in den Ordner */path/to/metafox*.
+
+![Screen Shot 2023-02-12 at 23.23.11.png](/images/Screen%20Shot%202023-02-12%20at%2023.23.11.png)
+
+Entpacke dann die Datei ***/path/to/metafox/upload.zip***. Im Ordner **upload** siehst du folgende Struktur:
+
+![Screen Shot 2022-10-28 at 14.33.31.png](/images/Screen%20Shot%202022-10-28%20at%2014.33.31.png)
+
+Lade anschließend ALLE Ordner und Dateien aus dem Ordner **upload** in das Webroot-Verzeichnis des Webservers hoch. Meist heißt das Webroot-Verzeichnis **public\_html**.
+
+-   Wenn du nicht weißt, wo das Webroot-Verzeichnis liegt, frage deinen Hosting-Anbieter oder Systemadministrator.
+-   Um Probleme beim Hochladen zu vermeiden, empfehlen wir dringend, die Datei ***upload.zip*** auf den Server zu laden und dort direkt ins Webroot zu entpacken.
+
+Zur Vereinfachung nehmen wir ab hier an, dass das Webroot-Verzeichnis /home/metafox/public\_html ist.
+
+## .htaccess-Datei erstellen
+
+Nachdem du alle Dateien nach /home/metafox/public\_html entpackt hast, wechsle in /home/metafox/public\_html und kopiere den Inhalt von *htaccess.example* in die vorhandene Datei *.htaccess*.
+
+Falls keine .htaccess-Datei existiert, benenne einfach ***htaccess.example*** in ***.htaccess*** um.
+
+## Passende Ordnerberechtigungen setzen
+
+Erteile Schreibrechte für folgende Ordner:
+
+-   storage/\* (rekursiv)
+-   public/\* (rekursiv)
+-   bootstrap/cache/\* (rekursiv)
+-   config/\* (rekursiv)
+
+## Datenbank und Datenbankbenutzer anlegen
+
+Als Nächstes bereitest du Datenbankbenutzer und Datenbank für die MetaFox-Website vor. Dafür gibt es viele Wege. Hosting-Anbieter stellen meist Verwaltungstools wie cPanel, Plesk oder DirectAdmin bereit.
+
+-   [cPanel](https://support.cpanel.net/hc/en-us/articles/360057550753-How-to-create-a-database-and-database-user-in-cPanel)
+-   [Plesk](https://www.plesk.com/kb/support/how-to-create-a-database-in-plesk-2/)
+
+Nutzt dein Hosting ein anderes Tool, gibt es dort in der Regel eine ausführliche Anleitung. Wende dich an den Support deines Anbieters, wenn du nicht weißt, wie du eine Datenbank anlegst.
+
+Notiere dir nach diesem Schritt folgende Daten:
+
+-   Datenbank-Host (liegt die Datenbank auf demselben Server, ist der Host **localhost**)
+-   Datenbankname
+-   Datenbankbenutzer
+-   Passwort
+-   Port (Standard: 3306 für MySQL, 5432 für Postgres)
+
+Glückwunsch! Alle Vorbereitungen sind erledigt. Jetzt kannst du die Website installieren.

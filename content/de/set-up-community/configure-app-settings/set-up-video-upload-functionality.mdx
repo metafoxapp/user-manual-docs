@@ -1,0 +1,107 @@
+---
+title: Video-Upload einrichten
+---
+
+# Video-Upload einrichten
+
+Mit der Video-Upload-Funktion können Administratoren ihren Benutzern erlauben, Videos von ihrem eigenen Rechner hochzuladen.
+
+Für Flexibilität und Kompatibilität gibt es zwei Optionen zur Videoverarbeitung: **[FFMPEG](https://www.ffmpeg.org/)** und **[Mux](https://www.mux.com/)**. Diese Anleitung zeigt dir Schritt für Schritt, wie du sie einrichtest, damit Video-Uploads reibungslos funktionieren.
+
+## Video-Upload mit FFMPEG konfigurieren
+
+### FFMPEG auf dem Server installieren
+
+Manche Hosting-Anbieter stellen FFMPEG standardmäßig bereit. Frage deinen Anbieter nach dem FFMPEG-Pfad.
+
+Ist FFMPEG nicht vorhanden, installiere es auf deinem Server bzw. in deiner Hosting-Umgebung. Die neueste Version findest du auf der [offiziellen Website](https://www.ffmpeg.org/), oder du nutzt den Paketmanager deines Betriebssystems.
+
+Wenn du dich mit der Installation von FFMPEG nicht auskennst, wende dich an deinen Hosting-Anbieter oder Systemadministrator.
+
+### FFMPEG-Pfad konfigurieren
+
+Stelle nach der Installation sicher, dass das System den FFMPEG-Pfad kennt. Jetzt konfigurieren wir den FFMPEG-Dienst auf der MetaFox-Website.
+
+Melde dich als Administrator bei MetaFox an und gehe zu **AdminCP Dashboard** > **App Settings** > **Videos** (AdminCP-Dashboard > App-Einstellungen > Videos).
+
+Klicke in der oberen Leiste auf das Menü **Services** (Dienste) und dann wie im Screenshot auf **FFMPEG**.
+
+![Screenshot 2023-08-02 at 16.21.09.png](/images/Screenshot%202023-08-02%20at%2016.21.09.png)
+
+Trage in die 2 Einstellungen die korrekten Pfade zu FFMPEG und FFPROBE aus Schritt 1 ein. FFPROBE wird zusammen mit FFMPEG automatisch installiert.
+
+![Screenshot 2023-08-02 at 16.25.01.png](/images/Screenshot%202023-08-02%20at%2016.25.01.png)
+
+Speichere dann die Änderungen.
+
+Öffne über das obere Menü **Settings** (Einstellungen) die Einstellungen. Wähle den Dienst FFMPEG für Video-Uploads und speichere wie im Screenshot.
+
+![Screenshot 2023-08-02 at 16.28.20.png](/images/Screenshot%202023-08-02%20at%2016.28.20.png)
+
+Stelle sicher, dass [Cron](/getting-started/install-metafox/) eingerichtet ist, damit hochgeladene Videos verarbeitet werden.
+
+## Video-Upload mit der Mux-Integration konfigurieren
+
+### Mux-Konto erstellen und Mux einrichten
+
+Falls noch nicht geschehen, registriere dich unter [https://mux.com/](https://mux.com/) für ein Mux-Konto. Mux bietet leistungsstarke Videoverarbeitung, einschließlich adaptivem Streaming und Analysen.
+
+Nach der Registrierung richtest du Mux ein, um das Access Token (**Client ID** und **Client Secret**) und das Webhook Secret zu erhalten.
+
+**Access Token einrichten**
+
+Melde dich nach der Registrierung im Mux-Dashboard an.
+
+Öffne "Settings": Klicke im Mux-Dashboard auf "Settings", meist oben rechts auf der Seite.
+
+![Screenshot 2023-08-02 at 16.54.59.png](/images/Screenshot%202023-08-02%20at%2016.54.59.png)
+
+Wähle das Menü Access Tokens bzw. in "Settings" den Eintrag "Access Tokens". Hier verwaltest du deine API-Tokens.
+
+![Screenshot 2023-08-02 at 16.57.59.png](/images/Screenshot%202023-08-02%20at%2016.57.59.png)
+
+Klicke auf "Create New Token", um ein neues Access Token zu erzeugen. Gib dem Token einen aussagekräftigen Namen und lege die API-Berechtigungen wie unten fest. Klicke dann auf "Create".
+
+![Screenshot 2023-08-02 at 17.00.39.png](/images/Screenshot%202023-08-02%20at%2017.00.39.png)
+
+Kopiere das Access Token sofort und bewahre es sicher auf. Es wird benötigt, um Anfragen deiner MetaFox-Website an die Mux-API zu authentifizieren.
+
+**Mux-Webhook einrichten**
+
+Gehe im Mux-Dashboard zum Bereich "Settings".
+
+Wähle dort "Webhooks". Hier richtest du deine Webhooks ein und verwaltest sie.
+
+![Screenshot 2023-08-02 at 17.03.26.png](/images/Screenshot%202023-08-02%20at%2017.03.26.png)
+
+Klicke auf "Create New Webhook", um einen neuen Webhook anzulegen, und gib die benötigten Details an.
+
+Trage im Feld "URL to notify" die URL für die Webhook-Benachrichtigungen ein: ***https://yourdomain.com/api/v1/video/callback/mux***. Ersetze ***yourdomain.com*** durch die Domain deiner MetaFox-Website.
+
+![Screenshot 2023-08-02 at 17.12.38.png](/images/Screenshot%202023-08-02%20at%2017.12.38.png)
+
+Klicke nach der Konfiguration auf "Create Webhook".
+
+Klicke dann beim erstellten Webhook auf **Show Signing Secret** (Signing Secret anzeigen), um das Signing Secret zu sehen. Kopiere es und bewahre es für später auf.
+
+Dein Mux-Konto ist eingerichtet. Jetzt konfigurieren wir den Mux-Dienst auf deiner MetaFox-Website.
+
+### Mux-Dienst in MetaFox konfigurieren
+
+Gehe zu **AdminCP Dashboard** > **App Settings** > **Video** > **Services** und wähle den Eintrag **Mux Video**.
+
+![Screenshot 2023-08-02 at 16.43.46.png](/images/Screenshot%202023-08-02%20at%2016.43.46.png)
+
+Trage die Werte aus der Mux-Einrichtung in die Einstellungen ein und speichere die Änderungen.
+
+![Screenshot 2023-08-02 at 16.39.34.png](/images/Screenshot%202023-08-02%20at%2016.39.34.png)
+
+Öffne über das obere Menü den Bereich **Settings**. Wähle den Dienst Mux für Video-Uploads und speichere wie im Screenshot.
+
+![Screenshot 2023-08-02 at 16.47.07.png](/images/Screenshot%202023-08-02%20at%2016.47.07.png)
+
+Glückwunsch! Der Video-Upload mit FFMPEG oder Mux ist eingerichtet.
+
+Benutzer sehen jetzt beim Erstellen eines Videos die Upload-Option.
+
+![Screenshot 2023-08-02 at 16.31.00.png](/images/Screenshot%202023-08-02%20at%2016.31.00.png)

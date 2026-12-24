@@ -1,0 +1,100 @@
+---
+title: PHP-Einstellungen optimieren
+---
+
+# PHP-Einstellungen optimieren
+
+Einige PHP-Einstellungen solltest du optimieren, damit größere Dateien hochgeladen werden können, mehr gleichzeitige Verbindungen möglich sind usw., darunter:
+
+-   Ausführungszeit erhöhen
+    -   Der PHP-Parameter max\_execution\_time beträgt standardmäßig 30 Sekunden. Für phpFox-Websites werden 60 Sekunden empfohlen.
+-   Maximale Upload-Größe erhöhen
+    -   Die maximale Upload-Größe wird durch 2 PHP-Parameter begrenzt: post\_max\_size und upload\_max\_filesize. Standardmäßig sind das 2 MB für upload\_max\_filesize und 8 MB für post\_max\_size. Erhöhe beide auf passende Werte, besonders wenn deine phpFox-Website Video-Uploads erlaubt.
+
+Diese PHP-Einstellungen werden in der Regel auf dem Server vorgenommen. Wenn du dich NICHT mit Serververwaltung auskennst, wende dich am besten an deinen Hosting-Anbieter oder einen Techniker.
+
+In dieser Anleitung zeigen wir die Änderungen für Nginx- und Apache-Server.
+
+# Nginx-Server
+
+## Änderungen in der php.ini
+
+Unter CentOS: Die php.ini liegt unter */etc/php.ini*
+
+Unter Ubuntu: Die php.ini liegt unter */etc/php/8.1/fpm/php.ini* (8.1 ist die auf dem Server installierte PHP-Version)
+
+```ini
+max_execution_time = 3000
+post_max_size = 20M
+upload_max_filesize = 20M
+```
+
+*(Erhöht die PHP-Ausführungszeit auf 3000 Sekunden und die maximale Upload-Größe auf 20M)*
+
+## Änderungen in der Nginx-Konfiguration
+
+Füge in der Nginx-Konfigurationsdatei deiner Website die Zeile **fastcgi\_read\_timeout 3000;** wie folgt hinzu:
+
+```nginx
+location ~ \.php$ {
+     try_files $uri =404;
+     fastcgi_split_path_info ^(.+\.php)(/.+)$;
+     fastcgi_pass 127.0.0.1:9000;
+     fastcgi_index index.php;
+     fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+     include fastcgi_params;
+     fastcgi_read_timeout 3000;
+}
+```
+
+*(Erhöht das Request-Timeout auf 3000 Sekunden.)* Füge einfach die Zeile **fastcgi\_read\_timeout 3000;** hinzu und lass die übrigen Einstellungen unverändert.
+
+Standardmäßig liegt die Nginx-Konfiguration unter */etc/nginx/nginx.conf* (CentOS) oder */etc/nginx/sites-available/default* (Ubuntu).
+
+## Nginx und PHP neu laden
+
+Führe diese Befehle aus:
+
+```bash
+systemctl restart nginx
+
+#CentOS
+systemctl restart php-fpm
+
+#Ubuntu (which 8.1 is php version)
+systemctl restart php8.1-fpm
+```
+
+## Ergebnis prüfen
+
+Prüfe es in phpinfo:
+
+![check-result.png](/images/check-result.png)
+
+# Apache-Server
+
+## Änderungen in der php.ini
+
+Unter CentOS: Die php.ini liegt unter */etc/php.ini*
+
+Unter Ubuntu: Die php.ini liegt unter */etc/php/8.1/apache2/php.ini* (**8.1** ist die auf dem Server installierte PHP-Version)
+
+```ini
+max_execution_time = 3000
+post_max_size = 20M
+upload_max_filesize = 20M
+```
+
+*(Erhöht die PHP-Ausführungszeit auf 3000 Sekunden und die maximale Upload-Größe auf 20M)*
+
+## Apache neu laden
+
+Führe diese Befehle aus:
+
+```bash
+#CentOS
+systemctl restart httpd
+
+#Ubuntu
+systemctl restart apache2
+```

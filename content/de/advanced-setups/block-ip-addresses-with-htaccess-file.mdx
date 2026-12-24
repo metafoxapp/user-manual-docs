@@ -1,0 +1,70 @@
+---
+title: IP-Adressen mit der htaccess-Datei sperren
+---
+
+# IP-Adressen mit der htaccess-Datei sperren
+
+Das Sperren einer IP-Adresse in der `.htaccess`-Datei ist ein gängiger Weg, unerwünschten Traffic von deiner Website fernzuhalten. So sperrst du eine IP-Adresse mit der `.htaccess`-Datei:
+
+**Öffne die `.htaccess`-Datei**:
+
+Die Datei liegt meist im Stammverzeichnis deiner Website.
+
+Greife per FTP-Client, über den Dateimanager deines Hosting-Panels oder per SSH darauf zu.
+
+**Füge die Sperrregel hinzu**:
+
+Um eine bestimmte IP-Adresse zu sperren, füge folgende Zeilen am Anfang der `.htaccess`-Datei ein:
+
+```apache
+order allow,deny
+deny from 123.456.789.000
+allow from all
+```
+
+Ersetze `123.456.789.000` durch die IP-Adresse, die du sperren möchtest.
+
+Mehrere IP-Adressen sperrst du mit zusätzlichen **`deny from`**-Zeilen:
+
+```apache
+order allow,deny
+deny from 123.456.789.000
+deny from 111.222.333.444
+allow from all
+```
+
+**Speichere und lade die `.htaccess`-Datei hoch**:
+
+Speichere die Änderungen an der `.htaccess`-Datei.
+
+Wenn du FTP oder SSH verwendet hast, lade die geänderte Datei wieder auf den Server.
+
+**Teste die Konfiguration**:
+
+Prüfe, ob die IP-Adresse gesperrt ist, indem du die Website von dieser IP-Adresse aus aufrufst.
+
+Du kannst einen Proxy-Dienst nutzen oder jemanden mit dieser IP-Adresse bitten, es zu testen.
+
+### Weitere Hinweise
+
+**IP-Bereich sperren**: Um einen ganzen IP-Bereich zu sperren, nutze die CIDR-Notation oder eine teilweise IP-Angabe:
+
+```apache
+deny from 123.456.789.0/24
+```
+
+Oder:
+
+```apache
+deny from 123.456.789.
+```
+
+**Nach Hostname sperren**: Um nach Hostname zu sperren, verwende:
+
+```apache
+deny from .example.com
+```
+
+Sei vorsichtig beim Bearbeiten der `.htaccess`-Datei: Fehlerhafte Einstellungen können die Website lahmlegen oder andere Probleme verursachen. Lege vor jeder Änderung ein Backup der ursprünglichen `.htaccess` an.
+
+Mit diesen Schritten sperrst du bestimmte IP-Adressen zuverlässig per `.htaccess`-Datei von deiner Website aus.

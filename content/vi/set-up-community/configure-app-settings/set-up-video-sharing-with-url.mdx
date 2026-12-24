@@ -1,0 +1,41 @@
+---
+title: Thiết lập chia sẻ video bằng URL
+---
+
+# Thiết lập chia sẻ video bằng URL
+
+MetaFox hỗ trợ chia sẻ URL video từ nhiều nhà cung cấp phổ biến như YouTube, Facebook, Vimeo. Hướng dẫn này chỉ cách thiết lập chia sẻ video bằng URL.
+
+### YouTube
+
+Dưới đây là hướng dẫn từng bước để bật chia sẻ video YouTube trên MetaFox.
+
+Giả sử bạn đã [tạo dự án trên Google Cloud và lấy API key](/set-up-community/configure-general-and-site-settings/set-up-google-api-key/).
+
+Trong Google Cloud Console, vào **APIs & Services > Enable APIs & Services**, tìm và bật dịch vụ **YouTube Data API v3**.
+
+![Screenshot 2024-03-12 at 09.11.21.png](/images/Screenshot%202024-03-12%20at%2009.11.21.png)
+
+Bây giờ, vào Trang quản trị của trang MetaFox > **Settings** > **Service Keys** (Cài đặt > Khoá dịch vụ).
+
+Điền Google API key lấy ở bước trước vào cài đặt **Youtube Data API Key**. Nhấn nút **Save Changes** (Lưu thay đổi) để áp dụng.
+
+![Screenshot 2024-03-12 at 09.15.32.png](/images/Screenshot%202024-03-12%20at%2009.15.32.png)
+
+### Video Facebook
+
+Phần này thiết lập chia sẻ video từ Facebook Videos.
+
+Giả sử bạn đã [tạo ứng dụng Facebook](/set-up-community/set-up-social-connect/set-up-facebook-login/) và lấy được **App ID** cùng **Secret Key**.
+
+Trong Facebook App Dashboard, vào **App Reviews** và gửi yêu cầu cho tính năng **OEmbed Read**. Làm theo hướng dẫn của Facebook để được duyệt quyền này.
+
+![Screenshot 2024-03-12 at 09.24.48.png](/images/Screenshot%202024-03-12%20at%2009.24.48.png)
+
+Bây giờ, vào Trang quản trị của trang MetaFox > **Settings** > **Service Keys**.
+
+Điền **Facebook App ID** và **Facebook App Secret** với thông tin lấy ở bước trước. Nhấn nút **Save Changes** để áp dụng.
+
+![Screenshot 2024-03-12 at 09.26.22.png](/images/Screenshot%202024-03-12%20at%2009.26.22.png)
+
+#### *Vậy là xong. Bạn đã thiết lập xong chia sẻ video và giờ có thể chia sẻ URL video của các nhà cung cấp này trên trang MetaFox.*

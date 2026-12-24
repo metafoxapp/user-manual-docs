@@ -1,0 +1,53 @@
+---
+title: Configurar o Sign in with Apple no app iOS
+---
+
+# Configurar o Sign in with Apple no app iOS
+
+Este artigo mostra como configurar o login com Apple no seu app iOS. A configuração tem 2 passos: gerar a Service Key no Apple Developer e configurar essa chave no site MetaFox.
+
+## Gerar a Service Key no Apple Developer
+
+Entre no Apple Developer e vá para **Certificates, Identifiers & Profiles** (Certificados, identificadores e perfis).
+
+![apple 1.png](/images/apple%201.png)
+
+Clique no botão **+** para registrar um novo identificador para o login com Apple. Na página de registro, escolha a opção **Service IDs**, como abaixo.
+
+![apple2.png](/images/apple2.png)
+
+Clique no botão **Continue** (Continuar) para ir ao próximo passo e preencher o Identifier e a Description.
+
+O Identifier deve ter como prefixo o Bundle ID do app. Por exemplo, se o seu app iOS tem o bundle ID *com.metafoxapp.mobile*, você pode usar o identificador *com.metafoxapp.mobile.apple1*, como abaixo.
+
+Depois clique no botão **Continue**.
+
+![apple3.png](/images/apple3.png)
+
+Nesta etapa, selecione a opção Sign in with Apple. Depois clique no botão **Configure** (Configurar) para configurar o App ID.
+
+![apple5.png](/images/apple5.png)
+
+Na tela **Configure Key** (Configurar chave), escolha o Bundle ID do seu app iOS, como abaixo. Depois clique no botão **Continue**.
+
+![apple4.png](/images/apple4.png)
+
+Clique no botão **Register** (Registrar) para concluir o registro.
+
+![apple6.png](/images/apple6.png)
+
+Baixe a chave e anote o Key ID para configurar no site MetaFox.
+
+![apple7.png](/images/apple7.png)
+
+Você registrou o identificador do Sign in with Apple no Apple Developer. Agora vamos configurar o Sign in with Apple no site MetaFox.
+
+## Configurar o site MetaFox
+
+Entre no site MetaFox como administrador e vá para **AdminCP > App Settings > Social Connect** (Painel de administração > Configurações de aplicativos > Login social). Depois escolha a aba **Apple** no topo.
+
+Configure as opções como abaixo e salve para concluir.
+
+![Screenshot 2023-05-30 at 16.54.50.png](/images/Screenshot%202023-05-30%20at%2016.54.50.png)
+
+Parabéns. Você concluiu a configuração do **Sign in with Apple** no seu app iOS.

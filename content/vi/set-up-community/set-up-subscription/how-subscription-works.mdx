@@ -1,0 +1,78 @@
+---
+title: Cách gói đăng ký hoạt động
+---
+
+# Cách gói đăng ký hoạt động
+
+Bài viết này giúp bạn hiểu các cài đặt chính ảnh hưởng tới gói đăng ký cũng như các tình huống sử dụng phổ biến.
+
+## Các cài đặt ảnh hưởng tới quy trình
+
+### Cài đặt trang
+
+Các cài đặt trang sau điều khiển cách quy trình gói đăng ký hoạt động:
+
+#### Default Downgraded User Role (Vai trò người dùng khi hạ cấp mặc định)
+
+Khi gói đăng ký hết hạn hoặc bị huỷ (bởi người dùng hoặc quản trị viên), nếu gói không cấu hình "Default Package For Canceled or Expired Subscription" (Gói mặc định khi gói đăng ký bị huỷ hoặc hết hạn), người dùng sẽ được gán lại vai trò này.
+
+#### Enable Subscription Packages (Bật gói đăng ký)
+
+Quản trị viên phải bật cài đặt này để dùng tính năng gói đăng ký.
+
+#### Is a Subscription required in Registration? (Bắt buộc chọn gói đăng ký khi đăng ký tài khoản?)
+
+Buộc người dùng chọn một gói khi tạo tài khoản. Nếu người dùng chọn gói trả phí, họ phải thanh toán hoá đơn hoặc chọn gói khác (miễn phí hoặc trả phí). Người dùng chỉ dùng được các tính năng của trang khi gói đăng ký đã được kích hoạt.
+
+#### Extra Days For Subscriptions Before They Expire Completely (Số ngày gia hạn thêm trước khi gói đăng ký hết hạn hoàn toàn)
+
+Số ngày cộng thêm vào hoá đơn trước khi bị đánh dấu là hết hạn.
+
+### Cài đặt gói
+
+Các cài đặt ở cấp gói sau điều khiển hành vi của từng gói đăng ký:
+
+#### User Role on Success (Vai trò người dùng khi thành công)
+
+Vai trò người dùng sẽ được gán khi gói đăng ký được kích hoạt.
+
+#### Packages that this package can be upgraded to (Gói có thể nâng cấp lên)
+
+Các gói người dùng sẽ thấy khi gói đăng ký hiện tại của họ đã được kích hoạt.
+
+#### Default Package For Canceled or Expired Subscription (Gói mặc định khi gói đăng ký bị huỷ hoặc hết hạn)
+
+Khi gói đăng ký của người dùng hết hạn hoặc bị huỷ (bởi người dùng hoặc quản trị viên), hệ thống sẽ kiểm tra cài đặt này trước để hạ cấp xuống gói này, nghĩa là tạo một gói đăng ký mới đã kích hoạt trên gói hạ cấp. Gói hạ cấp thường là gói miễn phí mặc định.
+
+#### Available For User Roles (Áp dụng cho vai trò người dùng)
+
+Các vai trò có thể thấy gói này.
+
+## Tình huống sử dụng phổ biến
+
+### Yêu cầu chọn gói khi đăng ký tài khoản
+
+Khi quản trị viên muốn người dùng chọn gói trong lúc tạo tài khoản:
+
+1. Bật cài đặt trang "Is a Subscription required in Registration?" (Bắt buộc chọn gói đăng ký khi đăng ký tài khoản?) tại:
+   - [AdminCP > App Settings > Subscription > Settings](https://your_domain/admincp/app/subscription/setting) (Trang quản trị > Cài đặt ứng dụng > Gói đăng ký > Cài đặt)
+
+2. Khi tạo gói, bạn cần:
+   - Bật cài đặt "Enable on Registration?" (Bật khi đăng ký tài khoản?)
+   - Chọn vai trò "Guest User" (Khách) để người chưa có tài khoản thấy được gói
+
+3. **Khuyến nghị**: Nếu bạn thiết lập gói miễn phí mặc định để người dùng dùng thử trước khi mua gói khác, bạn nên có một vai trò trung gian. Vai trò này sẽ là vai trò mặc định sau khi người dùng tạo tài khoản. Hãy cập nhật cài đặt "Role on Registration" (Vai trò khi đăng ký) bằng vai trò trung gian tại [https://your_domain/admincp/user/setting/registration](https://your_domain/admincp/user/setting/registration).
+
+   Cách thiết lập này tránh tình trạng bế tắc. Ví dụ:
+   - Cả gói miễn phí và gói trả phí đều có vai trò được xem là "Guest User"
+   - Gói miễn phí nâng tài khoản lên "Registered User" (Người dùng đã đăng ký)
+   - Gói trả phí nâng vai trò người dùng lên "VIP"
+   - Nếu người dùng chọn gói trả phí khi tạo tài khoản, họ sẽ không thấy gói miễn phí nữa vì vai trò được xem của gói miễn phí không gồm "Registered User"
+   - Điều này tạo ra bế tắc: họ không thể quay lại chọn gói miễn phí
+
+   Nếu có câu hỏi, hãy tạo ticket tại [https://clients.phpfox.com](https://clients.phpfox.com).
+
+## Tài liệu liên quan
+
+- [Tạo gói đăng ký](/set-up-community/set-up-subscription/create-subscription-packages/)
+- [Bật gói đăng ký khi đăng ký tài khoản](/set-up-community/set-up-subscription/enable-subscription-on-registration/)

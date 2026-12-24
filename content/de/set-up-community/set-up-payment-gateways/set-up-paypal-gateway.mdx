@@ -1,0 +1,67 @@
+---
+title: Paypal-Gateway einrichten
+---
+
+# Paypal-Gateway einrichten
+
+Diese Anleitung zeigt dir, wie du PayPal als Zahlungsmethode einbindest – für reibungslose und sichere Transaktionen.
+
+#### Voraussetzungen
+
+Du brauchst ein PayPal-Geschäftskonto (PayPal Business Account).
+
+## PayPal-Geschäftskonto erstellen
+
+#### Für ein PayPal-Geschäftskonto registrieren
+
+1.  Öffne die [PayPal-Website](https://www.paypal.com/).
+2.  Registriere dich mit deiner E-Mail-Adresse für ein PayPal-Geschäftskonto.
+3.  Folge den Anweisungen, um die nötigen Angaben zu machen und dein Konto zu verifizieren.
+
+Du musst den Verifizierungsprozess von PayPal durchlaufen. Dazu kann gehören, dein Bankkonto zu verknüpfen und deine Identität zu bestätigen.
+
+## Paypal Client ID und Client Secret abrufen
+
+PayPal-Integrationen authentifizieren API-Aufrufe mit einer Client ID und einem Client Secret:
+
+-   Die Client ID identifiziert eine App.
+-   Das Client Secret authentifiziert die Client ID. Bewahre es daher sicher auf.
+
+So erhältst du Client ID und Client Secret:
+
+1.  Wähle [Log in to Dashboard](https://developer.paypal.com/dashboard/) und melde dich an oder registriere dich.
+2.  Wähle **Apps & Credentials** (Apps und Zugangsdaten).
+3.  Neue Konten haben im Bereich REST API apps bereits eine Default Application. Für ein neues Projekt wählst du **Create App** (App erstellen) mit dem Typ **Merchant** (Händler).
+4.  Kopiere **Client ID** und **Client Secret** für die Konfiguration auf der MetaFox-Website im nächsten Schritt.
+
+![Screenshot 2023-08-16 at 16.15.09.png](/images/Screenshot%202023-08-16%20at%2016.15.09.png)
+
+Füge nach dem Erstellen der App auf der Seite App Details (App-Details) einen Webhook mit der URL **https://yourdomain.com/api/v1/paypal/notify** hinzu (ersetze *yourdomain.com* durch deine tatsächliche Domain) und aktiviere wie im Screenshot unten die Option **All Events** (Alle Events).
+
+![Screenshot 2023-10-05 at 11.14.48.png](/images/Screenshot%202023-10-05%20at%2011.14.48.png)
+
+Klicke im Pop-up Add Webhook auf **Save** (Speichern), um die Einrichtung bei PayPal abzuschließen. Du erhältst wie unten die **Webhook ID**. Bewahre diesen Wert für die spätere Konfiguration auf der MetaFox-Website auf.
+
+![Screenshot 2023-12-01 at 10.19.34.png](/images/Screenshot%202023-12-01%20at%2010.19.34.png)
+
+## PayPal-Integration in MetaFox konfigurieren
+
+Melde dich mit deinen Administrator-Zugangsdaten im AdminCP (Adminbereich) deiner MetaFox-Plattform an und gehe zu **App Settings > Payments** (App-Einstellungen > Zahlungen). Klicke dann wie unten beim Eintrag Paypal auf **Edit** (Bearbeiten).
+
+![Screenshot 2023-08-16 at 16.17.30.png](/images/Screenshot%202023-08-16%20at%2016.17.30.png)
+
+Trage im Pop-up Edit Gateway (Gateway bearbeiten) die 3 Einstellungen Client ID, Client Secret und Webhook ID von oben ein. Speichere dann die Änderungen.
+
+![Screenshot 2023-12-01 at 10.24.35.png](/images/Screenshot%202023-12-01%20at%2010.24.35.png)
+
+Beachte, dass das Paypal-Gateway Benutzern nur dann als Zahlungsoption angezeigt wird, wenn:
+- das Gateway aktiviert ist.
+- die Währung der Transaktion von PayPal unterstützt wird. PayPal unterstützt viele Währungen, du solltest aber sicherstellen, dass deine gewünschte Währung mit den PayPal-Diensten kompatibel ist. Die aktuelle Liste der unterstützten Währungen findest du in der offiziellen PayPal-Dokumentation [hier](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/).
+
+## Sandbox-Modus aktivieren
+
+Zum Testen von Zahlungen kannst du Paypal im Sandbox-Modus einrichten:
+
+1.  Wechsle im PayPal Developer Dashboard in den Sandbox-Modus und erstelle eine Paypal-App
+2.  Trage Client ID und Client Secret der Sandbox-App im Paypal-Gateway ein
+3.  Aktiviere die Einstellung **Test Mode** (Testmodus)

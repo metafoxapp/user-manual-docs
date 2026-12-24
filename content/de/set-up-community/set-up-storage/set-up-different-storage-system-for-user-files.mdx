@@ -1,0 +1,23 @@
+---
+title: Unterschiedliche Speichersysteme für Benutzerdateien einrichten
+---
+
+# Unterschiedliche Speichersysteme für Benutzerdateien einrichten
+
+Angenommen, du nutzt neben dem lokalen Speicher auf der Serverfestplatte einige externe Speichersysteme wie Amazon S3 und Digital Ocean Spaces. MetaFox unterstützt unterschiedliche Speicher je Dateityp (Musik, Videos, Fotos usw.). Du kannst z. B. Videos auf Amazon S3 und Musik auf Digital Ocean Spaces speichern, während alles andere auf dem lokalen Server bleibt. Die ausführliche Einrichtung der einzelnen Speichersysteme, etwa [Amazon S3](/set-up-community/set-up-storage/set-up-storage-with-amazon-s3/), wird in anderen Artikeln beschrieben.
+
+In diesem Artikel gehen wir davon aus, dass die Speicherkonfigurationen bereits korrekt eingerichtet sind. Wir zeigen dir Schritt für Schritt, wie du diese Speicher den passenden Benutzerdateien zuordnest.
+
+Melde dich im AdminCP (Adminbereich) an. Gehe dann zu **Settings** > **Storage** (Einstellungen > Speicher) und wähle wie unten das Menü **Storages** (Speicher).
+
+![Screenshot 2023-08-31 at 10.53.21.png](/images/Screenshot%202023-08-31%20at%2010.53.21.png)
+
+In der Liste siehst du viele Eintragstypen, für die standardmäßig der lokale Speicher verwendet wird.
+
+![Screenshot 2023-08-31 at 10.55.09.png](/images/Screenshot%202023-08-31%20at%2010.55.09.png)
+
+Jetzt legen wir fest, dass Videodateien auf Amazon S3 gespeichert werden, das mit der Konfiguration **s3** eingerichtet ist. Speichere dann.
+
+![Screenshot 2023-08-31 at 10.56.54.png](/images/Screenshot%202023-08-31%20at%2010.56.54.png)
+
+Fertig. Du hast die Speicherung von Videos auf Amazon S3 konfiguriert. Neu hochgeladene Videos werden ab jetzt auf Amazon S3 gespeichert.

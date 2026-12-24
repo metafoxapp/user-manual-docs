@@ -1,0 +1,116 @@
+---
+title: Instalar a extensão PHP pcntl no Ubuntu
+---
+
+# Instalar a extensão PHP pcntl no Ubuntu
+
+A extensão PHP **`pcntl`** (**Process Control Extension**) é exigida pelo MetaFox. Em alguns casos, a extensão **`pcntl`** não vem no build padrão do PHP ou é restrita ao servidor web, e você precisa compilá-la manualmente a partir do código-fonte. Este guia mostra como compilar e instalar a extensão **`pcntl`** em um servidor **Ubuntu** pela linha de comando.
+
+Se você usa CentOS ou Red Hat Enterprise Linux, o processo é parecido. Em vez de **`apt-get`**, use **`yum`** para instalar os pacotes e siga os passos equivalentes.
+
+### Pré-requisitos
+
+Antes de começar, verifique se você tem:
+
+-   Um servidor Ubuntu com privilégios de root ou sudo.
+-   PHP e as ferramentas de compilação necessárias instalados no servidor.
+
+### Passo 1: Instalar as dependências de compilação
+
+Para compilar a extensão `pcntl`, você precisa das ferramentas de compilação e dos pacotes de desenvolvimento. Abra o terminal e execute o comando abaixo para instalá-los:
+
+```bash
+sudo apt-get install php-dev build-essential
+```
+
+### Passo 2: Baixar o código-fonte do PHP
+
+Para compilar a extensão, você precisa do código-fonte correspondente à versão do PHP em uso. Siga estes passos:
+
+**Verifique a versão do PHP**: descubra a sua versão do PHP com o comando:
+
+```bash
+php -v
+```
+
+Anote a versão do PHP para usar depois.
+
+**Baixe o código-fonte do PHP**: acesse a [página de downloads](https://www.php.net/downloads.php) do PHP e baixe o código-fonte da sua versão. Ou use o comando abaixo para baixar diretamente:
+
+```bash
+wget https://www.php.net/distributions/php-X.Y.Z.tar.gz
+```
+
+Substitua `X.Y.Z` pela sua versão do PHP (por exemplo, `8.1.22`).
+
+**Extraia o código-fonte**: extraia o arquivo baixado:
+
+```bash
+tar -xzf php-X.Y.Z.tar.gz
+```
+
+### Passo 3: Compilar a extensão pcntl
+
+**Entre no diretório da extensão**: vá para o diretório com o código-fonte da extensão:
+
+```bash
+cd php-X.Y.Z/ext/pcntl
+```
+
+**Compile a extensão**: use os comandos abaixo para compilar a extensão `pcntl`:
+
+```bash
+phpize
+./configure
+make
+```
+
+### Passo 4: Instalar a extensão
+
+Depois de compilar com sucesso, instale a extensão:
+
+**Instale a extensão**: execute o comando abaixo para instalar a extensão compilada:
+
+```bash
+sudo make install
+```
+
+### Passo 5: Ativar a extensão
+
+Para ativar a extensão `pcntl`, siga estes passos:
+
+**Crie o arquivo .ini da extensão PHP**: crie o arquivo de configuração em um editor de texto (por exemplo, nano):
+
+```bash
+sudo nano /etc/php/X.Y/fpm/conf.d/20-pcntl.ini
+```
+
+Substitua `X.Y` pela sua versão do PHP (por exemplo, `8.1`).
+
+**Adicione a extensão**: adicione a linha abaixo para ativar a extensão `pcntl`, na seção "Dynamic Extensions":
+
+```ini
+extension=pcntl.so
+```
+
+**Salve e saia**: salve o arquivo e feche o editor.
+
+### Passo 6: Reiniciar o PHP-FPM e o servidor web (Apache)
+
+**Reinicie o PHP-FPM**:
+
+Se você usa PHP-FPM, execute o comando abaixo para reiniciar o serviço:
+
+```bash
+service phpX.Y-fpm restart
+```
+
+**Reinicie o Apache**:
+
+Se o seu servidor web é o Apache, execute o comando abaixo para reiniciá-lo:
+
+```bash
+service apache2 restart
+```
+
+Você compilou e instalou com sucesso a extensão pcntl do PHP no seu servidor Ubuntu.

@@ -1,0 +1,74 @@
+---
+title: Requisitos do sistema
+---
+
+# Requisitos do sistema
+
+Neste artigo, apresentamos em detalhes as recomendações padrão de servidor para executar o MetaFox.
+
+### Configuração mínima do servidor
+
+-   CPU: núcleo único (2 GHz)
+-   RAM: 2GB
+-   Disco: SSD
+
+O MetaFox pode ser instalado com **Docker** ou em um **serviço de hospedagem comum**. Veja abaixo os requisitos de cada opção de instalação.
+
+### Instalação com Docker
+
+Esta é a forma mais fácil e altamente recomendada de instalar o MetaFox, pois ele pode ser instalado rapidamente e funciona bem em servidores ou hospedagens em nuvem compatíveis com aplicações [Docker](https://www.docker.com/). Você pode considerar os seguintes tipos de hospedagem para o site MetaFox:
+
+-   ***Servidor dedicado***: em um servidor dedicado, você tem permissão de root para configurar o ambiente Docker e instalar o MetaFox de forma rápida e fácil.
+-   ***VPS / Hospedagem em nuvem***: sua conta SSH precisa ter permissão para executar aplicações Docker.
+-   ***Plataformas de hospedagem para Docker***: há muitas plataformas que oferecem infraestrutura e serviços robustos e confiáveis para aplicações Docker, como Amazon ECS, Digital Ocean, Google Cloud Run etc.
+
+### Instalação comum em hospedagem com LAMP ou LEMP
+
+Os planos dos provedores de hospedagem geralmente oferecem, por padrão, um **conjunto de tecnologias de software** para executar sites, como LAMP ou LEMP. O MetaFox também pode ser instalado nesses servidores ou hospedagens web, desde que atendam aos seguintes requisitos:
+
+-   ***Sistema operacional do servidor***: Linux
+-   ***Servidor web***: Apache ou (Nginx + PHP-FPM)
+    -   Se usar Apache, o mod\_rewrite é obrigatório
+-   ***Banco de dados***: Postgres (13.0 ou superior), MySQL (8.0 ou superior), MariaDB (10.6 ou superior)
+    -   Recomenda-se o Postgres
+-   ***PHP***: PHP 8.2 ou superior
+    -   *O PHP 8.4 foi lançado recentemente e em breve será totalmente compatível com o MetaFox.*
+-   **Parâmetros do PHP**:
+    -   *disable\_function* não deve incluir:
+        -   exec
+        -   shell\_exec
+        -   proc\_open
+        -   proc\_close
+    -   *memory\_limit*: pelo menos 256MB
+-   ***Extensões do PHP***:
+    -   *Obrigatórias*:
+        -   **mysqlnd** (nd\_pdo\_mysql) (recomendada) ou MySQLi: se usar banco de dados MySQL
+        -   pgsql: se usar banco de dados Postgres
+        -   gd
+        -   cURL
+        -   zip
+        -   mbstring
+        -   xml
+        -   dom
+        -   json
+        -   bcmath
+        -   ctype
+        -   openssl
+        -   pcntl
+        -   pcre
+        -   fileinfo
+        -   tokenizer
+        -   exif
+        -   sodium
+        -   intl
+        -   socket
+    -   *Opcionais*:
+        -   imagick
+        -   redis
+        -   apcu
+        -   opcache
+-   ***Requisito adicional para o [aplicativo de Vídeos](https://store.phpfox.com/product/1819/videos):***
+
+    -   Se quiser permitir que os usuários ***enviem vídeos do próprio computador***, seu servidor precisa ser capaz de codificar/transcodificar vídeos para que sejam exibidos corretamente no site. Para isso, o [FFMPEG](https://www.ffmpeg.org/) deve estar instalado no servidor. Lembre-se de que **a codificação/transcodificação de vídeo exige muito da CPU** e pode demorar; recomenda-se instalá-lo apenas em um ambiente dedicado, como um servidor dedicado. Se você usa hospedagem compartilhada ou VPS / hospedagem em nuvem, confirme com seu provedor se essa tarefa de codificação é permitida.
+
+Se não tiver certeza de que seu servidor atende aos requisitos do produto, entre em contato com seu provedor de hospedagem e envie esta página.

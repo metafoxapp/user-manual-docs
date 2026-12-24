@@ -1,0 +1,116 @@
+---
+title: Cài extension PHP pcntl trên Ubuntu
+---
+
+# Cài extension PHP pcntl trên Ubuntu
+
+Extension PHP **`pcntl`** (**Process Control Extension**) là bắt buộc với MetaFox. Trong một số trường hợp extension **`pcntl`** không có sẵn trong bản PHP mặc định hoặc bị giới hạn với máy chủ web, bạn có thể phải tự biên dịch extension **`pcntl`** từ mã nguồn. Hướng dẫn này đi qua quá trình biên dịch và cài extension **`pcntl`** trên máy chủ **Ubuntu** bằng dòng lệnh.
+
+Nếu bạn dùng CentOS hoặc Red Hat Enterprise Linux, quá trình tương tự. Thay vì **`apt-get`**, hãy dùng **`yum`** để cài gói và làm theo các bước tương ứng.
+
+### Yêu cầu trước
+
+Trước khi bắt đầu, hãy đảm bảo bạn có:
+
+-   Máy chủ Ubuntu với quyền root hoặc sudo.
+-   PHP và các công cụ build cần thiết đã được cài trên máy chủ.
+
+### Bước 1: Cài các gói phụ thuộc để build
+
+Để biên dịch extension `pcntl`, bạn cần các công cụ build và gói phát triển. Mở terminal và chạy lệnh sau để cài:
+
+```bash
+sudo apt-get install php-dev build-essential
+```
+
+### Bước 2: Tải mã nguồn PHP
+
+Để biên dịch extension, bạn cần mã nguồn PHP đúng với phiên bản PHP đang dùng. Làm theo các bước sau:
+
+**Kiểm tra phiên bản PHP**: Xác định phiên bản PHP bằng lệnh:
+
+```bash
+php -v
+```
+
+Ghi lại phiên bản PHP để dùng ở bước sau.
+
+**Tải mã nguồn PHP**: Truy cập [trang tải xuống](https://www.php.net/downloads.php) của PHP và tải mã nguồn cho phiên bản PHP của bạn. Hoặc dùng lệnh sau để tải trực tiếp:
+
+```bash
+wget https://www.php.net/distributions/php-X.Y.Z.tar.gz
+```
+
+Thay `X.Y.Z` bằng phiên bản PHP của bạn (ví dụ `8.1.22`).
+
+**Giải nén mã nguồn**: Giải nén file vừa tải:
+
+```bash
+tar -xzf php-X.Y.Z.tar.gz
+```
+
+### Bước 3: Biên dịch extension pcntl
+
+**Chuyển vào thư mục extension**: Chuyển vào thư mục chứa mã nguồn extension:
+
+```bash
+cd php-X.Y.Z/ext/pcntl
+```
+
+**Biên dịch extension**: Dùng các lệnh sau để biên dịch extension `pcntl`:
+
+```bash
+phpize
+./configure
+make
+```
+
+### Bước 4: Cài extension
+
+Sau khi biên dịch thành công, tiến hành cài đặt:
+
+**Cài extension**: Chạy lệnh sau để cài extension vừa biên dịch:
+
+```bash
+sudo make install
+```
+
+### Bước 5: Bật extension
+
+Để bật extension `pcntl`, làm theo các bước sau:
+
+**Tạo file .ini cho extension PHP**: Tạo file cấu hình PHP bằng trình soạn thảo (ví dụ nano):
+
+```bash
+sudo nano /etc/php/X.Y/fpm/conf.d/20-pcntl.ini
+```
+
+Thay `X.Y` bằng phiên bản PHP của bạn (ví dụ `8.1`).
+
+**Thêm extension**: Thêm dòng sau để bật extension `pcntl`, đặt trong phần "Dynamic Extensions":
+
+```ini
+extension=pcntl.so
+```
+
+**Lưu và thoát**: Lưu file và thoát trình soạn thảo.
+
+### Bước 6: Khởi động lại PHP-FPM và máy chủ web (Apache)
+
+**Khởi động lại PHP-FPM**:
+
+Nếu dùng PHP-FPM, chạy lệnh sau để khởi động lại dịch vụ PHP-FPM:
+
+```bash
+service phpX.Y-fpm restart
+```
+
+**Khởi động lại Apache**:
+
+Nếu dùng máy chủ web Apache, chạy lệnh sau để khởi động lại:
+
+```bash
+service apache2 restart
+```
+
+Bạn đã biên dịch và cài thành công extension pcntl cho PHP trên máy chủ Ubuntu.

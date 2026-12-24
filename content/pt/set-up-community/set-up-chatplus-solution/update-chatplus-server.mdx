@@ -1,0 +1,18 @@
+---
+title: Atualizar o servidor ChatPlus
+---
+
+# Atualizar o servidor ChatPlus
+
+Este guia mostra como atualizar o servidor ChatPlus.
+
+Suponha que o servidor ChatPlus foi configurado na pasta `/var/www/chatplus/chat` do seu servidor. Entre no servidor com a conta root via SSH e execute os comandos a seguir para atualizar o servidor ChatPlus:
+
+```bash
+cd /var/www/chatplus/chat
+docker-compose pull
+docker-compose down
+docker-compose up -d
+```
+
+Parabéns. Você acabou de atualizar o servidor ChatPlus!

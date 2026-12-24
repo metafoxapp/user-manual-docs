@@ -1,0 +1,19 @@
+---
+title: Configurar posicionamento de anúncios para itens patrocinados
+---
+
+# Configurar posicionamento de anúncios para itens patrocinados
+
+Este artigo mostra como configurar um posicionamento de anúncios para itens patrocinados. Por exemplo, você quer exibir blogs patrocinados na página Video - Home. Siga os passos abaixo para adicionar um bloco à página Video Home e configurá-lo para exibir blogs patrocinados.
+
+-   Entre no site MetaFox com um usuário Super Administrator ou Admin. Depois vá para a página Video - Home e ative o **Editor Mode** (Modo editor). Escolha **Edit Page Content** (Editar conteúdo da página), pois vamos adicionar o bloco apenas à página Video Home. Para adicionar um bloco a todas as páginas, use **Edit Site Content** (Editar conteúdo do site).
+-   Clique no ícone **Plus** (Mais) na seção ***main*** para adicionar um bloco nessa área, já que queremos que os blogs patrocinados apareçam no conteúdo principal da página.
+-   No formulário **Add Block** (Adicionar bloco), procure *Browse Blogs* e clique no botão **Add Block**.
+-   Depois configure o bloco Browse Blogs assim:
+    -   Título: `Sponsored Blogs`
+    -   Na seção Container Type, escolha `Blog - Main Card` em Grid Item Style.
+    -   Na seção Data Source, informe `/blog` em API URL e `view=sponsor&limit=3` em Sort & Filter. Com isso, o bloco exibe 3 blogs patrocinados.
+-   Depois clique em **Add** (Adicionar) para adicionar o bloco.
+-   Por fim, salve as alterações do Editor Mode e publique o layout (Publish Layout) para recompilar o frontend web.
+
+Parabéns. Você configurou um novo posicionamento de anúncios para itens patrocinados na página Video Home. Siga o mesmo procedimento para adicionar posicionamentos em outras páginas do site MetaFox.

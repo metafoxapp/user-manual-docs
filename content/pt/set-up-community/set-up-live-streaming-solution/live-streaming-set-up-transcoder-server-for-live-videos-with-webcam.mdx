@@ -1,0 +1,106 @@
+---
+title: Live Streaming - Configurar o servidor transcoder para vídeos ao vivo com webcam
+---
+
+# Live Streaming - Configurar o servidor transcoder para vídeos ao vivo com webcam
+
+O Livestream (Live Video) permite transmitir ao vivo direto dos dispositivos integrados do computador, sem precisar de software de transmissão. Esse recurso continua usando o Mux e suas funcionalidades para oferecer uma experiência fluida aos usuários. Neste artigo, mostramos como configurar o servidor transcoder para ativar esse recurso.
+
+### Requisitos
+
+-   Servidor dedicado/VPS/servidor em nuvem para o transcoder
+-   No mínimo 8 GB de RAM e 4 vCPUs
+-   Aplicativo Live Video versão 5.1 ou superior
+
+## Configurar o servidor transcoder
+
+Primeiro, o servidor transcoder já foi compilado e publicado no DockerHub em [https://hub.docker.com/r/foxsystem/metafox-transcoder-livevideo](https://hub.docker.com/r/foxsystem/metafox-transcoder-livevideo). Assim, você pode atualizar o **docker-compose.yml** para incluir um novo serviço, "transcoder", como abaixo.
+
+```yaml
+version: '3'
+
+services:
+    ...
+    transcoder:
+        container_name: metafox-transcoder
+        image: foxsystem/metafox-transcoder-livevideo:latest
+        restart: always
+        tty: true
+        volumes:
+            - ./upload:/app/upload
+        ports:
+            - ${WS_EXTERNAL_PORT:-3001}:${WS_PORT}
+        env_file:
+            - .env
+        networks:
+            - metafox-app-tier
+```
+
+Além disso, para o servidor funcionar corretamente, atualize o arquivo **.env** com algumas variáveis de que o servidor precisa:
+
+**.env**
+
+```bash
+WS_PORT=3000
+WS_EXTERNAL_PORT=3001
+NODE_ENV=production
+JWT_SECRET=transcoderSecret
+MFOX_BASE_API_URL=https://yourdomain/api/v1
+```
+
+Onde:
+
+-   WS\_PORT e WS\_EXTERNAL\_PORT: definem as portas interna e externa do servidor WebSocket.
+-   NODE\_ENV: define o modo de execução para melhor desempenho.
+-   JWT\_SECRET: chave usada para assinar e verificar os JSON Web Tokens (JWTs). Pode ser qualquer string aleatória.
+-   MFOX\_BASE\_API\_URL: a URL da API do MetaFox.
+
+Por fim, reinicie o Docker com o comando abaixo para aplicar o novo serviço:
+
+```bash
+docker-compose up -d
+```
+
+## Configurar o proxy (opcional)
+
+Você pode configurar um servidor web (Nginx/Apache) para encaminhar um domínio específico ao serviço transcoder. Veja abaixo um exemplo de configuração do Nginx para o transcoder com o domínio *demo-transcoder.metafox.app*:
+
+```nginx
+server {
+    server_name demo-transcoder.metafox.app;
+
+    # You can increase the limit if your need to.
+    client_max_body_size 2000M;
+
+    add_header Accept-Ranges bytes;
+
+    location / {
+        proxy_pass http://127.0.0.1:3001/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $http_host;
+
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forward-Proto http;
+        proxy_set_header X-Nginx-Proxy true;
+        proxy_force_ranges on;
+
+        proxy_redirect off;
+    }
+
+    listen 80;
+}
+```
+
+## Configurar o MetaFox
+
+Agora vá para o **AdminCP** (Painel de administração) do **MetaFox** para configurar o Live Video com o servidor transcoder. Acesse **AdminCP > App Settings > Live Video > Settings** (Painel de administração > Configurações de aplicativos > Vídeo ao vivo > Configurações) e configure duas opções: **Allow Webcam Streaming** (Permitir transmissão por webcam) e **Transcoder Server Url** (URL do servidor transcoder), como na imagem abaixo.
+
+![Screenshot 2025-04-23 at 11.26.37.png](/images/Screenshot%202025-04-23%20at%2011.26.37.png)
+
+Onde:
+
+-   **Allow Webcam Streaming**: ative para permitir transmissões pela webcam.
+-   **Transcoder Server Url**: a URL do servidor web do transcoder.

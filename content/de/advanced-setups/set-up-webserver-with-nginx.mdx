@@ -1,0 +1,78 @@
+---
+title: Webserver mit Nginx einrichten
+---
+
+# Webserver mit Nginx einrichten
+
+Dieser Artikel beschreibt, wie du den Webserver Nginx für die MetaFox-Website einrichtest. Wir gehen davon aus, dass du mit der Verwaltung von Linux-Servern vertraut bist, das Terminal bedienen, per SSH mit Root-/Superuser-Rechten zugreifen und die nötige Software wie Nginx, PHP und MySQL/MariaDB installieren kannst.
+
+Unten findest du eine Beispielkonfiguration für Nginx. Du kannst sie verwenden, um deinen Nginx-Webserver für MetaFox einzurichten. Beachte, dass es nur ein Beispiel ist, das du ggf. an deine Serverumgebung und Anforderungen anpassen musst. Ersetze Platzhalter wie `<yourdomain.com>`, `<path to document root>` und `<fpm port>` durch deine tatsächlichen Werte.
+
+```nginx
+server {
+  server_name <yourdomain.com>;
+
+  index index.html index.htm;
+  client_max_body_size 100M;
+  root <path to document root>;
+
+  gzip on;
+  gzip_disable "MSIE [1-6]\.(?!.*SV1)";
+  gzip_proxied any;
+  gzip_buffers 16 8k;
+  gzip_types   image/png text/plain application/javascript application/x-javascript text/javascript text/xml text/css;
+  gzip_vary on;
+  allow all;
+
+
+  add_header X-Frame-Options "SAMEORIGIN";
+  add_header X-XSS-Protection "1; mode=block";
+  add_header X-Content-Type-Options "nosniff";
+
+  location ~ ^/(oauth|api|sharing|sitemap)/ {
+    rewrite ^/(.*)$ /public/index.php/$1 last;
+  }
+  
+  location ~ \.php {
+        fastcgi_pass php-fpm:<fpm port>;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+        fastcgi_read_timeout 300;
+        fastcgi_buffer_size 128k;
+        fastcgi_buffers 256 16k;
+        fastcgi_busy_buffers_size 256k;
+        fastcgi_temp_file_write_size 256k;
+  }
+
+  
+  location /storage/ {
+    alias <path to document root>/storage/app/public/;
+    try_files $uri $uri/ /index.html =404;
+  }
+ 
+  
+  location /install {
+    alias <path to document root>/public/install;
+    try_files $uri $uri/ /index.html =404;
+  }
+  
+  
+  location /admincp {
+    root <path to document root>/storage/app/web/admincp;
+    try_files $uri $uri/ /index.html =404;
+  }
+
+  
+  location / {
+    if ($http_user_agent ~* "facebookexternalhit|telegrambot|whatsapp|twitterbot" ) {
+      rewrite /(.*) /sharing/$1?$query_string;
+    }
+    root <path to document root>/storage/app/web;
+    try_files $uri $uri/ /index.html =404;
+  }
+
+   listen 80;
+
+}
+
+```

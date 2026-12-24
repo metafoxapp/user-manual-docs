@@ -1,0 +1,41 @@
+---
+title: Video-Sharing per URL einrichten
+---
+
+# Video-Sharing per URL einrichten
+
+MetaFox unterstützt das Teilen von Video-URLs vieler bekannter Anbieter wie YouTube, Facebook und Vimeo. Diese Anleitung zeigt dir, wie du das Video-Sharing per URL einrichtest.
+
+### YouTube
+
+So aktivierst du das Teilen von YouTube-Videos in MetaFox.
+
+Wir gehen davon aus, dass du bereits [ein Google-Cloud-Projekt angelegt und den API-Schlüssel erhalten hast](/set-up-community/configure-general-and-site-settings/set-up-google-api-key/).
+
+Gehe in der Google Cloud Console zu **APIs & Services > Enable APIs & Services**, suche den Dienst **YouTube Data API v3** und aktiviere ihn.
+
+![Screenshot 2024-03-12 at 09.11.21.png](/images/Screenshot%202024-03-12%20at%2009.11.21.png)
+
+Gehe dann im AdminCP deiner MetaFox-Website zu **Settings** > **Service Keys** (Einstellungen > Dienstschlüssel).
+
+Trage den Google-API-Schlüssel aus dem vorherigen Schritt in die Einstellung **Youtube Data API Key** ein und klicke auf **Save Changes** (Änderungen speichern).
+
+![Screenshot 2024-03-12 at 09.15.32.png](/images/Screenshot%202024-03-12%20at%2009.15.32.png)
+
+### Facebook-Videos
+
+In diesem Abschnitt richten wir das Teilen von Facebook-Videos ein.
+
+Wir gehen davon aus, dass du bereits [eine Facebook-App erstellt](/set-up-community/set-up-social-connect/set-up-facebook-login/) und **App ID** sowie **Secret Key** erhalten hast.
+
+Gehe im Dashboard der Facebook-App zu **App Reviews** und beantrage die Funktion **OEmbed Read**. Folge der Anleitung von Facebook, um diese Berechtigung freigeben zu lassen.
+
+![Screenshot 2024-03-12 at 09.24.48.png](/images/Screenshot%202024-03-12%20at%2009.24.48.png)
+
+Gehe dann im AdminCP deiner MetaFox-Website zu **Settings** > **Service Keys**.
+
+Trage die Daten aus dem vorherigen Schritt in **Facebook App ID** und **Facebook App Secret** ein und klicke auf **Save Changes**.
+
+![Screenshot 2024-03-12 at 09.26.22.png](/images/Screenshot%202024-03-12%20at%2009.26.22.png)
+
+#### *Das war's. Das Video-Sharing ist eingerichtet. Du kannst jetzt Video-URLs dieser Anbieter auf deiner MetaFox-Website teilen.*

@@ -1,0 +1,70 @@
+---
+title: Bloquear endereços IP com o arquivo htaccess
+---
+
+# Bloquear endereços IP com o arquivo htaccess
+
+Bloquear um endereço IP no arquivo `.htaccess` é uma forma comum de impedir que tráfego indesejado chegue ao seu site. Veja os passos para bloquear um IP usando o arquivo `.htaccess`:
+
+**Acesse o arquivo `.htaccess`**:
+
+Esse arquivo geralmente fica no diretório raiz do site.
+
+Use um cliente FTP, o gerenciador de arquivos do painel da hospedagem ou SSH para acessá-lo.
+
+**Adicione a regra de bloqueio de IP**:
+
+Para bloquear um IP específico, adicione as linhas abaixo no início do arquivo `.htaccess`:
+
+```apache
+order allow,deny
+deny from 123.456.789.000
+allow from all
+```
+
+Substitua `123.456.789.000` pelo IP que deseja bloquear.
+
+Você pode bloquear vários IPs adicionando mais linhas **`deny from`**:
+
+```apache
+order allow,deny
+deny from 123.456.789.000
+deny from 111.222.333.444
+allow from all
+```
+
+**Salve e envie o arquivo `.htaccess`**:
+
+Salve as alterações no arquivo `.htaccess`.
+
+Se usou FTP ou SSH, envie o arquivo modificado de volta ao servidor.
+
+**Teste a configuração**:
+
+Confirme que o IP está bloqueado tentando acessar o site a partir dele.
+
+Você pode usar um serviço de proxy ou pedir a alguém com esse IP para testar.
+
+### Observações adicionais
+
+**Bloquear uma faixa de IPs**: para bloquear uma faixa inteira de endereços, use a notação CIDR ou uma correspondência parcial do IP:
+
+```apache
+deny from 123.456.789.0/24
+```
+
+Ou:
+
+```apache
+deny from 123.456.789.
+```
+
+**Bloquear por hostname**: para bloquear por hostname, use:
+
+```apache
+deny from .example.com
+```
+
+Tenha cuidado ao editar o arquivo `.htaccess`, pois uma configuração incorreta pode derrubar o site ou causar outros problemas. Sempre guarde um backup do `.htaccess` original antes de fazer alterações.
+
+Seguindo esses passos, você bloqueia com eficácia o acesso de IPs específicos ao seu site usando o arquivo `.htaccess`.

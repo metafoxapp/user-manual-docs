@@ -1,0 +1,21 @@
+---
+title: Chèn script bên ngoài vào header và body
+---
+
+# Chèn script bên ngoài vào header và body
+
+Đôi khi bạn muốn thêm script vào phần header hoặc body của mọi trang để **tuỳ biến** hoặc **tích hợp dịch vụ bên thứ ba** (như công cụ phân tích, mạng quảng cáo, widget mạng xã hội hay plugin chat). Bài viết này hướng dẫn từng bước thêm script vào phần header của mọi trang trên trang MetaFox.
+
+Đăng nhập vào trang MetaFox bằng tài khoản quản trị và vào Bảng điều khiển Trang quản trị.
+
+Vào trang **Settings** > **Site Settings** (Cài đặt > Cài đặt trang), thêm script vào cài đặt phù hợp với nhu cầu:
+
+-   **Append Head Scripts** (Script cuối Head): script sẽ được chèn trước thẻ `</head>` của mọi trang
+-   **Prepend Body Scripts** (Script đầu Body): script sẽ được chèn ngay sau thẻ `<body>` của mọi trang
+-   **Append Body Scripts** (Script cuối Body): script sẽ được chèn ngay trước thẻ `</body>` của mọi trang
+
+Dưới đây là ví dụ script Google Tag Manager được cấu hình trên trang MetaFox.
+
+![Screenshot 2023-08-01 at 11.30.05.png](/images/Screenshot%202023-08-01%20at%2011.30.05.png)
+
+Sau khi thêm và lưu script thành công, hãy [build lại trang](/set-up-community/configure-appearances-layout-and-themes/rebuild-web-frontend/) để áp dụng thay đổi.

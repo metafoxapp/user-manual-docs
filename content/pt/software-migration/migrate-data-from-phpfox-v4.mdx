@@ -1,0 +1,59 @@
+---
+title: Migrar dados do phpFox V4
+---
+
+# Migrar dados do phpFox V4
+
+Este artigo mostra como migrar a sua comunidade do phpFox V4 para o MetaFox. A migração tem 2 partes: exportar os dados no site phpFox V4 e depois importá-los no MetaFox.
+
+## Exportar os dados no site phpFox V4
+
+Entre no AdminCP do seu site phpFox V4.
+
+Vá para **AdminCP > Apps > Find More** (Painel de administração > Aplicativos > Encontrar mais), procure e instale o aplicativo **MetaFox Exporter** da phpFox Store ([https://store.phpfox.com/apps/metafox-exporter/](https://store.phpfox.com/apps/metafox-exporter/)).
+
+![Screenshot 2023-05-17 at 16.55.49.png](/images/Screenshot%202023-05-17%20at%2016.55.49.png)
+
+Vá para **AdminCP > Apps > Installed > MetaFox Exporter** (Painel de administração > Aplicativos > Instalados > MetaFox Exporter) e clique no botão **Export** (Exportar) para começar a exportar os dados do site phpFox V4.
+
+![Screenshot 2023-05-17 at 16.34.30.png](/images/Screenshot%202023-05-17%20at%2016.34.30.png)
+
+Um cron job do phpFox cuida da exportação. Quando o arquivo exportado estiver pronto, clique no botão **Download Zip** (Baixar zip) para baixar o arquivo zip para o seu computador. Vamos enviar esse arquivo zip ao site MetaFox para importar os dados.
+
+A exportação pode levar algumas horas.
+
+## Importar os dados no MetaFox
+
+Supomos que você já instalou o site MetaFox com sucesso. Agora podemos importar os dados para o site MetaFox.
+
+### Importar dados
+
+Entre no site MetaFox, vá para **AdminCP > Maintenance > Import Data** (Painel de administração > Manutenção > Importar dados) e clique no link **Upload Data** (Enviar dados) no menu superior.
+
+![Screenshot 2023-05-17 at 17.20.34.png](/images/Screenshot%202023-05-17%20at%2017.20.34.png)
+
+Clique no botão **Attach** (Anexar) e escolha o arquivo zip baixado na etapa **Exportar os dados no site phpFox V4**. Depois clique no botão **Upload** (Enviar).
+
+Um cron job do MetaFox cuida da importação. Você pode acompanhar o status na aba **Browse** (Navegar). A importação pode levar algumas horas.
+
+![Screenshot 2023-05-17 at 17.27.46.png](/images/Screenshot%202023-05-17%20at%2017.27.46.png)
+
+### Migrar os arquivos dos usuários
+
+Agora vamos migrar os arquivos dos usuários (fotos, músicas, vídeos etc.) do phpFox V4 para o MetaFox. Copie as seguintes pastas do servidor do phpFox V4 para o servidor do MetaFox:
+
+- Caminho no servidor do phpFox V4 -> Caminho no servidor do MetaFox
+- PF.Base/file/pic -> storage/app/public/file/pic
+- PF.Base/file/attachment -> storage/app/public/file/attachment
+- PF.Base/file/video -> storage/app/public/file/video
+- PF.Base/file/music -> storage/app/public/file/music
+- PF.Site/Apps/core-comments/assets/images/stickers -> storage/app/public/PF.Site/Apps/core-comments/assets/images/stickers
+- PF.Site/Apps/p-status-background/assets/images -> storage/app/public/PF.Site/Apps/p-status-background/assets/images
+
+Arquivos guardados em armazenamento externo, como Amazon S3, Digital Ocean Spaces etc., funcionarão normalmente no site MetaFox, pois as configurações de armazenamento externo são migradas automaticamente. Não há passos adicionais para eles.
+
+### Atualizar a busca
+
+Precisamos reindexar os dados migrados para a busca global. Vá para a página **AdminCP > Maintenance > Reindexing** (Painel de administração > Manutenção > Reindexação) e clique no botão **ReIndex** (Reindexar). Observe que pode levar algum tempo até que os dados migrados apareçam na busca.
+
+**Parabéns. Você concluiu a migração do phpFox V4 para o MetaFox.**
