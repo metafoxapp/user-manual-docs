@@ -4,10 +4,10 @@
   "description": "phpFox User Manual Documentation",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/legacy-redirects.mjs && pagefind --site out --output-path out/_pagefind",
+    "build": "rm -rf public/_pagefind && next build && node scripts/legacy-redirects.mjs && pagefind --site out --output-path out/_pagefind && rm -rf public/_pagefind && cp -R out/_pagefind public/_pagefind",
     "start": "next start",
     "lint": "next lint",
-    "deploy": "npm run build && mkdir -p docs && rm -rf docs/_next && cp -rf out/ docs && gh-pages -d docs -b gh-pages -t true"
+    "deploy": "yarn build && rm -rf docs && cp -R out docs && gh-pages -d docs -b gh-pages -t true"
   },
   "keywords": [
     "phpfox",

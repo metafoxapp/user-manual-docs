@@ -25,7 +25,6 @@ export default withNextra({
     unoptimized: true
   },
   trailingSlash: true,
-  distDir: 'out',
   // Nextra 4 đọc cấu hình này rồi gỡ ra trước khi đưa cho Next.js,
   // nên vẫn tương thích với static export
   i18n
