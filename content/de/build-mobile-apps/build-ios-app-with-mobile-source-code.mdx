@@ -1,0 +1,80 @@
+---
+title: iOS-App aus dem Mobile-Quellcode bauen
+---
+
+# iOS-App aus dem Mobile-Quellcode bauen
+
+Dieser Artikel zeigt dir, wie du deine iOS-App aus dem Mobile-Quellcode baust.
+
+## Voraussetzungen
+
+### Mobilgeräte
+
+- Unterstützte iOS-Versionen: 13+
+
+### Entwicklungsumgebung
+
+Wir empfehlen macOS als Entwicklungsumgebung, weil:
+
+-   du damit plattformübergreifende Mobile Apps (Android, iOS) entwickeln kannst.
+-   viele unserer Hilfsskripte in Bash geschrieben und nur unter Unix getestet und kompatibel sind.
+
+Wir gehen davon aus, dass du Erfahrung mit React-Native-Projekten hast und weißt, wie man React-Native-Apps baut. Richte die Entwicklungsumgebung für das React-Native-Projekt (RN) mit dieser [Anleitung zur Einrichtung der Umgebung](https://reactnative.dev/docs/environment-setup) ein:
+
+-   Node-Version >= 18
+-   Yarn-Version = 1.21.0
+-   React-Native-Version: 0.73.9
+
+## Projektstruktur
+
+Ordner ***packages***: enthält den gesamten RN-/JavaScript-Hauptcode
+
+Ordner ***app***: enthält die Einstiegspunkte der Module aus dem Ordner ***packages***. Ändere hier nichts – ein Skript verwaltet diesen generierten Code
+
+Ordner ***ios***: enthält nativen Objective-C-/Swift-Code – vor allem für die nativen Teile der iOS-App
+
+Ordner ***scripts***: enthält alle Hilfsskripte
+
+## Einrichtung
+
+### Konfiguration
+
+Konfiguration und Assets der iOS-App aktualisierst du hier:
+
+-   Kopiere ***ios/configuration\_example.json*** nach ***ios/configuration.json*** und trage passende Werte ein.
+    -   Setze `merchantId`, um Apple Pay zu aktivieren
+-   Firebase-Konfigurationsdatei ***ios/GoogleService-Info.plist***
+    -   Wie du sie aus deinem Firebase-Projekt für die iOS-App herunterlädst, zeigt diese [Anleitung](https://support.google.com/firebase/answer/7015592?hl=en#zippy=%2Cin-this-article)
+
+### Mobile-Assets
+
+-   Aktualisiere die Bilder im Ordner ***ios/Mobile/Images.xcassets/AppIcon.appiconset***
+
+-   Splashscreen aktualisieren: Nach dem Aktualisieren des App-Symbols erzeugst du den Splashscreen mit diesem Befehl:
+
+```bash
+yarn react-native generate-bootsplash splash/splash.png --background-color=<your_background_color> --logo-width=100 --assets-path=assets
+```
+
+### Konfiguration laden
+
+Jedes Mal, wenn du die Konfigurationsdateien oben änderst, musst du die folgenden Schritte erneut ausführen:
+
+```bash
+yarn install
+yarn config-app
+```
+
+## iOS-App starten
+
+Starte den React-Native-Paketmanager Metro:
+
+```bash
+yarn start
+```
+
+Führe die Befehle aus, um die iOS-App im iOS-Simulator zu starten:
+
+```bash
+yarn ios-run
+```

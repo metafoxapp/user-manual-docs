@@ -1,0 +1,62 @@
+---
+title: Google reCaptcha einrichten
+---
+
+# Google reCaptcha einrichten
+
+### Was ist reCAPTCHA?
+
+reCAPTCHA ist ein kostenloser Dienst von Google, der deine Website vor Spam und Missbrauch schützt. Ein „CAPTCHA“ ist ein Turing-Test, der Menschen von Bots unterscheidet. Für Menschen ist er leicht zu lösen, für Bots und andere Schadsoftware dagegen schwer. Mit reCAPTCHA blockierst du automatisierte Software, während deine Benutzer bequem hineinkommen.
+
+Um die CAPTCHA-App zu aktivieren, gehe zu **AdminCP > Settings > Captcha** (Adminbereich > Einstellungen > Captcha). MetaFox bietet standardmäßig 2 Captchas: ReCaptcha v3 und Bild-Captcha.
+
+![image2022-12-6_15-17-51.png](/images/image2022-12-6_15-17-51.png)
+
+## ReCaptcha v3 einrichten
+
+Richte zuerst dein [Google-reCAPTCHA](https://www.google.com/recaptcha/admin)-Konto ein.
+
+![image2022-12-6_15-26-45.png](/images/image2022-12-6_15-26-45.png)
+
+1.  Füge ein **Label** (Bezeichnung) hinzu, damit du weißt, für welche Website es ist.
+2.  Wähle ReCaptcha v3.
+3.  Füge deine Domain hinzu, z. B. [yourdomain.com](http://yourdomain.com). Sie gilt für die gesamte Domain, also auch für Unterordner und Subdomains.
+4.  **Owner** (Inhaber): Gib deine E-Mail-Adresse als Inhaber an.
+5.  Lege fest, ob du Warnungen erhalten möchtest, wenn Google Probleme mit deiner Website erkennt, z. B. Konfigurationsfehler oder verdächtigen Traffic.
+6.  Klicke auf **Submit** (Senden), um dich zu registrieren.
+
+![image2022-12-6_15-27-15.png](/images/image2022-12-6_15-27-15.png)
+
+Nach der Registrierung erhältst du Site Key und Secret Key. Kopiere beide, du brauchst sie im nächsten Schritt.
+
+![image2022-12-6_15-29-20.png](/images/image2022-12-6_15-29-20.png)
+
+-   Gehe zurück zu **AdminCP > Settings > Captcha**, wähle reCaptcha V3 und dann **Edit** (Bearbeiten).
+
+![image2022-12-6_15-45-56.png](/images/image2022-12-6_15-45-56.png)
+
+-   Auf der nächsten Seite gibt es 2 Felder für **Site Key** und **Secret Key**. Vergiss nicht, auf **Save Changes** (Änderungen speichern) zu klicken.
+
+![image2022-12-6_15-46-32.png](/images/image2022-12-6_15-46-32.png)
+
+> **Tipp:** Es ist immer sinnvoll, nach jeder Änderung den [Cache der Website zu leeren](/advanced-setups/configure-cache/clear-cache/).
+
+Nach der Einrichtung von ReCaptcha v3 kannst du das Captcha für Anmeldung und Registrierung aktivieren.
+
+Wähle oben rechts den Tab **Rules** (Regeln). Dort siehst du die Optionen, darunter **Captcha on Login** (Captcha bei der Anmeldung) und **Captcha on Registration** (Captcha bei der Registrierung).
+
+![image2022-12-6_16-37-2.png](/images/image2022-12-6_16-37-2.png)
+
+Klicke bei jeder Einstellung auf **Save Changes**.
+
+Jetzt sind Registrierungs- und Anmeldeformular deiner Website per Captcha geschützt. Benutzer müssen das Captcha lösen, bevor sie das Formular absenden.
+
+## Bild-Captcha einrichten
+
+Das Bild-Captcha ist einfacher einzurichten. Gehe zu **AdminCP > Settings > Captcha > Settings > Select Image Captcha** (Adminbereich > Einstellungen > Captcha > Einstellungen > Bild-Captcha auswählen).
+
+![image2022-12-6_16-44-32.png](/images/image2022-12-6_16-44-32.png)
+
+So sieht die Bild-Captcha-Abfrage aus:
+
+![image2022-12-6_16-51-9.png](/images/image2022-12-6_16-51-9.png)

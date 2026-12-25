@@ -1,0 +1,110 @@
+---
+title: Reverse Proxy mit Nginx einrichten
+---
+
+# Reverse Proxy mit Nginx einrichten
+
+Angenommen, du möchtest ChatPlus mit 2 Subdomains einrichten: *chat.yourdomain.com* und *voip.yourdomain.com*. Hier sind die Nginx-Konfigurationen für ChatPlus:
+
+### Chat
+
+Erstelle eine neue Nginx-Konfigurationsdatei für ChatPlus, z. B. `/etc/nginx/conf.d/chatplus.conf`, füge folgenden Inhalt ein und speichere sie.
+
+```nginx
+upstream chat_backend {
+    server 127.0.0.1:3000;
+}
+
+# HTTPS Server
+server {
+    server_name chat.yourdomain.com;
+
+    # You can increase the limit if your need to.
+    client_max_body_size 200M;
+
+    error_log /var/log/nginx/chat.yourdomain.com.error.log;
+    add_header Accept-Ranges bytes;
+
+    location / {
+        proxy_pass http://chat_backend/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $http_host;
+
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forward-Proto http;
+        proxy_set_header X-Nginx-Proxy true;
+        proxy_force_ranges on;
+
+        proxy_redirect off;
+    }
+
+    listen 80;
+}
+```
+
+### Video Bridge
+
+Erstelle eine neue Nginx-Konfigurationsdatei für den Anruf-/VoIP-Server, z. B. `/etc/nginx/conf.d/voip.conf`, füge folgenden Inhalt ein und speichere sie.
+
+```nginx
+upstream voip_backend {
+    server 127.0.0.1:8443;
+}
+
+# VoIP server
+server {
+    server_name voip.yourdomain.com;
+
+    # You can increase the limit if your need to.
+    client_max_body_size 200M;
+
+    error_log /var/log/nginx/voip.yourdomain.com.error.log;
+
+    location / {
+        proxy_pass https://voip_backend/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $http_host;
+
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Nginx-Proxy true;
+
+        proxy_redirect off;
+    }
+
+    location /xmpp-websocket {
+        proxy_pass https://voip_backend/xmpp-websocket;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    location /colibri-ws/ {
+        proxy_pass https://voip_backend/colibri-ws/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+    }
+
+    listen 80;
+}
+```
+
+Beachte, dass die obige Konfiguration kein SSL enthält. Richte SSL für deine Subdomains auf deinem bevorzugten Weg ein, z. B. mit Certbot oder einem anderen SSL-Anbieter. Danach musst du die Konfiguration so anpassen, dass sie auf Port 443 lauscht, und in jedem server-Block SSL-Direktiven wie `ssl_certificate` und `ssl_certificate_key` ergänzen.
+
+Prüfe nach dem Hinzufügen mit folgendem Befehl, ob die Nginx-Konfiguration Fehler enthält. Ist alles in Ordnung, siehst du die Meldungen "syntax is ok" und "test is successful".
+
+```bash
+nginx -t
+```
+
+Lade dann die Nginx-Konfiguration mit folgendem Befehl neu:
+
+```bash
+systemctl reload nginx
+```
+
+Fertig! Du hast Nginx als Reverse Proxy für den ChatPlus-Server eingerichtet. Ob der Reverse Proxy funktioniert, prüfst du, indem du den ChatPlus-Server über die Subdomain-URL aufrufst, z. B. [https://chat.yourdomain.com](https://chat.yourdomain.com) und [https://voip.yourdomain.com](https://voip.yourdomain.com).

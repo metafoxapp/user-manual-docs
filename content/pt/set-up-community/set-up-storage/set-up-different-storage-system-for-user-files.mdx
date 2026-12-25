@@ -1,0 +1,23 @@
+---
+title: Configurar sistemas de armazenamento diferentes para os arquivos dos usuários
+---
+
+# Configurar sistemas de armazenamento diferentes para os arquivos dos usuários
+
+Suponha que você tenha alguns sistemas de armazenamento externos, como Amazon S3 e Digital Ocean Spaces, além do armazenamento local no disco do servidor. O MetaFox permite definir armazenamentos diferentes para cada tipo de arquivo (músicas, vídeos, fotos etc.). Por exemplo, você pode guardar vídeos no Amazon S3, músicas no Digital Ocean Spaces e o restante no servidor local. O guia detalhado de configuração de cada sistema de armazenamento, como o [Amazon S3](/set-up-community/set-up-storage/set-up-storage-with-amazon-s3/), está em outros artigos.
+
+Neste artigo, supomos que as configurações de armazenamento já foram feitas corretamente. Vamos mostrar, passo a passo, como definir esses armazenamentos para guardar os arquivos de usuário correspondentes.
+
+Entre no AdminCP (Painel de administração). Depois vá para **Settings** > **Storage** (Configurações > Armazenamento) e escolha o menu **Storages** (Armazenamentos), como abaixo.
+
+![Screenshot 2023-08-31 at 10.53.21.png](/images/Screenshot%202023-08-31%20at%2010.53.21.png)
+
+Na lista de arquivos de armazenamento, você verá vários tipos de item, que por padrão usam o armazenamento local.
+
+![Screenshot 2023-08-31 at 10.55.09.png](/images/Screenshot%202023-08-31%20at%2010.55.09.png)
+
+Agora vamos configurar os arquivos de vídeo para serem guardados no Amazon S3, que já foi configurado com a configuração **s3**. Depois salve.
+
+![Screenshot 2023-08-31 at 10.56.54.png](/images/Screenshot%202023-08-31%20at%2010.56.54.png)
+
+Pronto. Você configurou o armazenamento de vídeos no Amazon S3. A partir de agora, os novos vídeos enviados serão guardados no Amazon S3.

@@ -1,0 +1,80 @@
+---
+title: Build ứng dụng iOS từ mã nguồn Mobile
+---
+
+# Build ứng dụng iOS từ mã nguồn Mobile
+
+Bài viết này hướng dẫn bạn build ứng dụng iOS từ mã nguồn Mobile.
+
+## Yêu cầu trước
+
+### Thiết bị di động
+
+- Phiên bản iOS được hỗ trợ: 13 trở lên
+
+### Môi trường phát triển
+
+Chúng tôi khuyên dùng macOS làm môi trường phát triển vì:
+
+-   Có thể phát triển ứng dụng di động đa nền tảng (Android, iOS).
+-   Chúng tôi có rất nhiều script tiện ích viết chủ yếu bằng Bash, chỉ được kiểm thử và chạy tương thích trên môi trường Unix.
+
+Chúng tôi giả sử bạn đã có kinh nghiệm với dự án React Native và biết cách build ứng dụng React Native. Hãy làm theo [hướng dẫn thiết lập môi trường](https://reactnative.dev/docs/environment-setup) để thiết lập môi trường phát triển cho dự án React Native (RN).
+
+-   Node phiên bản >= 18
+-   Yarn phiên bản = 1.21.0
+-   React Native phiên bản: 0.73.9
+
+## Cấu trúc dự án
+
+Thư mục ***packages***: chứa toàn bộ mã RN/Javascript chính
+
+Thư mục ***app***: chứa điểm khởi chạy cho từng module từ thư mục \`***packages***\`. Không sửa gì ở đây, chúng tôi có script để xử lý phần mã được sinh ra này
+
+Thư mục ***ios***: chứa mã native ObjectiveC/Swift — chủ yếu xử lý phần native của ứng dụng iOS
+
+Thư mục ***scripts***: chứa toàn bộ script tiện ích
+
+## Thiết lập
+
+### Cấu hình
+
+Bạn có thể cập nhật cấu hình và tài nguyên di động cho ứng dụng iOS tại:
+
+-   Sao chép ***ios/configuration\_example.json*** thành ***ios/configuration.json*** và cấu hình file này với giá trị phù hợp
+    -   Đặt \`merchantId\` để bật Apple Pay
+-   File cấu hình Firebase ***ios/GoogleService-Info.plist***
+    -   Tham khảo [hướng dẫn này](https://support.google.com/firebase/answer/7015592?hl=en#zippy=%2Cin-this-article) để tải file từ dự án Firebase cho ứng dụng iOS
+
+### Tài nguyên di động
+
+-   Cập nhật ảnh trong thư mục ***ios/Mobile/Images.xcassets/AppIcon.appiconset***
+
+-   Cập nhật màn hình khởi động (splash screen): chạy lệnh sau để tạo splash screen sau khi cập nhật biểu tượng ứng dụng
+
+```bash
+yarn react-native generate-bootsplash splash/splash.png --background-color=<your_background_color> --logo-width=100 --assets-path=assets
+```
+
+### Nạp cấu hình
+
+Mỗi khi thay đổi các file cấu hình ở trên, bạn cần chạy lại các bước sau:
+
+```bash
+yarn install
+yarn config-app
+```
+
+## Chạy ứng dụng iOS
+
+Khởi động trình quản lý gói Metro của React Native:
+
+```bash
+yarn start
+```
+
+Chạy các lệnh sau để khởi động ứng dụng iOS trên trình giả lập iOS:
+
+```bash
+yarn ios-run
+```

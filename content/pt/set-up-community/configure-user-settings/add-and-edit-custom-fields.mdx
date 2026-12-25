@@ -1,0 +1,68 @@
+---
+title: Adicionar e editar campos personalizados
+---
+
+# Adicionar e editar campos personalizados
+
+Os **campos personalizados** (Custom Fields) do perfil são campos de dados adicionais que você pode incluir no perfil do usuário para guardar informações além dos atributos padrão, como nome de usuário, e-mail e senha. Com eles, você coleta, armazena e exibe informações específicas sobre os usuários no site MetaFox. Por padrão, o MetaFox inclui o grupo personalizado "About" (Sobre) e alguns campos personalizados. Veja abaixo como os campos personalizados aparecem no perfil do usuário.
+
+![Screenshot 2023-10-18 at 16.02.28.png](/images/Screenshot%202023-10-18%20at%2016.02.28.png)
+
+Neste artigo, mostramos passo a passo como criar novos grupos personalizados e seus campos. Como exemplo, vamos adicionar o grupo personalizado "Working Info" (Informações profissionais) e o campo "Company Name" (Nome da empresa) nesse grupo.
+
+## Adicionar um novo grupo personalizado
+
+Entre no AdminCP Dashboard (Painel de administração) e vá para **Members** > **Custom Fields** > **Manage Custom Section** (Membros > Campos personalizados > Gerenciar seções personalizadas).
+
+Nessa página, você vê a lista de todos os grupos personalizados disponíveis. As seções **About** e **Basic Information** (Informações básicas) vêm por padrão.
+
+![Screenshot 2024-12-03 at 09.27.22.png](/images/Screenshot%202024-12-03%20at%2009.27.22.png)
+
+Clique no botão **Add Section** (Adicionar seção) na barra de menu superior e preencha o formulário com os dados do novo grupo, como abaixo.
+
+![Screenshot 2024-12-03 at 09.31.54.png](/images/Screenshot%202024-12-03%20at%2009.31.54.png)
+
+Depois clique no botão **Create** (Criar). O grupo personalizado ativo "working" foi criado.
+
+![Screenshot 2024-12-03 at 09.32.54.png](/images/Screenshot%202024-12-03%20at%2009.32.54.png)
+
+## Adicionar campos personalizados à seção
+
+Agora vamos adicionar o campo personalizado "Company Name" ao grupo "Working Info" criado na etapa anterior.
+
+Vá para a página **AdminCP** > **Members** > **Custom Fields** > **Add Custom Field** (Adicionar campo personalizado) e preencha o formulário como na captura de tela abaixo.
+
+![Screenshot 2023-10-18 at 16.26.36.png](/images/Screenshot%202023-10-18%20at%2016.26.36.png)
+
+Há várias opções de `Editing Component` (Componente de edição), como Radios, Checkbox, TextArea etc. Neste exemplo, escolhemos Text para os usuários digitarem.
+
+Preencha os outros campos obrigatórios:
+   - **Name** (Nome): o nome do campo personalizado.
+   - **Label** (Rótulo): o rótulo exibido aos usuários. Você pode adicionar o rótulo em vários idiomas, se necessário.
+   - **Type** (Tipo): o tipo do campo personalizado (por exemplo, Text, Dropdown etc.).
+   - **Section** (Seção): a seção em que o campo será exibido (por exemplo, About, Working Info etc.).
+   - **Applicable Roles** (Funções aplicáveis): as funções de usuário às quais o campo se aplica.
+   - **Viewable Roles** (Funções que podem ver): as funções de usuário que podem ver o campo.
+   - **Active** (Ativo): ativa ou desativa o campo personalizado.
+   - **Registration** (Cadastro): ative para que o campo apareça durante o cadastro.
+   - **Include in Search** (Incluir na busca): ative para incluir o campo nos critérios de busca.
+   - **Is required** (Obrigatório): ative para tornar o campo obrigatório.
+
+Depois de preencher o formulário, clique no botão **Create**.
+
+Parabéns! Você adicionou um campo personalizado ao perfil do usuário. Os usuários podem preenchê-lo ao editar o perfil. O novo campo aparece agora na aba **About** da página de perfil.
+
+![Screenshot 2023-10-18 at 16.29.17.png](/images/Screenshot%202023-10-18%20at%2016.29.17.png)
+
+## Traduzir as frases dos campos personalizados
+
+Se o seu site MetaFox tem vários idiomas, você pode traduzir facilmente as frases do campo personalizado recém-adicionado.
+
+Vá para **AdminCP** > **Localization** > **Phrases** (Painel de administração > Localização > Frases). As chaves de tradução do rótulo e da descrição do campo personalizado "companyname" são:
+
+-   profile::phrase.companyname\_description
+-   profile::phrase.companyname\_label
+
+Adicione essas chaves e suas frases aos idiomas suportados. Depois clique no botão **Save Changes** (Salvar alterações).
+
+Agora [limpe o cache do site](/advanced-setups/configure-cache/clear-cache/) e atualize as páginas de perfil nesse idioma: o rótulo e a descrição do campo personalizado aparecerão traduzidos.

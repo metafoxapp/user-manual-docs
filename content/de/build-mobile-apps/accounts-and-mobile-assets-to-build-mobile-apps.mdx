@@ -1,0 +1,159 @@
+---
+title: Konten und Assets für den Build der Mobile Apps
+---
+
+# Konten und Assets für den Build der Mobile Apps
+
+## Anforderungen
+
+***\- Bitte befolge die Hinweise sorgfältig und stelle uns alle für den Build nötigen Informationen wie folgt bereit.***
+***\- Sind Angaben oder Assets bei der Prüfung ungültig, können wir den Build nicht fortsetzen, und du musst uns gültige Versionen nachreichen.***
+
+> **Hinweis zu Bildern:** Sende uns von jedem Bild nur **1 Version** in der richtigen Größe (in **Pixeln**) und im richtigen Format (**PNG**).
+
+## App-Details und Mobile-Assets
+
+### 1\. App-Titel
+
+![name.png](/images/name.png)
+
+![Infographic_Checklist_App_Title.png](/images/Infographic_Checklist_App_Title.png)
+
+### 2\. App-Symbole
+
+A. Haupt-App-Symbol (auf dem Startbildschirm oder in der App-Liste)
+
+-   Größe: **1024 x 1024 Pixel** (quadratisch, ohne abgerundete Ecken)
+-   Format: **PNG**
+
+![icon-1024@1x.png](/images/icon-1024@1x.png)
+
+B. Push-Benachrichtigungssymbol (für Android)
+
+-   Größe: **1024 x 1024 Pixel**
+-   Format: **PNG**
+-   Das Bild muss das Logo in **Weiß** auf transparentem Hintergrund zeigen
+
+![Screenshot 2023-06-05 at 16.38.16.png](/images/Screenshot%202023-06-05%20at%2016.38.16.png)
+
+C. Vordergrund-Symbol (Foreground)
+
+-   Größe: 1024 x 1024 Pixel
+-   Format: PNG
+-   Das Bild muss das Logo auf transparentem Hintergrund zeigen. Siehe Beispielbild unten.
+-   Damit dein App-Symbol auf Android-Geräten gut aussieht, befolge die Design-Richtlinien von Google unter [https://medium.com/google-design/designing-adaptive-icons-515af294c783](https://medium.com/google-design/designing-adaptive-icons-515af294c783)
+    -   Breite und Höhe des Hauptlogos sollten 50–60 % der Breite und Höhe des Vordergrundbilds betragen
+
+![Screenshot 2023-06-05 at 16.38.35.png](/images/Screenshot%202023-06-05%20at%2016.38.35.png)
+
+D. Hintergrund-Symbol (Background)
+
+-   Größe: 1024 x 1024 Pixel
+-   Format: PNG
+-   Das Bild darf nur den Hintergrund enthalten. Siehe Beispielbild unten.
+
+![images_icon-1024-background.png](/images/images_icon-1024-background.png)
+
+### 3\. Logo und Hintergrund der Anmeldeseite
+
+A. Hintergrundfarbe: z. B. #2681D5
+
+![screen-welcome-background.png](/images/screen-welcome-background.png)
+
+B. Logo: **960 x 260** Pixel
+Der Hintergrund des Bildes sollte ***transparent*** sein, damit es auf der Hintergrundfarbe gut aussieht.
+
+Das Logo sollte das ***App-Symbol*** und den ***App-Namen*** enthalten.
+
+Hier ein Beispiel für das Logo der phpFox-Mobile-App. Dieses Logo hat einen ***transparenten*** Hintergrund, und der App-Name ist ***weiß*** – klicke darauf, um es zu prüfen.
+
+![Screenshot 2023-06-05 at 16.35.43.png](/images/Screenshot%202023-06-05%20at%2016.35.43.png)
+
+Hinweis: Der graue Bereich im Logo ist der transparente Hintergrund.
+
+Format: beide als **PNG**
+
+### 4\. Standardfarben
+
+Nenne uns **einen Primärfarbcode** für deine Mobile App. Diese Hauptfarbe prägt das Theme deiner App. Unten siehst du unseren Standard-Farbcode als Beispiel.
+
+```js
+// Primary Color Code
+primary: '#2681D5'
+```
+
+## Konten
+
+Folgende Konten benötigen wir für den Build deiner Premium-Mobile-Apps.
+
+### Google Firebase
+
+Die Mobile Apps nutzen Firebase für Push-Benachrichtigungen und weitere Funktionen.
+
+Lege mit deinem Google-Konto ein Firebase-Projekt an und lade uns als **Owner** (Inhaber) des Projekts ein, wie in [dieser Anleitung](https://www.mobiloud.com/help/knowledge-base/how-to-invite-someone-to-my-firebase-project/) beschrieben.
+
+### Google-Developer-Konto
+
+Wenn du keine Android-App möchtest, kannst du die Registrierung für ein Google-Developer-Konto überspringen.
+
+Registriere dich im [Google-Developer-Programm](https://play.google.com/apps/publish). Siehe die [Anleitung zur Registrierung eines Google-Developer-Kontos](https://www.mobiloud.com/help/knowledge-base/how-to-register-for-a-google-developer-account/).
+Stelle sicher, dass dein Entwicklerabo aktiv ist. Den Status prüfst du, indem du dich mit dem verwendeten Google-Konto in deinem [Konto](https://play.google.com/console) anmeldest.
+
+Lade uns bitte mit der Rolle **Developer** (Entwickler) in dein Google-Developer-Konto ein. Folge der Anleitung [hier](https://support.google.com/googleplay/android-developer/answer/2528691?hl=en) und lade uns mit der E-Mail-Adresse *[mobile.phpfox4@gmail.com](mailto:mobile.phpfox4@gmail.com)* ein.
+
+### Apple-Developer-Konto
+
+Wenn du keine iOS-App möchtest, kannst du das Apple-Developer-Konto überspringen.
+
+Registriere dich im [Apple Developer Program](https://developer.apple.com/support/compare-memberships/). Siehe die [Anleitung zur Registrierung eines Apple-Developer-Kontos](https://www.mobiloud.com/help/knowledge-base/how-to-register-for-an-apple-developer-account/).
+Stelle sicher, dass dein Entwicklerabo aktiv ist. Den Status prüfst du, indem du dich mit der verwendeten Apple-ID in deinem [Konto](https://developer.apple.com/account/) auf der Entwickler-Website anmeldest.
+
+Wir brauchen 2 Einladungen von deinem Apple-Konto.
+
+**A. Apple-Developer-Konto**
+
+Wir benötigen Zugriff auf dein Apple-Developer-Konto, um Zertifikate, Bundle-ID und Provisioning-Profile der App einzurichten.
+
+\- Ist dein Apple-Developer-Konto ein **Personal**-Konto (Einzelperson), **musst du uns die Zugangsdaten geben**. Sonst können wir deine iOS-App nicht bauen. Da Apple eine Anmeldeverifizierung verlangt, können wir zu einem passenden Zeitpunkt einen kurzen Chat vereinbaren, in dem du uns bei der Verifizierung hilfst.
+
+\- Ist dein Apple-Developer-Konto vom Typ **Organization** (Organisation), kannst du uns (mit der E-Mail-Adresse [mobile-dev@phpfox.net](mailto:mobile-dev@phpfox.net)) mit der Rolle **Developer** einladen.
+Folge [dieser Anleitung, um uns einzuladen](https://www.mobiloud.com/help/knowledge-base/adding-a-new-admin-to-your-developer-apple-com-account/), und verwende die E-Mail-Adresse [mobile-dev@phpfox.net](mailto:mobile-dev@phpfox.net).
+
+***Tipp**: [Apple-Developer-Programm von Individual auf Organization umstellen](https://www.mobiloud.com/help/knowledge-base/convert-apple-developer-program-individual-to-organization/).*
+
+**B. Apple App Store Connect**
+
+Nach dem Build der iOS-App benötigen wir Zugriff auf dein App Store Connect, um den Build in TestFlight hochzuladen, damit du ihn installieren und prüfen kannst.
+
+Wie du uns in **App Store (iTunes) Connect** einlädst, erfährst du in der Anleitung [How to Invite Users to your App Store Connect Account](https://www.mobiloud.com/help/knowledge-base/how-to-invite-users-to-your-app-store-connect-account/).
+
+### Facebook-Login
+
+Dieser Punkt dient zur Einrichtung der Anmeldung mit Facebook in den Mobile Apps. Wenn du diese Funktion nicht möchtest, kannst du die Einladung in die Facebook-App überspringen.
+
+So lädst du uns als **Developer** in deine Facebook-App ein:
+
+\- Gehe auf der **Facebook-Developer-Seite** zu **My Apps** > **Add a New App** (Meine Apps > Neue App hinzufügen).
+\- Wähle eine beliebige Option (wähle **WWW**, wir helfen später bei der Konfiguration).
+\- Gib die URL deiner Website ein und folge den Anweisungen auf dem Bildschirm.
+\- Klicke anschließend im linken Menü auf "**Roles**" (Rollen) und dann auf "**Add Developers**" (Entwickler hinzufügen). Gib *"**paul.kell.353**"* ein und klicke auf **Submit** (Senden).
+
+**Bestehende Facebook-App wiederverwenden**
+
+1\. Wenn du keine neue Facebook-App für deine phpFox-App anlegen, sondern deine bestehende Facebook-App weiterverwenden möchtest, um alle Daten und Berichte zu behalten, teile uns das mit und erlaube uns, unsere Daten in deine bestehende Facebook-App zu schreiben. Halte außerdem Keystore oder Zertifikat der Facebook-App bereit (ggf. musst du sie beim Drittentwickler anfragen, der die App erstellt hat), damit wir die Daten überschreiben können.
+
+2\. Beachte: Sehr wahrscheinlich funktionieren alle Instanzen, die deine bestehende Facebook-App nutzen, nach dem Überschreiben nicht mehr. Plane vorher ein Backup ein; für Ausfälle anderer Apps nach dem Überschreiben übernehmen wir keine Verantwortung.
+
+### Website-Informationen
+
+Bitte nenne uns 3 wichtige Informationen zu deiner Website:
+
+- *Website-URL*
+
+- *Admin-Anmeldekonto*
+
+- *cPanel-/FTP-Zugang zu deinem Server*
+
+### Werbung mit Google AdMob
+
+Wenn deine Mobile Apps Werbung von Google AdMob anzeigen sollen, registriere dich bei [Google AdMob](https://admob.google.com/home/) und nenne uns die **AdMob App ID**. Andernfalls kannst du diese Angabe überspringen.

@@ -1,0 +1,53 @@
+---
+title: Thiết lập Đăng nhập bằng Apple trên ứng dụng iOS
+---
+
+# Thiết lập Đăng nhập bằng Apple trên ứng dụng iOS
+
+Bài viết này hướng dẫn bạn thiết lập Đăng nhập bằng Apple cho ứng dụng iOS. Việc thiết lập gồm 2 bước: tạo Service Key trên Apple Developer và cấu hình key đó trên trang MetaFox.
+
+## Tạo Service Key trên Apple Developer
+
+Đăng nhập vào Apple Developer và vào **Certificates, Identifiers & Profiles**.
+
+![apple 1.png](/images/apple%201.png)
+
+Nhấn nút **+** để đăng ký một identifier mới cho Đăng nhập bằng Apple. Ở trang đăng ký, chọn **Service IDs** như dưới đây.
+
+![apple2.png](/images/apple2.png)
+
+Nhấn nút **Continue** để sang bước tiếp theo và điền Identifier cùng Description.
+
+Identifier nên bắt đầu bằng Bundle ID của ứng dụng. Ví dụ, nếu ứng dụng iOS có bundle ID *com.metafoxapp.mobile*, bạn có thể dùng identifier *com.metafoxapp.mobile.apple1*.
+
+Sau đó nhấn nút **Continue**.
+
+![apple3.png](/images/apple3.png)
+
+Ở bước này, chọn tuỳ chọn **Sign in with Apple**. Sau đó nhấn nút **Configure** để cấu hình App ID.
+
+![apple5.png](/images/apple5.png)
+
+Ở màn hình **Configure Key**, chọn Bundle ID của ứng dụng iOS như dưới đây. Sau đó nhấn **Continue**.
+
+![apple4.png](/images/apple4.png)
+
+Nhấn nút **Register** để hoàn tất đăng ký.
+
+![apple6.png](/images/apple6.png)
+
+Bạn cần tải key về và ghi lại Key ID để cấu hình trên trang MetaFox.
+
+![apple7.png](/images/apple7.png)
+
+Vậy là bạn đã đăng ký thành công Identifier cho Đăng nhập bằng Apple trên Apple Developer. Tiếp theo, chúng ta cấu hình trang MetaFox cho Đăng nhập bằng Apple.
+
+## Cấu hình trang MetaFox
+
+Đăng nhập vào trang MetaFox bằng tài khoản quản trị và vào **AdminCP > App Settings > Social Connect** (Trang quản trị > Cài đặt ứng dụng > Đăng nhập mạng xã hội). Sau đó chọn thẻ **Apple** ở phía trên.
+
+Cấu hình các cài đặt như dưới đây rồi lưu lại để hoàn tất.
+
+![Screenshot 2023-05-30 at 16.54.50.png](/images/Screenshot%202023-05-30%20at%2016.54.50.png)
+
+Chúc mừng. Bạn đã hoàn tất thiết lập **Sign in with Apple** (Đăng nhập bằng Apple) cho ứng dụng iOS.

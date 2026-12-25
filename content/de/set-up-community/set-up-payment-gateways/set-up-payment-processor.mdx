@@ -1,0 +1,56 @@
+---
+title: Zahlungsabwickler einrichten
+---
+
+# Zahlungsabwickler einrichten
+
+Diese Anleitung hilft dir, Stripe als Zahlungsabwickler für Apple Pay auf deiner MetaFox-Plattform einzurichten. Stripe bietet eine robuste Lösung zur Zahlungsabwicklung, die sich nahtlos mit Apple Pay verbindet und deinen Benutzern einen reibungslosen Bezahlvorgang bietet.
+
+#### Vorteile des Zahlungsabwicklers Stripe
+
+-   Sichere Zahlungsabwicklung mit branchenüblichen Sicherheitsfunktionen.
+
+#### Voraussetzungen
+
+Du brauchst ein aktives Stripe-Konto. Erstelle und verifiziere ein Stripe-Konto, um die Zahlungsabwicklung zu aktivieren.
+
+## Stripe-Konto einrichten
+
+Sobald dein Stripe-Konto aktiv ist, musst du:
+
+-   [Apple Pay für Stripe aktivieren](https://support.stripe.com/questions/enable-apple-pay-on-your-stripe-account), wenn du Stripe mit Apple Pay nutzen möchtest
+
+![Screenshot 2025-04-23 at 10.05.32.png](/images/Screenshot%202025-04-23%20at%2010.05.32.png)
+
+-   Google Pay für Stripe aktivieren, wenn du Stripe mit Google Pay nutzen möchtest
+
+![Screenshot 2025-04-23 at 10.05.53.png](/images/Screenshot%202025-04-23%20at%2010.05.53.png)
+
+-   [**Public Key** und **Secret Key** abrufen](https://support.stripe.com/questions/locate-api-keys-in-the-dashboard)
+    -   Bewahre diese Schlüssel auf, um den Zahlungsabwickler später auf der MetaFox-Website zu konfigurieren.
+-   [Einen Webhook hinzufügen](https://stripe.com/docs/webhooks#add-a-webhook-endpoint), wie folgt:
+    -   Verwende die Endpoint URL ***https://yourdomain.com/api/v1/payment-processor/callback/stripe***. Ersetze ***yourdomain.com*** durch die tatsächliche Domain deiner MetaFox-Website.
+    -   Aktiviere folgende Stripe-Events: Payment Intent, Customer, Invoice.
+    -   Hole den Webhook-Geheimschlüssel unter **Stripe Dashboard** > **Webhooks settings**: Wähle den Webhook und kopiere den Schlüssel für die spätere Konfiguration auf der MetaFox-Website.
+
+Damit ist dein Stripe-Konto eingerichtet. Jetzt konfigurieren wir den Zahlungsabwickler für die Verbindung mit deinem Stripe-Konto.
+
+## Stripe-Zahlungsabwickler in MetaFox konfigurieren
+
+Melde dich im AdminCP (Adminbereich) an und gehe zu **App Settings** > **Payment** (App-Einstellungen > Zahlung). Bearbeite dann Apple Pay.
+
+![Screenshot 2023-08-16 at 16.53.29.png](/images/Screenshot%202023-08-16%20at%2016.53.29.png)
+
+Klicke im Bearbeitungs-Pop-up auf den Link **Click here to setup Payment Processor** (Hier klicken, um den Zahlungsabwickler einzurichten), um zur Seite Manage Processors (Abwickler verwalten) zu gelangen. Dort sind alle von MetaFox unterstützten Zahlungsabwickler aufgeführt.
+
+Klicke wie unten beim Eintrag Stripe auf **Edit** (Bearbeiten).
+
+![Screenshot 2023-08-16 at 16.51.48.png](/images/Screenshot%202023-08-16%20at%2016.51.48.png)
+
+Trage Public Key, Secret Key und Webhook Secret aus dem vorherigen Schritt ein. Achte darauf, dass das Kontrollkästchen **Active** (Aktiv) aktiviert ist.
+
+![Screenshot 2023-08-16 at 16.52.04.png](/images/Screenshot%202023-08-16%20at%2016.52.04.png)
+
+Speichere dann die Änderungen.
+
+Glückwunsch! Du hast den Zahlungsabwickler Stripe eingerichtet.

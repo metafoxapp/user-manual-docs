@@ -1,0 +1,23 @@
+---
+title: Thiết lập hệ thống lưu trữ khác nhau cho file người dùng
+---
+
+# Thiết lập hệ thống lưu trữ khác nhau cho file người dùng
+
+Giả sử bạn có một số hệ thống lưu trữ bên ngoài như Amazon S3, Digital Ocean Spaces… bên cạnh ổ đĩa của máy chủ. MetaFox cho phép thiết lập nơi lưu trữ khác nhau cho từng loại file (nhạc, video, ảnh…). Ví dụ, bạn có thể lưu video trên Amazon S3, nhạc trên Digital Ocean Spaces, còn các file khác lưu trên máy chủ. Hướng dẫn chi tiết cách thiết lập từng hệ thống lưu trữ như Amazon S3 có ở các bài khác.
+
+Trong bài này, chúng tôi giả sử các cấu hình lưu trữ đã được thiết lập đúng, và hướng dẫn từng bước cấu hình để mỗi loại file người dùng được lưu ở nơi tương ứng.
+
+Đăng nhập vào Trang quản trị. Sau đó vào **Settings** > **Storage** (Cài đặt > Lưu trữ) và chọn menu **Storages** (Nơi lưu trữ) như dưới đây.
+
+![Screenshot 2023-08-31 at 10.53.21.png](/images/Screenshot%202023-08-31%20at%2010.53.21.png)
+
+Tại đây bạn sẽ thấy danh sách nhiều loại mục, mặc định đều dùng lưu trữ cục bộ.
+
+![Screenshot 2023-08-31 at 10.55.09.png](/images/Screenshot%202023-08-31%20at%2010.55.09.png)
+
+Bây giờ, chúng ta cấu hình lưu file video trên Amazon S3 đã được thiết lập với cấu hình **s3**, rồi lưu lại.
+
+![Screenshot 2023-08-31 at 10.56.54.png](/images/Screenshot%202023-08-31%20at%2010.56.54.png)
+
+Xong. Bạn đã cấu hình lưu video trên Amazon S3. Từ giờ, video mới tải lên sẽ được lưu trên Amazon S3.

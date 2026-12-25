@@ -1,0 +1,46 @@
+---
+title: Criar pacotes de assinatura
+---
+
+# Criar pacotes de assinatura
+
+Este guia mostra, passo a passo, como configurar pacotes de assinatura no site MetaFox. Supomos que o aplicativo Subscription (Assinaturas) já foi instalado no site.
+
+Entre no site MetaFox com o usuário administrador. Depois vá para **AdminCP** > **App Settings** > **Subscription** (Painel de administração > Configurações de aplicativos > Assinaturas) e clique no link **Create New Package** (Criar novo pacote).
+
+![Screenshot 2024-03-12 at 15.48.04.png](/images/Screenshot%202024-03-12%20at%2015.48.04.png)
+
+No formulário **Create New Package**, preencha os detalhes do pacote de assinatura:
+
+-   **Title** (Título): o nome do pacote de assinatura
+-   **Description** (Descrição): a explicação sobre o pacote
+-   **User Role on Success** (Função após a assinatura): a função atribuída aos usuários que usam este pacote.
+-   **Available For User Roles** (Disponível para as funções): as funções cujos usuários podem ver e comprar o novo pacote
+-   **Enable on Registration** (Ativar no cadastro): marque para exibir o pacote no formulário de cadastro
+-   **Active** (Ativo): marque para ativar o pacote. Pacotes inativos não aparecem para os usuários.
+-   **Package that this package can be upgraded to** (Pacotes para os quais este pacote pode ser atualizado): (opcional) escolha outros pacotes para os quais o usuário deste pacote pode fazer upgrade
+-   **Free package** (Pacote gratuito): marque se o pacote é gratuito
+    -   **Price** (Preço): se o pacote não for gratuito, defina os preços nas moedas disponíveis
+-   **Recurring package** (Pacote recorrente): marque se o pacote é um plano recorrente.
+    -   **Renew type** (Tipo de renovação): automática ou manual
+    -   **Recurring period** (Período de recorrência)
+    -   **Recurring price** (Preço recorrente)
+    -   **Number of days to notify users** (Dias de antecedência para avisar os usuários) antes do vencimento da assinatura
+
+Depois de preencher todos os detalhes, clique no botão **Create** (Criar) para concluir a criação do pacote.
+
+O novo pacote aparece na página **AdminCP** > **App Settings** > **Subscription** > **Manage Packages** (Gerenciar pacotes).
+
+![Screenshot 2024-03-12 at 16.08.32.png](/images/Screenshot%202024-03-12%20at%2016.08.32.png)
+
+Crie todos os pacotes de assinatura de que sua comunidade precisa.
+
+### Ativar os pacotes de assinatura para compra
+
+Depois de adicionar os pacotes, ative-os no frontend com a configuração **Enable Subscription package** (Ativar pacotes de assinatura) em **AdminCP** > **App Settings** > **Subscription** > **Settings**.
+
+Assim, os pacotes ativos aparecem para os usuários no frontend, como abaixo.
+
+![Screenshot 2024-03-12 at 16.20.01.png](/images/Screenshot%202024-03-12%20at%2016.20.01.png)
+
+Pronto. Você configurou os pacotes de assinatura.

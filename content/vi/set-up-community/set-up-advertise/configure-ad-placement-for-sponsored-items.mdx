@@ -1,0 +1,19 @@
+---
+title: Cấu hình vị trí quảng cáo cho mục được tài trợ
+---
+
+# Cấu hình vị trí quảng cáo cho mục được tài trợ
+
+Bài viết này hướng dẫn bạn cấu hình vị trí quảng cáo cho các mục được tài trợ. Ví dụ, bạn muốn hiển thị các bài blog được tài trợ trên trang Video - Trang chủ. Làm theo các bước dưới đây để thêm một khối vào trang Video - Trang chủ và cấu hình khối đó hiển thị các bài blog được tài trợ.
+
+-   Đăng nhập vào trang MetaFox bằng tài khoản Quản trị viên cấp cao hoặc Quản trị viên. Sau đó vào trang Video - Trang chủ và bật **Editor Mode** (Chế độ chỉnh sửa). Chọn **Edit Page Content** (Sửa nội dung trang này) vì chúng ta chỉ thêm khối vào trang Video - Trang chủ. Nếu muốn thêm khối vào mọi trang, hãy dùng **Edit Site Content** (Sửa nội dung toàn trang).
+-   Nhấn biểu tượng **Plus** (dấu cộng) ở vùng ***main*** để thêm khối vào vùng này, vì chúng ta muốn blog được tài trợ hiển thị ở nội dung chính của trang.
+-   Trong biểu mẫu **Add Block** (Thêm khối), tìm *Browse Blogs* và nhấn nút **Add Block**.
+-   Sau đó cấu hình khối Browse Blogs như sau:
+    -   Thêm tiêu đề: `Sponsored Blogs`
+    -   Trong phần **Container Type** (Loại container), chọn `Blog - Main Card` cho **Grid Item Style** (Kiểu mục lưới).
+    -   Trong phần **Data Source** (Nguồn dữ liệu), nhập `/blog` cho **API URL** và `view=sponsor&limit=3` cho **Sort & Filter** (Sắp xếp & Lọc). Cấu hình này giúp khối hiển thị 3 bài blog được tài trợ.
+-   Sau đó nhấn **Add** (Thêm) để thêm khối.
+-   Bước cuối cùng là lưu thay đổi của Chế độ chỉnh sửa và **Publish Layout** (Xuất bản bố cục) để build lại giao diện web.
+
+Chúc mừng. Chúng ta đã thiết lập xong vị trí quảng cáo mới cho mục được tài trợ trên trang Video - Trang chủ. Bạn có thể làm tương tự để thêm vị trí quảng cáo cho các trang khác của trang MetaFox.

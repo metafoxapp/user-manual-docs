@@ -1,0 +1,50 @@
+---
+title: Thiết lập đăng nhập bằng TikTok
+---
+
+# Thiết lập đăng nhập bằng TikTok
+
+Bài viết này hướng dẫn bạn thiết lập Đăng nhập bằng TikTok trên trang MetaFox qua các bước sau:
+
+-   Lấy Client Key và Client Secret của TikTok API
+-   Cấu hình Đăng nhập bằng TikTok trên MetaFox
+
+### Lấy Client Key và Client Secret của TikTok API
+
+Bạn cần có tài khoản TikTok Developer để lấy Client Key và Client Secret. Nếu chưa có, hãy đăng ký tại trang TikTok Developer ([https://developers.tiktok.com/](https://developers.tiktok.com/)).
+
+Đăng nhập vào TikTok Developer, sau đó vào phần **Manage Apps** tại [https://developers.tiktok.com/apps/](https://developers.tiktok.com/apps/).
+
+![Screenshot 2023-10-04 at 11.39.43.png](/images/Screenshot%202023-10-04%20at%2011.39.43.png)
+
+Nhấn nút **Connect An App** và làm theo hướng dẫn để tạo ứng dụng dùng cho Đăng nhập bằng TikTok.
+
+![Screenshot 2023-10-04 at 11.40.04.png](/images/Screenshot%202023-10-04%20at%2011.40.04.png)
+
+Ở bước này, bạn cần điền đầy đủ thông tin bắt buộc của ứng dụng và gửi xét duyệt.
+
+![Screenshot 2023-10-04 at 11.40.24.png](/images/Screenshot%202023-10-04%20at%2011.40.24.png)
+
+Khi ứng dụng được tạo và duyệt thành công, bạn lấy **Client Key** và **Client Secret** ở trang App Details. Chúng ta sẽ cấu hình các giá trị này trên MetaFox để bật Đăng nhập bằng TikTok.
+
+Bây giờ, thêm 2 sản phẩm vào ứng dụng TikTok: **Login Kit** và **Scopes**.
+
+![image_2024-05-06_14_29_51.png](/images/image_2024-05-06_14_29_51.png)
+
+![image_2024-05-06_14_29_21.png](/images/image_2024-05-06_14_29_21.png)
+
+Sau đó cấu hình ***Web Redirect URI*** của Login Kit và ***user.info.basic*** của Scopes như ảnh.
+
+![image_2024-05-06_14_27_23.png](/images/image_2024-05-06_14_27_23.png)
+
+### Cấu hình Đăng nhập bằng TikTok trên MetaFox
+
+Đăng nhập vào Bảng điều khiển Trang quản trị và vào trang **App Settings** > **Social Connect** > **TikTok** (Cài đặt ứng dụng > Đăng nhập mạng xã hội > TikTok).
+
+Tại trang này, điền Client Key và Client Secret đã lấy ở bước trước, và dùng URL trang của bạn làm **Redirect URL** (URL chuyển hướng) như ảnh dưới đây.
+
+![Screenshot 2023-10-04 at 11.54.48.png](/images/Screenshot%202023-10-04%20at%2011.54.48.png)
+
+Nhấn nút **Save Changes** (Lưu thay đổi) để hoàn tất thiết lập Đăng nhập bằng TikTok. Lựa chọn đăng nhập bằng TikTok giờ đã có trên biểu mẫu Đăng ký như dưới đây.
+
+![Screenshot 2023-10-04 at 12.00.57.png](/images/Screenshot%202023-10-04%20at%2012.00.57.png)

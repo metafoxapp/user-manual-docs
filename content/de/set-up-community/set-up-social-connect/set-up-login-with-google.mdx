@@ -1,0 +1,45 @@
+---
+title: Login mit Google einrichten
+---
+
+# Login mit Google einrichten
+
+Mit "Login with Google" (Mit Google anmelden) greifen Benutzer bequem mit ihren Google-Zugangsdaten auf deine Plattform zu. Dafür brauchst du eine Client ID und ein Client Secret aus der Google API Console. Dieser Artikel führt dich Schritt für Schritt durch den Vorgang.
+
+**Projekt in der Google API Console erstellen**
+
+Melde dich in der Google API Console an: Öffne die [Google API Console](https://console.developers.google.com/) und melde dich mit deinem Google-Konto an. Erstelle dann ein neues Projekt und wähle es aus.
+
+![Screenshot 2023-08-31 at 09.54.41.png](/images/Screenshot%202023-08-31%20at%2009.54.41.png)
+
+**Anmeldedaten erstellen**
+
+Öffne "Credentials" (Anmeldedaten): Wähle in der Seitenleiste "Credentials". Klicke auf "Create Credentials" (Anmeldedaten erstellen) und wähle "OAuth client ID" (OAuth-Client-ID).
+
+![Screenshot 2023-08-31 at 09.59.10.png](/images/Screenshot%202023-08-31%20at%2009.59.10.png)
+
+Wähle als Anwendungstyp "Web application" (Webanwendung).
+
+Konfiguriere **Authorized Redirect URIs** (Autorisierte Weiterleitungs-URIs) und **Authorized JavaScript Origins** (Autorisierte JavaScript-Quellen): Gib die URIs an, zu denen Benutzer nach dem Erteilen der Berechtigungen geleitet werden. Das ist meist die URL deiner MetaFox-Website wie im Screenshot, nur mit deiner Domain.
+
+![Screenshot 2023-08-31 at 10.02.49.png](/images/Screenshot%202023-08-31%20at%2010.02.49.png)
+
+![Screenshot 2024-05-30 at 11.10.56.png](/images/Screenshot%202024-05-30%20at%2011.10.56.png)
+
+**Client ID und Client Secret erhalten**
+
+Öffne deine Anmeldedaten: Unter "Credentials" findest du die Liste deiner Anmeldedaten. Klicke auf die neu erstellte OAuth-Client-ID. Dort findest du Client ID und Client Secret.
+
+![Screenshot 2023-08-31 at 10.05.25.png](/images/Screenshot%202023-08-31%20at%2010.05.25.png)
+
+Diese brauchst du, um "Login with Google" in deine Anwendung einzubinden.
+
+**Client ID und Client Secret auf der MetaFox-Website eintragen**
+
+Melde dich im AdminCP (Adminbereich) deiner MetaFox-Website an. Gehe dann zu **App Settings** > **Social Connect** (App-Einstellungen > Social Login). Wähle oben das Menü **Google** und trage die erhaltene Client ID und das Client Secret ein.
+
+Vergiss nicht, das Kontrollkästchen **Enable Google Login** (Google-Login aktivieren) zu aktivieren.
+
+![Screenshot 2023-08-31 at 09.45.01.png](/images/Screenshot%202023-08-31%20at%2009.45.01.png)
+
+Glückwunsch! Der Login mit Google ist eingerichtet. Die Schaltfläche für den Google-Login erscheint im Anmelde- und im Registrierungsformular.

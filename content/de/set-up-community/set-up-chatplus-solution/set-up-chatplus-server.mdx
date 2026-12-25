@@ -1,0 +1,204 @@
+---
+title: ChatPlus-Server einrichten
+---
+
+# ChatPlus-Server einrichten
+
+Dieser Artikel zeigt dir, wie du ChatPlus selbst auf deinem Server einrichtest. Wir gehen davon aus, dass du mit der Verwaltung von Linux-Servern und Docker vertraut bist, das Terminal bedienen kannst, per SSH mit root-/Superuser-Rechten zugreifst und die nötige Software wie Git, Docker und Nginx/Apache als Reverse Proxy installieren kannst.
+
+Wenn du mit der Einrichtung des ChatPlus-Servers nicht vertraut bist, eröffne gern ein Ticket und fordere unseren Support an. Die erste Einrichtung ist kostenlos.
+
+Installiere und starte zuerst folgende Software auf deinem Linux-Server:
+
+-   Docker und Docker-compose
+-   Nginx oder Apache (als Reverse Proxy)
+-   Git
+
+Dann richten wir den ChatPlus-Server ein.
+
+## Subdomains für den ChatPlus-Server konfigurieren
+
+-   Lege 2 verschiedene Domains oder Subdomains für Chat und Anrufe an, z. B. [chat.yourdomain.com](http://chat.yourdomain.com) und [voip.yourdomain.com](http://voip.yourdomain.com)
+-   Konfiguriere diese 2 Domains/Subdomains im Reverse-Proxy-Server (Nginx oder Apache) für WebSocket.
+    -   Richte SSL für die Domains/Subdomains ein
+    -   Leite Anfragen an die Chat-Domain/-Subdomain an Port 3000 weiter (Standardport von ChatPlus), z. B. [http://127.0.0.1:3000](http://127.0.0.1:3000). Du kannst einen anderen Port für ChatPlus verwenden, musst ihn dann aber wie unten beschrieben in den Dateien `docker-compose.yml` und `chatplus.env` für den Chat eintragen.
+    -   Leite Anfragen an die Anruf-Domain/-Subdomain an Port 8443 weiter (Standardport der Anruffunktion), z. B. [https://127.0.0.1:8443](https://127.0.0.1:8443). Du kannst einen anderen Port verwenden, musst ihn dann aber wie unten beschrieben für den Anruf-/VoIP-Server konfigurieren.
+
+Ein Konfigurationsbeispiel findest du unter [Reverse Proxy mit Nginx einrichten](/set-up-community/set-up-chatplus-solution/set-up-reverse-proxy-with-nginx/).
+
+## Chat einrichten
+
+-   Lege den Hauptordner für den Chat an, z. B. `/var/www/chatplus/chat`
+-   Erstelle im Hauptordner die Dateien `docker-compose.yml` und `chatplus.env` wie folgt:
+
+docker-compose.yml
+```
+services:
+  
+  chatplus:
+    image: foxsystem/metafox-chatplus:latest
+    command: >
+      bash -c
+        "for i in `seq 1 30`; do
+          node main.js &&
+          s=$$? && break || s=$$?;
+          echo \"Tried $$i times. Waiting 5 secs...\";
+          sleep 5;
+        done; (exit $$s)"
+    restart: unless-stopped
+    volumes:
+      - ./uploads:/app/uploads
+    env_file:
+      - ./.env
+    environment:
+      - MONGO_OPLOG_URL=mongodb://chatplusdb:27017/local
+    depends_on:
+      - chatplusdb
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    ports:
+      - 3000:3000
+    networks:
+      - "chatplus-tier"
+
+  chatplusdb:
+    image: mongo:4.4
+    restart: unless-stopped
+    volumes:
+      - ./data/db:/data/db
+    command: mongod --oplogSize 128 --replSet rs0 --storageEngine=wiredTiger
+    networks:
+      - "chatplus-tier"
+
+  chatplusdb-init-replica:
+    image: mongo:4.4
+    command: >
+      bash -c
+        "for i in `seq 1 30`; do
+          mongo chatplusdb/rocketchat --eval \"
+            rs.initiate({
+              _id: 'rs0',
+              members: [ { _id: 0, host: 'localhost:27017' } ]})\" &&
+          s=$$? && break || s=$$?;
+          echo \"Tried $$i times. Waiting 5 secs...\";
+          sleep 5;
+        done; (exit $$s)"
+    depends_on:
+      - chatplusdb
+    networks:
+      - "chatplus-tier"
+networks:
+  chatplus-tier:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1300
+
+```
+
+chatplus.env
+```
+# ChatPlus server environment variables
+# Please update values for these variables before starting ChatPlus server
+
+PORT=3000
+ROOT_URL=http://localhost:3000
+MONGO_URL=mongodb://chatplusdb:27017/rocketchat
+MONGO_OPLOG_URL=mongodb://chatplusdb:27017/local
+MAIL_URL=smtp://[ chatplus_service_smtp_email ]:[ chatplus_service_smtp_password ]@[ chatplus_service_smtp_host ]:[ chatplus_service_smtp_port ]
+ADMIN_USERNAME=[ chatplus_service_admin_user ]
+ADMIN_PASSWORD=[ chatplus_service_admin_password ]
+ADMIN_EMAIL=[ chatplus_service_admin_email ]
+SECRET_CODE=[ chatplus_service_secret_code ]
+NODE_ENV=production
+METAFOX_LICENSE_ID=[ metafox_license_key ]
+METAFOX_LICENSE_KEY=[ metafox_license_private_key ]
+
+```
+
+- Wenn du statt des Standardports 3000 einen eigenen Port verwendest, trage ihn in der `docker-compose.yml` ein.
+
+- Aktualisiere die Umgebungsvariablen für den Chat, indem du die Platzhalter in eckigen Klammern [ ] durch die passenden Werte ersetzt. Setze die Variable SECRET_CODE unbedingt auf eine zufällige Zeichenkette. Sie verbindet den ChatPlus-Server mit deiner MetaFox-Website und muss geheim bleiben.
+
+#### Chat-Server starten
+
+-   Führe folgende Befehle aus, um die Docker-Images herunterzuladen/zu aktualisieren und die Container zu starten:
+
+```bash
+cd /var/www/chatplus/chat
+docker-compose pull
+docker-compose up -d
+```
+
+-   Sobald die ChatPlus-Container laufen, prüfe, ob die Setup-Seite unter [https://chat.yourdomain.com](https://chat.yourdomain.com) erreichbar ist. Dort musst du aber jetzt keine Einrichtungsschritte durchführen. Das geschieht automatisch bei der Konfiguration im AdminCP der MetaFox-Website.
+
+## ChatPlus auf der MetaFox-Website konfigurieren
+
+-   Installiere die App **ChatPlus** im AdminCP (Adminbereich). Nach dem Kauf der ChatPlus-Lösung findest du die App unter **AdminCP > Apps > Purchased** (Adminbereich > Apps > Gekauft). Ist sie dort nicht vorhanden, eröffne ein Support-Ticket im [Kundenbereich](https://clients.phpfox.com/).
+-   Gehe zur Seite **AdminCP > App Settings > ChatPlus** (Adminbereich > App-Einstellungen > ChatPlus)
+-   Konfiguriere unter **Settings** (Einstellungen) Folgendes und speichere:
+    -   **Server**: die URL der Chat-Domain/-Subdomain. In unserem Beispiel "[https://chat.yourdomain.com](https://chat.yourdomain.com)".
+    -   **ChatPlus Secret Code** (Geheimcode für ChatPlus): dieselbe Zeichenkette wie SECRET\_CODE in der Datei `chatplus.env`
+    -   Konfiguriere die iOS-Einstellungen für Push-Benachrichtigungen in deiner iOS-App, z. B. iOS Bundle ID, APN Key, APN Key ID und Apple Team ID.
+    -   **Select Video Bridge Service** (Video-Bridge-Dienst auswählen): Wähle vorerst "Free Video Bridge Service" oder "phpFox Video Bridge Service". Einen selbst gehosteten Anrufdienst und alle zugehörigen Einstellungen kannst du später einrichten.
+        -   Mit *Free Video Bridge Service* nutzen Anrufe den kostenlosen Dienst von Jitsi Meet
+        -   Mit *phpFox Video Bridge Service* wird der Dienst von phpFox mit begrenzter Nutzung bereitgestellt.
+-   Klicke unter **Sync Users** (Benutzer synchronisieren) auf **Sync Users**, um Benutzer manuell von der MetaFox-Website zu ChatPlus zu synchronisieren. Der ChatPlus-Server benötigt bei der ersten Einrichtung die Daten der vorhandenen Benutzer. Neue Registrierungen und Änderungen an Benutzerdaten werden danach automatisch synchronisiert.
+
+## Ordner und Umgebung für die integrierte Anruffunktion einrichten (optional)
+
+Der ChatPlus-Server unterstützt den Standard-VoIP-Server von [Jitsi](https://meet.jit.si/) für Sprach-/Videoanrufe. Für eine bessere Leistung richte ihn bitte **getrennt** vom ChatPlus-Server ein. Die vollständige Anleitung findest du [hier](https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker).
+
+Nach der Installation des Jitsi-VoIP-Servers musst du einige Konfigurationen anpassen, um das Jitsi-Branding durch dein eigenes zu ersetzen. Ersetze die Platzhalter in eckigen Klammern \[\] durch die passenden Werte.
+
+### Jitsi JWT aktivieren
+
+Damit der VoIP-Server nur Anrufe von deiner phpFox-Website annimmt, aktiviere Jitsi JWT:
+
+-   Öffne `voip_folder/.env` und ändere die folgenden Werte:
+
+    ```bash
+    ENABLE_AUTH=1
+    ENABLE_GUESTS=0
+    AUTH_TYPE=jwt
+    JWT_APP_ID=[your_app_id_configs_in_phpfox_chatplus_app_in_section_call_server]
+    JWT_APP_SECRET=[your_app_secret_configs_in_phpfox_chatplus_app_in_section_call_server]
+    ```
+-   Lösche den Ordner ~/.jitsi-meet-config/ und starte den VoIP-Docker neu.
+-   Aktiviere außerdem **JWT Authentication** (JWT-Authentifizierung) und trage dieselben Werte für JWT\_APP\_ID und JWT\_APP\_SECRET auf der Seite **AdminCP > Apps > ChatPlus > Settings** ein.
+
+![Screen Shot 2023-03-17 at 17.06.43.png](/images/Screen%20Shot%202023-03-17%20at%2017.06.43.png)
+
+### Standard-Webkonfiguration von Jitsi ändern
+
+Gehe zu `~/.jitsi-meet-config/web` und ändere die folgenden Werte in der Datei `interface_config.js`:
+
+```js
+SHOW_BRAND_WATERMARK=false
+SHOW_JITSI_WATERMARK=false
+APP_NAME=[YOUR_APP_NAME]
+NATIVE_APP_NAME=[YOUR_APP_NAME]
+MOBILE_APP_PROMO= true
+MOBILE_DOWNLOAD_LINK_ANDROID=[GOOGLE_PLAY_STORE_LINK_TO_DOWNLOAD_APP]
+MOBILE_DOWNLOAD_LINK_IOS=[APPLE_STORE_LINK_TO_DOWNLOAD_APP]
+ANDROID_APP_PACKAGE=[ANDROID_BUNDLE_ID]
+APP_SCHEME=[IOS_BUNDLE_ID]
+```
+
+### Bilder/Logos der Jitsi-Weboberfläche aktualisieren
+
+-   Führe "docker ps" aus, um die ID des laufenden Containers jiti-web zu ermitteln.
+-   Öffne den Docker-Container des Dienstes `jiti-web`:
+
+    ```bash
+    docker exec -it container_id bin/bash
+    ```
+-   Wechsle in das Bildverzeichnis:
+
+    ```bash
+    cd /usr/share/jitsi-meet/images
+    ```
+-   Ersetze die gewünschten Bilder/Logos:
+    -   `watermark.png` -> Wasserzeichen während Video-/Sprachanrufen, wenn das Flag SHOW\_JITSI\_WATERMARK true ist
+    -   `logo-deep-linking.png` -> Bild oben auf der Deep-Linking-Seite (wenn keine mobile App installiert ist), wenn das Flag MOBILE\_APP\_PROMO true ist
+    -   `jitsiLogo.png`, `JitsiLogo_square.png`

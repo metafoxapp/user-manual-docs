@@ -1,0 +1,46 @@
+---
+title: Abonnementpakete erstellen
+---
+
+# Abonnementpakete erstellen
+
+Diese Anleitung zeigt dir Schritt für Schritt, wie du Abonnementpakete auf der MetaFox-Website einrichtest. Wir gehen davon aus, dass die App Subscription (Abonnements) installiert ist.
+
+Melde dich mit einem Administratorkonto auf deiner MetaFox-Website an. Gehe dann zu **AdminCP** > **App Settings** > **Subscription** (Adminbereich > App-Einstellungen > Abonnements) und klicke auf den Link **Create New Package** (Neues Paket erstellen).
+
+![Screenshot 2024-03-12 at 15.48.04.png](/images/Screenshot%202024-03-12%20at%2015.48.04.png)
+
+Fülle im Formular **Create New Package** die Angaben zum Abonnementpaket aus:
+
+-   **Title** (Titel): der Name des Pakets
+-   **Description** (Beschreibung): eine Erläuterung zum Paket
+-   **User Role on Success** (Rolle nach Abschluss): die Rolle, die Benutzern mit diesem Paket zugewiesen wird.
+-   **Available For User Roles** (Verfügbar für Rollen): Rollen, deren Benutzer das Paket sehen und kaufen können
+-   **Enable on Registration** (Bei Registrierung anbieten): aktivieren, um das Paket im Registrierungsformular anzubieten
+-   **Active** (Aktiv): aktivieren, um das Paket freizuschalten. Inaktive Pakete sehen Benutzer nicht.
+-   **Package that this package can be upgraded to** (Mögliche Upgrade-Pakete): (optional) andere Pakete, auf die Benutzer dieses Pakets upgraden können
+-   **Free package** (Kostenloses Paket): aktivieren, wenn das Paket kostenlos ist
+    -   **Price** (Preis): bei kostenpflichtigen Paketen die Preise in den verfügbaren Währungen
+-   **Recurring package** (Wiederkehrendes Paket): aktivieren, wenn es sich um einen wiederkehrenden Tarif handelt.
+    -   **Renew type** (Verlängerungsart): automatisch oder manuell
+    -   **Recurring period** (Abrechnungszeitraum)
+    -   **Recurring price** (Wiederkehrender Preis)
+    -   **Number of days to notify users** (Tage für Benachrichtigung) vor Ablauf des Abonnements
+
+Klicke nach dem Ausfüllen auf **Create** (Erstellen), um das Paket anzulegen.
+
+Das neue Paket erscheint auf der Seite **AdminCP** > **App Settings** > **Subscription** > **Manage Packages** (Pakete verwalten).
+
+![Screenshot 2024-03-12 at 16.08.32.png](/images/Screenshot%202024-03-12%20at%2016.08.32.png)
+
+Erstelle so alle Abonnementpakete, die deine Community braucht.
+
+### Abonnementpakete zum Kauf freigeben
+
+Nach dem Anlegen der Pakete musst du sie im Frontend freigeben, indem du unter **AdminCP** > **App Settings** > **Subscription** > **Settings** die Einstellung **Enable Subscription package** (Abonnementpakete aktivieren) einschaltest.
+
+Danach sehen Benutzer deine aktiven Pakete wie unten im Frontend.
+
+![Screenshot 2024-03-12 at 16.20.01.png](/images/Screenshot%202024-03-12%20at%2016.20.01.png)
+
+Das war's. Du hast die Abonnementpakete eingerichtet.

@@ -1,0 +1,56 @@
+---
+title: Thiết lập bộ xử lý thanh toán
+---
+
+# Thiết lập bộ xử lý thanh toán
+
+Hướng dẫn này giúp bạn thiết lập Stripe làm bộ xử lý thanh toán cho Apple Pay trên nền tảng MetaFox. Stripe là giải pháp xử lý thanh toán mạnh mẽ, tích hợp liền mạch với Apple Pay, mang lại trải nghiệm giao dịch gọn gàng cho người dùng.
+
+#### Lợi ích của bộ xử lý thanh toán Stripe
+
+-   Xử lý thanh toán an toàn với các tính năng bảo mật theo tiêu chuẩn ngành.
+
+#### Yêu cầu trước
+
+Trước khi bắt đầu, bạn cần có một tài khoản Stripe đang hoạt động. Bạn phải tạo và xác minh tài khoản Stripe để có thể xử lý thanh toán.
+
+## Thiết lập tài khoản Stripe
+
+Khi đã có tài khoản Stripe đang hoạt động, bạn cần:
+
+-   [Bật Apple Pay cho Stripe](https://support.stripe.com/questions/enable-apple-pay-on-your-stripe-account) nếu định dùng Stripe với Apple Pay
+
+![Screenshot 2025-04-23 at 10.05.32.png](/images/Screenshot%202025-04-23%20at%2010.05.32.png)
+
+-   Bật Google Pay cho Stripe nếu định dùng Stripe với Google Pay
+
+![Screenshot 2025-04-23 at 10.05.53.png](/images/Screenshot%202025-04-23%20at%2010.05.53.png)
+
+-   [Lấy **Public Key** và **Secret Key**](https://support.stripe.com/questions/locate-api-keys-in-the-dashboard)
+    -   Lưu lại các key này để cấu hình bộ xử lý thanh toán trên trang MetaFox sau.
+-   [Thêm webhook](https://stripe.com/docs/webhooks#add-a-webhook-endpoint) như sau:
+    -   Dùng Endpoint URL ***https://yourdomain.com/api/v1/payment-processor/callback/stripe***, thay ***yourdomain.com*** bằng tên miền thực tế của trang MetaFox.
+    -   Bật các sự kiện Stripe sau: Payment Intent, Customer, Invoice.
+    -   Lấy secret của webhook trong **Stripe Dashboard** - **Webhooks settings**, chọn webhook và lấy secret để cấu hình trên trang MetaFox sau.
+
+Vậy là bạn đã thiết lập xong tài khoản Stripe. Tiếp theo, cấu hình bộ xử lý thanh toán để tích hợp với tài khoản Stripe.
+
+## Cấu hình bộ xử lý thanh toán Stripe trên MetaFox
+
+Đăng nhập vào Trang quản trị và vào **App Settings** > **Payments** (Cài đặt ứng dụng > Thanh toán). Sau đó sửa Apple Pay.
+
+![Screenshot 2023-08-16 at 16.53.29.png](/images/Screenshot%202023-08-16%20at%2016.53.29.png)
+
+Trong cửa sổ sửa, nhấn liên kết **Click here to setup Payment Processor** (Nhấn vào đây để thiết lập bộ xử lý thanh toán) để mở trang Quản lý bộ xử lý. Trang này liệt kê tất cả bộ xử lý thanh toán được hỗ trợ trên MetaFox.
+
+Nhấn tuỳ chọn **Edit** (Sửa) của mục Stripe như dưới đây.
+
+![Screenshot 2023-08-16 at 16.51.48.png](/images/Screenshot%202023-08-16%20at%2016.51.48.png)
+
+Điền Public Key, Secret Key và Webhook Secret lấy ở bước trước. Đảm bảo ô **Active** (Hoạt động) cũng được đánh dấu.
+
+![Screenshot 2023-08-16 at 16.52.04.png](/images/Screenshot%202023-08-16%20at%2016.52.04.png)
+
+Sau đó lưu thay đổi.
+
+Chúc mừng! Bạn đã hoàn tất thiết lập bộ xử lý thanh toán Stripe.

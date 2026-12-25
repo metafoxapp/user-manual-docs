@@ -1,0 +1,99 @@
+---
+title: Configurar a chave de API do Google
+---
+
+# Configurar a chave de API do Google
+
+Uma chave de API é um identificador único. Sempre que você usa a API do Google Maps ou do YouTube, precisa incluir uma chave ou outras credenciais para validar a requisição.
+
+A chave de API do Google é necessária para que vários aplicativos e páginas exibam o conteúdo de forma correta e completa, como mapas, locais, YouTube, datas... Este guia mostra como obter e configurar a chave de API do Google com todos os serviços fundamentais.
+
+## Criar o app do Google
+
+Primeiro, crie um app do Google para gerar a chave.
+
+1/ Acesse o Google Console e entre na sua conta Google.
+
+[https://console.cloud.google.com/apis/dashboard?project=php-app-9d6e6](https://console.cloud.google.com/apis/dashboard?project=php-app-9d6e6)
+
+2/ Selecione **Create Project** (Criar projeto) no painel do Console ou abra o menu de projetos e clique no símbolo **+** na janela para criar um novo projeto.
+
+![image2022-11-22_16-50-48.png](/images/image2022-11-22_16-50-48.png)
+
+3/ Informe o nome do novo projeto, escolha a preferência de notificação por e-mail e, por fim, escolha Yes para aceitar os Termos de Serviço >> **Create** (Criar).
+
+![image2022-11-22_16-51-46.png](/images/image2022-11-22_16-51-46.png)
+
+## Ativar serviços no app do Google
+
+No painel do projeto, clique em **Go to APIs overview** (Ir para a visão geral das APIs) na seção API.
+
+![image2022-11-22_16-53-8.png](/images/image2022-11-22_16-53-8.png)
+
+Na página seguinte, escolha **Enable APIs and Services** (Ativar APIs e serviços) no topo.
+
+![image2022-11-22_16-53-20.png](/images/image2022-11-22_16-53-20.png)
+
+Você verá a biblioteca de serviços disponíveis para o app. Encontre os serviços que deseja ativar na lista ou use a caixa de busca.
+
+![image2022-11-22_16-53-59.png](/images/image2022-11-22_16-53-59.png)
+
+A seguir, mostramos como ativar um serviço, por exemplo a "Google Calendar API", essencial para exibir datas e horários em vários componentes.
+
+1.  Digite "Google Calendar API" na caixa de busca e selecione-a na lista de resultados.
+
+![image2022-11-22_16-54-42.png](/images/image2022-11-22_16-54-42.png)
+
+2.  Selecione **Enable** (Ativar) para ativar o serviço. Pronto, *o serviço foi ativado* no seu app do Google.
+
+![image2022-11-22_17-16-23.png](/images/image2022-11-22_17-16-23.png)
+
+Ative os serviços abaixo no seu app do Google para que todas as configurações funcionem e o conteúdo seja exibido corretamente no site.
+
+**Serviços de mapas e localização:**
+
+-   Google Places API Web Service
+
+-   Google Places API (New) (a partir do phpFox v5.2.7)
+
+-   Google Maps Geocoding API
+
+-   Google Maps Geolocation API
+
+-   Google Maps JavaScript API
+
+-   Google Static Maps API
+
+**Serviços do YouTube:**
+
+-   YouTube Data API v3
+
+## Gerar a chave de API no app do Google
+
+Depois de ativar os serviços necessários, gere a chave de API para usar nas configurações do phpFox.
+
+Volte ao **Dashboard** (Painel) e selecione **Credentials** (Credenciais) no menu à esquerda.
+
+![image2022-11-22_17-19-24.png](/images/image2022-11-22_17-19-24.png)
+
+Selecione **Create credentials** (Criar credenciais) e escolha **API key** (Chave de API) na lista.
+
+![image2022-11-22_17-22-13.png](/images/image2022-11-22_17-22-13.png)
+
+Uma janela mostrará a **chave de API gerada** do app. Agora você tem a sua chave de API do Google; *anote-a*.
+
+![image2022-11-22_17-25-9.png](/images/image2022-11-22_17-25-9.png)
+
+## Configurar a chave de API do Google no MetaFox
+
+Com a chave em mãos, configure-a no MetaFox.
+
+No AdminCP, digite "**Google Map API Key**" na caixa de busca de configurações e selecione o resultado, ou vá para **AdminCP > Settings > Site Settings** (Painel de administração > Configurações > Configurações do site).
+
+![Screen Shot 2023-02-12 at 23.43.34.png](/images/Screen%20Shot%202023-02-12%20at%2023.43.34.png)
+
+Informe a sua chave de API do Google Maps na configuração e clique em **Save Changes** (Salvar alterações).
+
+Repita o passo acima para buscar e configurar a opção "**YouTube Data API Key**" com a sua chave de API do Google.
+
+Parabéns, você configurou as chaves de API do Google no seu site MetaFox.

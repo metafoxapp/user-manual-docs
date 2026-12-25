@@ -1,0 +1,33 @@
+---
+title: Anforderungen an den ChatPlus-Server
+---
+
+# Anforderungen an den ChatPlus-Server
+
+Der ChatPlus-Server muss mit **Docker** auf einem dedizierten Server oder VPS mit Linux (z. B. Ubuntu, CentOS, Debian) installiert werden. Generell gilt: Je leistungsfähiger der Server, desto mehr Benutzer kann ChatPlus bedienen.
+
+Unsere Empfehlung für die Serverkonfiguration von ChatPlus:
+
+### FÜR CHAT-FUNKTIONEN
+
+**Mindestanforderungen**  
+\- 1 Kern (2 GHz)  
+\- 1 GB RAM  
+\- 30 GB SSD  
+Diese Mindestkonfiguration reicht für kleine Installationen mit bis zu 200 Benutzern, davon bis zu 50 gleichzeitig aktiv, und geringer Aktivität bei Uploads, Teilen und Chat.
+
+**Empfohlene Anforderungen**  
+\- 2 Kerne (2 GHz)  
+\- 2 GB RAM  
+\- 40 GB SSD  
+Diese Konfiguration eignet sich für kleine Installationen mit bis zu 500 Benutzern, davon bis zu 100 gleichzeitig aktiv, und mittlerer Aktivität bei Uploads, Teilen und Chat.
+
+### FÜR AUDIO-/VIDEOANRUFE
+
+**Empfohlene Anforderungen**  
+\- Intel Xeon Platinum 8000 3,6 GHz x 4 Kerne  
+\- RAM: 8 GB  
+\- Speicher: 250 GB  
+\- Netzwerkbandbreite: mindestens 250 Mbit/s
+
+Diese Konfiguration bedient 50 Benutzer, die gleichzeitig Video und Audio streamen (standardmäßig 720p).

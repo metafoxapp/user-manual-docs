@@ -1,0 +1,78 @@
+---
+title: Como funcionam as assinaturas
+---
+
+# Como funcionam as assinaturas
+
+Este artigo ajuda você a entender as principais configurações que afetam as assinaturas e os casos de uso mais comuns.
+
+## Configurações que afetam o fluxo
+
+### Configurações do site
+
+As configurações do site abaixo controlam o comportamento do fluxo de assinatura:
+
+#### Default Downgraded User Role (Função padrão após rebaixamento)
+
+Quando uma assinatura vence ou é cancelada (pelo usuário ou pelo administrador), se o pacote não tiver a opção "Default Package For Canceled or Expired Subscription" configurada, o usuário volta para esta função.
+
+#### Enable Subscription Packages (Ativar pacotes de assinatura)
+
+O administrador precisa ativar esta configuração para usar o recurso de assinaturas.
+
+#### Is a Subscription required in Registration? (Exigir assinatura no cadastro?)
+
+Obriga os usuários a escolher um pacote ao criar a conta. Se o usuário escolher um pacote pago, precisa pagar a fatura ou escolher outro pacote (gratuito ou pago). Os usuários só acessam os recursos do site depois que a assinatura é ativada.
+
+#### Extra Days For Subscriptions Before They Expire Completely (Dias extras antes do vencimento definitivo)
+
+Número de dias extras adicionados a uma fatura antes de ela ser marcada como vencida.
+
+### Configurações do pacote
+
+As configurações de cada pacote abaixo controlam o comportamento da assinatura individual:
+
+#### User Role On Success (Função após a assinatura)
+
+A função atribuída quando a assinatura é ativada.
+
+#### Packages that this package can be upgraded to (Pacotes para os quais este pacote pode ser atualizado)
+
+Os pacotes que os usuários veem quando a assinatura do pacote atual está ativa.
+
+#### Default Package For Canceled or Expired Subscription (Pacote padrão para assinaturas canceladas ou vencidas)
+
+Quando a assinatura de um usuário vence ou é cancelada (pelo usuário ou pelo administrador), o sistema verifica primeiro esta configuração para rebaixá-lo para este pacote. Isso significa criar uma nova assinatura ativa no pacote de rebaixamento, que normalmente é o pacote gratuito padrão.
+
+#### Available For User Roles (Disponível para as funções)
+
+As funções que podem ver este pacote.
+
+## Casos de uso comuns
+
+### Exigir a escolha de um pacote no cadastro
+
+Quando o administrador quer que os usuários escolham um pacote ao criar a conta:
+
+1. Ative a configuração do site "Is a Subscription required in Registration?" em:
+   - [AdminCP > App Settings > Subscription > Settings](https://your_domain/admincp/app/subscription/setting) (Painel de administração > Configurações de aplicativos > Assinaturas > Configurações)
+
+2. Ao criar os pacotes, você precisa:
+   - Ativar a configuração "Enable on Registration?" (Ativar no cadastro?)
+   - Selecionar a função "Guest User" (Visitante) para que usuários sem conta vejam o pacote
+
+3. **Recomendação**: se você criar um pacote gratuito padrão para os usuários experimentarem antes de comprar outros pacotes, tenha uma função intermediária. Ela será a função padrão depois que o usuário criar a conta. Atualize a configuração "Role on Registration" (Função no cadastro) com a função intermediária em [https://your_domain/admincp/user/setting/registration](https://your_domain/admincp/user/setting/registration).
+
+   Essa configuração evita situações de impasse. Por exemplo:
+   - Os pacotes gratuito e pago têm "Guest User" como função que pode vê-los
+   - O pacote gratuito muda a conta para "Register User"
+   - O pacote pago muda a função do usuário para "VIP"
+   - Se o usuário escolher um pacote pago ao criar a conta, não consegue ver o pacote gratuito, porque a função que pode ver o pacote gratuito não inclui "Register User"
+   - Isso cria um impasse: o usuário não consegue voltar e escolher o pacote gratuito
+
+   Em caso de dúvidas, abra um ticket em [https://clients.phpfox.com](https://clients.phpfox.com).
+
+## Documentação relacionada
+
+- [Criar pacotes de assinatura](/set-up-community/set-up-subscription/create-subscription-packages/)
+- [Ativar assinatura no cadastro](/set-up-community/set-up-subscription/enable-subscription-on-registration/)

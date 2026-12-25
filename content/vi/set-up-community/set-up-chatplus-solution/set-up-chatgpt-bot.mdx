@@ -1,0 +1,51 @@
+---
+title: Thiết lập bot ChatGPT
+---
+
+# Thiết lập bot ChatGPT
+
+Bài viết này hướng dẫn bạn thiết lập bot ChatGPT trên trang MetaFox.
+
+### Yêu cầu trước
+
+-   Bot ChatGPT hiện chỉ hỗ trợ cho [**ChatPlus**](https://appstore.phpfox.com/apps/chatplus/). Vì vậy bạn cần mua và cài ChatPlus trên trang trước.
+-   Cần có OpenAI key để dùng API của OpenAI. OpenAI tính phí theo mức sử dụng API, bạn nên xem [bảng giá](https://openai.com/pricing) trước.
+
+### Lấy OpenAI key
+
+Giả sử bạn đã đăng ký tài khoản trên trang OpenAI tại [https://openai.com](https://openai.com/) và đăng ký gói API phù hợp. Hãy đăng nhập bằng thông tin hiện có.
+
+Bây giờ bạn có thể tạo API key. API key dùng để xác thực các request của bạn tới API của OpenAI.
+
+-   Vào phần cài đặt tài khoản OpenAI, thường nằm ở ảnh đại diện tài khoản hoặc biểu tượng cài đặt.
+-   Tìm phần **API Key** và nhấn "Generate API Key" (hoặc nút tương tự) để tạo API key mới.
+
+![Screenshot 2023-10-04 at 10.49.35.png](/images/Screenshot%202023-10-04%20at%2010.49.35.png)
+
+Sau khi tạo API key, việc giữ an toàn cho key là rất quan trọng. Hãy coi API key như mật khẩu và không bao giờ chia sẻ công khai. Bạn có thể dùng biến môi trường hoặc cách bảo mật khác để lưu và truy cập API key trong ứng dụng.
+
+### Cấu hình OpenAI key và bật bot ChatGPT trên trang MetaFox
+
+Giả sử bạn đã cài ứng dụng ChatGPT Bot trên trang MetaFox trong Trang quản trị.
+
+Sau khi cài thành công, vào trang **AdminCP** > **App Settings** > **ChatGPT Bot** > **Settings** (Trang quản trị > Cài đặt ứng dụng > ChatGPT Bot > Cài đặt).
+
+Điền cài đặt **OpenAI API Key** bằng API key lấy ở trên rồi bật bot ChatGPT như ảnh.
+
+Bạn cũng có thể chọn mô hình GPT-3.5 hoặc GPT-4 và cấu hình các yếu tố sáng tạo của bot, từ phong cách, giọng điệu tới cách trình bày.
+
+Sau đó nhấn nút **Save Changes** (Lưu thay đổi).
+
+![Screenshot 2023-10-04 at 10.36.36.png](/images/Screenshot%202023-10-04%20at%2010.36.36.png)
+
+Bây giờ, bot ChatGPT sẽ hiển thị cho người dùng ở góc dưới bên phải của trang như sau.
+
+![Screenshot 2023-10-04 at 10.40.29.png](/images/Screenshot%202023-10-04%20at%2010.40.29.png)
+
+### Huấn luyện bot ChatGPT
+
+Bạn có thể cần huấn luyện bot ChatGPT với kiến thức riêng về cộng đồng của mình. Vào trang **AdminCP** > **App Settings** > **ChatGPT Bot** > **Chat Bot**, rồi sửa bot ChatGPT hiện tại.
+
+![Screenshot 2023-10-04 at 10.44.41.png](/images/Screenshot%202023-10-04%20at%2010.44.41.png)
+
+Cấu hình cài đặt **Knowledge Base** (Cơ sở kiến thức) với nội dung bạn muốn huấn luyện cho bot. Sau đó nhấn nút **Save Changes**.

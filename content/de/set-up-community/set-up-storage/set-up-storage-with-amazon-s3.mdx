@@ -1,0 +1,41 @@
+---
+title: Speicher mit Amazon S3 einrichten
+---
+
+# Speicher mit Amazon S3 einrichten
+
+Amazon S3 (Simple Storage Service) bietet sicheren und skalierbaren Cloud-Speicher für deine Mediendateien – zuverlässig und gut erreichbar. Mit diesen Schritten bindest du Amazon S3 in MetaFox ein.
+
+**Amazon-S3-Bucket einrichten**
+
+Eine ausführliche Anleitung zum Dienst findest du im [Amazon S3 User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html). Im Allgemeinen umfasst die Einrichtung eines Buckets folgende Schritte:
+
+-   Melde dich mit deinem AWS-Konto in der [Amazon Web Services (AWS) Console](https://aws.amazon.com/) an. Öffne in der AWS Management Console den Dienst Amazon S3.
+-   Klicke auf "Create bucket" (Bucket erstellen), um die Erstellung zu starten.
+-   Wähle einen eindeutigen Bucket-Namen und die Region, die deiner Zielgruppe am nächsten liegt.
+-   Lege je nach Bedarf Bucket-Eigenschaften wie Protokollierung, Versionierung und Tags fest.
+-   Deaktiviere die Einstellung **Block all public access** (Gesamten öffentlichen Zugriff blockieren).
+-   Lege die Berechtigungen auf Bucket-Ebene mit der Access Control List (ACL) fest. Entscheide, wer Daten im Bucket lesen und schreiben darf.
+-   Erstelle eine Bucket-Richtlinie für eine feinere Zugriffskontrolle. Vergib Berechtigungen an Benutzer, Gruppen oder sogar bestimmte IP-Adressen.
+
+**Benutzer-Zugangsdaten einrichten**
+
+Öffne AWS Identity and Access Management (IAM) und erstelle einen neuen Benutzer mit Zugriff auf den oben erstellten Bucket. Siehe bei Bedarf den [Amazon IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html).
+
+-   Hole nach dem Anlegen des Benutzers dessen **access key** (Zugriffsschlüssel) und **secret** (Geheimschlüssel). Bewahre diese Zugangsdaten sicher auf. Wir verwenden sie anschließend auf der MetaFox-Website.
+
+**S3 in MetaFox konfigurieren**
+
+Melde dich im AdminCP (Adminbereich) deiner MetaFox-Website an. Gehe dann zu **Settings** > **Storage** > **Configurations** (Einstellungen > Speicher > Konfigurationen).
+
+Auf dieser Seite gibt es einige Speicherkonfigurationen.
+
+![Screenshot 2023-08-31 at 11.33.30.png](/images/Screenshot%202023-08-31%20at%2011.33.30.png)
+
+Du kannst die vorhandene S3-Konfiguration bearbeiten oder bei Bedarf eine neue S3-Speicherkonfiguration erstellen.
+
+![Screenshot 2023-08-31 at 11.34.39.png](/images/Screenshot%202023-08-31%20at%2011.34.39.png)
+
+Fülle im Bearbeitungs-/Erstellungsformular mindestens alle Pflichtfelder (**Access Key**, **Secret Key**, **Bucket** und **Region**) mit den oben erhaltenen Daten aus. Klicke dann auf **Save Changes** (Änderungen speichern).
+
+Glückwunsch! Du hast Amazon S3 auf der MetaFox-Website eingerichtet. Jetzt kannst du [unterschiedliche Speichersysteme für Benutzerdateien einrichten](/set-up-community/set-up-storage/set-up-different-storage-system-for-user-files/), z. B. um Videos auf Amazon S3 zu speichern.

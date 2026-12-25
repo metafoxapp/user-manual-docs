@@ -1,0 +1,41 @@
+---
+title: Thiết lập lưu trữ với Amazon S3
+---
+
+# Thiết lập lưu trữ với Amazon S3
+
+Amazon S3 (Simple Storage Service) cung cấp giải pháp lưu trữ đám mây an toàn, mở rộng được cho file đa phương tiện, đảm bảo độ tin cậy và khả năng truy cập. Làm theo các bước sau để tích hợp lưu trữ Amazon S3 vào MetaFox.
+
+**Thiết lập Amazon S3 Bucket**
+
+Xem [Hướng dẫn sử dụng Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) để biết chi tiết về dịch vụ này. Nhìn chung, thiết lập một Amazon S3 bucket gồm các bước sau:
+
+-   Đăng nhập vào [AWS Console](https://aws.amazon.com/) bằng tài khoản AWS. Từ AWS Management Console, vào dịch vụ Amazon S3.
+-   Nhấn nút "Create bucket" để bắt đầu tạo bucket.
+-   Chọn tên bucket duy nhất và chọn region gần với người dùng mục tiêu nhất.
+-   Đặt các thuộc tính bucket như logging, versioning, tags theo nhu cầu.
+-   Tắt cài đặt **Block all public access**.
+-   Định nghĩa quyền ở cấp bucket bằng Access Control List (ACL). Quyết định ai được đọc và ghi dữ liệu vào bucket.
+-   Tạo bucket policy để kiểm soát truy cập chi tiết. Gán quyền cho người dùng, nhóm, hoặc thậm chí địa chỉ IP cụ thể.
+
+**Thiết lập thông tin xác thực người dùng**
+
+Vào AWS Identity and Access Management (IAM) và tạo người dùng mới có quyền truy cập Amazon S3 bucket ở trên. Xem [Hướng dẫn sử dụng Amazon IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) nếu cần.
+
+-   Sau khi tạo người dùng, lấy **access key** và **secret** của người dùng đó. Hãy lưu các thông tin này an toàn. Chúng ta sẽ dùng chúng để cấu hình trên trang MetaFox.
+
+**Cấu hình S3 trên MetaFox**
+
+Đăng nhập vào Trang quản trị của trang MetaFox. Sau đó vào **Settings** > **Storage** > **Configurations** (Cài đặt > Lưu trữ > Cấu hình).
+
+Trang này có sẵn một số cấu hình lưu trữ.
+
+![Screenshot 2023-08-31 at 11.33.30.png](/images/Screenshot%202023-08-31%20at%2011.33.30.png)
+
+Bạn có thể sửa cấu hình S3 có sẵn hoặc tạo cấu hình lưu trữ S3 mới nếu cần.
+
+![Screenshot 2023-08-31 at 11.34.39.png](/images/Screenshot%202023-08-31%20at%2011.34.39.png)
+
+Trong biểu mẫu Sửa/Tạo, cần điền ít nhất các trường bắt buộc (**Access Key**, **Secret Key**, **Bucket** và **Region**) đã lấy ở trên. Sau đó nhấn nút **Save Changes** (Lưu thay đổi).
+
+Chúc mừng! Bạn đã thiết lập xong Amazon S3 trên trang MetaFox. Tiếp theo, bạn có thể [cấu hình loại file nào được lưu trên S3](/set-up-community/set-up-storage/set-up-different-storage-system-for-user-files/).

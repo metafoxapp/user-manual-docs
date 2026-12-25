@@ -1,0 +1,46 @@
+---
+title: Tạo gói đăng ký
+---
+
+# Tạo gói đăng ký
+
+Hướng dẫn này đi qua từng bước thiết lập gói đăng ký trên trang MetaFox. Giả sử ứng dụng Gói đăng ký đã được cài thành công trên trang MetaFox.
+
+Đăng nhập vào trang MetaFox bằng tài khoản quản trị. Sau đó vào **AdminCP** > **App Settings** > **Subscription** (Trang quản trị > Cài đặt ứng dụng > Gói đăng ký) và nhấn liên kết **Create New Package** (Tạo gói mới).
+
+![Screenshot 2024-03-12 at 15.48.04.png](/images/Screenshot%202024-03-12%20at%2015.48.04.png)
+
+Trong biểu mẫu **Create New Package**, điền thông tin gói đăng ký như sau:
+
+-   **Title** (Tiêu đề): tên gói đăng ký
+-   **Description** (Mô tả): giải thích về gói đăng ký
+-   **User Role on Success** (Vai trò người dùng khi thành công): chọn vai trò mà người dùng sẽ được gán khi dùng gói đăng ký này.
+-   **Available For User Roles** (Áp dụng cho vai trò người dùng): chọn các vai trò có thể thấy và mua gói đăng ký mới này
+-   **Enable on Registration** (Bật khi đăng ký tài khoản): đánh dấu để gói này xuất hiện trên biểu mẫu Đăng ký
+-   **Active** (Hoạt động): đánh dấu để gói hoạt động. Gói không hoạt động sẽ không hiển thị cho người dùng.
+-   **Package that this package can be upgraded to** (Gói có thể nâng cấp lên): (không bắt buộc) chọn các gói đăng ký khác mà người dùng gói này có thể nâng cấp lên
+-   **Free package** (Gói miễn phí): đánh dấu nếu gói đăng ký này miễn phí
+    -   **Price** (Giá): nếu gói không miễn phí, cấu hình giá theo các loại tiền tệ hiện có
+-   **Recurring package** (Gói định kỳ): đánh dấu nếu gói đăng ký này là gói định kỳ.
+    -   **Renew type** (Kiểu gia hạn): Tự động hoặc Thủ công
+    -   **Recurring period** (Chu kỳ định kỳ)
+    -   **Recurring price** (Giá định kỳ)
+    -   **Number of days to notify users** (Số ngày thông báo cho người dùng) trước khi gói hết hạn
+
+Sau khi điền đầy đủ, nhấn nút **Create** (Tạo) để hoàn tất việc tạo gói đăng ký.
+
+Bạn sẽ thấy gói đăng ký mới tại trang **AdminCP** > **App Settings** > **Subscription** > **Manage Packages** (Trang quản trị > Cài đặt ứng dụng > Gói đăng ký > Quản lý gói).
+
+![Screenshot 2024-03-12 at 16.08.32.png](/images/Screenshot%202024-03-12%20at%2016.08.32.png)
+
+Bạn có thể tiếp tục tạo tất cả các gói đăng ký cần thiết cho cộng đồng.
+
+### Bật gói đăng ký để người dùng mua
+
+Sau khi thêm gói đăng ký, bạn cần bật gói đăng ký ở giao diện người dùng bằng cách bật cài đặt **Enable Subscription package** (Bật gói đăng ký) trong **AdminCP** > **App Settings** > **Subscription** > **Settings** (Trang quản trị > Cài đặt ứng dụng > Gói đăng ký > Cài đặt).
+
+Sau đó, các gói đăng ký đang hoạt động sẽ hiển thị cho người dùng như dưới đây.
+
+![Screenshot 2024-03-12 at 16.20.01.png](/images/Screenshot%202024-03-12%20at%2016.20.01.png)
+
+Vậy là xong. Bạn đã thiết lập xong các gói đăng ký.
