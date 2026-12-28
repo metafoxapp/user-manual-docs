@@ -1,0 +1,107 @@
+---
+title: Configurar o upload de vídeos
+---
+
+# Configurar o upload de vídeos
+
+O recurso de upload de vídeos permite que os administradores melhorem a experiência dos usuários, deixando-os enviar vídeos do próprio computador.
+
+Para oferecer flexibilidade e compatibilidade, há duas opções de processamento de vídeo: **[FFMPEG](https://www.ffmpeg.org/)** e **[Mux](https://www.mux.com/)**. Este guia mostra passo a passo como configurar essas opções para que o upload de vídeos funcione de forma eficiente.
+
+## Configurar o upload de vídeos com FFMPEG
+
+### Instalar o FFMPEG no servidor
+
+Alguns provedores de hospedagem já oferecem o FFMPEG. Confirme com o seu provedor qual é o caminho do FFMPEG.
+
+Se o FFMPEG não estiver disponível, instale-o no servidor ou ambiente de hospedagem. Baixe a versão mais recente no [site oficial](https://www.ffmpeg.org/) ou use o gerenciador de pacotes do seu sistema operacional.
+
+Se não tiver familiaridade com a instalação do FFMPEG, peça ajuda ao seu provedor de hospedagem ou administrador do sistema.
+
+### Configurar o caminho do FFMPEG
+
+Depois de instalar o FFMPEG, verifique se o sistema reconhece o caminho dele. Agora vamos configurar o serviço FFMPEG no site MetaFox.
+
+Entre no MetaFox como administrador e vá para **AdminCP Dashboard** > **App Settings** > **Videos** (Painel do AdminCP > Configurações de aplicativos > Vídeos).
+
+Clique no menu **Services** (Serviços) na barra superior e depois no item **FFMPEG**, como na captura de tela.
+
+![Screenshot 2023-08-02 at 16.21.09.png](/images/Screenshot%202023-08-02%20at%2016.21.09.png)
+
+Configure as 2 opções com os caminhos corretos do FFMPEG e do FFPROBE obtidos no passo 1. O FFPROBE é instalado automaticamente junto com o FFMPEG.
+
+![Screenshot 2023-08-02 at 16.25.01.png](/images/Screenshot%202023-08-02%20at%2016.25.01.png)
+
+Depois salve as alterações.
+
+Abra a seção de configurações clicando no menu superior **Settings** (Configurações). Escolha o serviço FFMPEG para o upload de vídeos e salve, como na captura de tela abaixo.
+
+![Screenshot 2023-08-02 at 16.28.20.png](/images/Screenshot%202023-08-02%20at%2016.28.20.png)
+
+Verifique se o [cron](/getting-started/install-metafox/) está configurado para que os vídeos enviados sejam processados.
+
+## Configurar o upload de vídeos com a integração Mux
+
+### Criar uma conta Mux e configurar o Mux
+
+Se ainda não tiver, crie uma conta Mux em [https://mux.com/](https://mux.com/). O Mux oferece recursos avançados de processamento de vídeo, incluindo streaming adaptativo e análises.
+
+Depois de criar a conta Mux, configure o Mux para obter o Access Token (**Client ID** e **Client Secret**) e o Webhook Secret.
+
+**Configurar o Access Token**
+
+Depois do cadastro, entre no painel do Mux.
+
+Vá para "Settings": no painel do Mux, localize e clique na opção "Settings", normalmente no canto superior direito da página.
+
+![Screenshot 2023-08-02 at 16.54.59.png](/images/Screenshot%202023-08-02%20at%2016.54.59.png)
+
+Escolha o menu Access Tokens ou, dentro de "Settings", selecione "Access Tokens". Ali você gerencia os tokens de API.
+
+![Screenshot 2023-08-02 at 16.57.59.png](/images/Screenshot%202023-08-02%20at%2016.57.59.png)
+
+Clique no botão "Create New Token" para gerar um novo Access Token. Dê um nome descritivo ao token e defina as permissões de acesso à API, como abaixo. Depois clique em "Create" para gerar o Access Token.
+
+![Screenshot 2023-08-02 at 17.00.39.png](/images/Screenshot%202023-08-02%20at%2017.00.39.png)
+
+Assim que o Access Token for gerado, copie-o imediatamente e guarde-o em local seguro. Ele é essencial para autenticar as requisições do seu site MetaFox à API do Mux.
+
+**Configurar o webhook do Mux**
+
+No painel do Mux, vá para a seção "Settings".
+
+Dentro de "Settings", selecione "Webhooks". É aqui que você configura e gerencia os webhooks.
+
+![Screenshot 2023-08-02 at 17.03.26.png](/images/Screenshot%202023-08-02%20at%2017.03.26.png)
+
+Clique no botão "Create New Webhook" para configurar um novo webhook e informe os dados solicitados.
+
+No campo "URL to notify", informe o URL que receberá as notificações do webhook: ***https://yourdomain.com/api/v1/video/callback/mux***. Substitua ***yourdomain.com*** pelo domínio do seu site MetaFox.
+
+![Screenshot 2023-08-02 at 17.12.38.png](/images/Screenshot%202023-08-02%20at%2017.12.38.png)
+
+Depois de configurar o webhook, clique em "Create Webhook".
+
+Em seguida, clique em **Show Signing Secret** (Mostrar segredo de assinatura) no webhook criado para ver o signing secret. Copie-o e guarde para usar depois.
+
+A conta Mux está configurada. Agora vamos configurar o serviço Mux no site MetaFox.
+
+### Configurar o serviço Mux no MetaFox
+
+Vá para **AdminCP Dashboard** > **App Settings** > **Video** > **Services** e escolha o item **Mux Video**, como abaixo.
+
+![Screenshot 2023-08-02 at 16.43.46.png](/images/Screenshot%202023-08-02%20at%2016.43.46.png)
+
+Preencha as configurações com os valores obtidos ao configurar a conta Mux. Depois salve as alterações.
+
+![Screenshot 2023-08-02 at 16.39.34.png](/images/Screenshot%202023-08-02%20at%2016.39.34.png)
+
+Abra a seção **Settings** pelo menu superior. Escolha o serviço Mux para o upload de vídeos e salve, como na captura de tela abaixo.
+
+![Screenshot 2023-08-02 at 16.47.07.png](/images/Screenshot%202023-08-02%20at%2016.47.07.png)
+
+Parabéns! Você configurou o upload de vídeos com FFMPEG ou Mux.
+
+Agora a opção de upload aparece para os usuários ao criar um vídeo.
+
+![Screenshot 2023-08-02 at 16.31.00.png](/images/Screenshot%202023-08-02%20at%2016.31.00.png)

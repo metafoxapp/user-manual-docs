@@ -1,0 +1,107 @@
+---
+title: Thiết lập chức năng tải video lên
+---
+
+# Thiết lập chức năng tải video lên
+
+Tính năng tải video lên giúp quản trị viên nâng cao trải nghiệm người dùng bằng cách cho phép họ tải video từ máy tính của mình lên.
+
+Để linh hoạt và tương thích, chúng tôi cung cấp hai lựa chọn xử lý video: **[FFMPEG](https://www.ffmpeg.org/)** và **[Mux](https://www.mux.com/)**. Hướng dẫn này đi qua từng bước cấu hình và thiết lập các lựa chọn xử lý video này để việc tải video lên diễn ra mượt mà, hiệu quả.
+
+## Cấu hình tải video lên với FFMPEG
+
+### Cài FFMPEG trên máy chủ
+
+Một số nhà cung cấp hosting hỗ trợ sẵn FFMPEG. Vì vậy, hãy hỏi nhà cung cấp hosting đường dẫn FFMPEG.
+
+Nếu chưa có FFMPEG, bạn cần cài FFMPEG trên máy chủ hoặc môi trường hosting. Bạn có thể tải phiên bản FFMPEG mới nhất từ [trang chủ](https://www.ffmpeg.org/) hoặc dùng trình quản lý gói của hệ điều hành.
+
+Nếu không quen thiết lập FFMPEG, hãy liên hệ nhà cung cấp hosting hoặc quản trị viên hệ thống để được hỗ trợ cài đặt.
+
+### Cấu hình đường dẫn FFMPEG
+
+Sau khi cài FFMPEG, hãy đảm bảo hệ thống nhận được đường dẫn của nó. Bây giờ chúng ta cấu hình dịch vụ FFMPEG trên trang MetaFox.
+
+Đăng nhập vào MetaFox bằng tài khoản quản trị và vào **AdminCP Dashboard** > **App Settings** > **Video** (Bảng điều khiển Trang quản trị > Cài đặt ứng dụng > Video).
+
+Nhấn menu **Services** (Dịch vụ) trên thanh tiêu đề, sau đó nhấn mục **FFMPEG** như ảnh.
+
+![Screenshot 2023-08-02 at 16.21.09.png](/images/Screenshot%202023-08-02%20at%2016.21.09.png)
+
+Cấu hình 2 cài đặt với đường dẫn đúng của FFMPEG và FFPROBE lấy ở bước 1. Lưu ý FFPROBE được cài tự động cùng FFMPEG.
+
+![Screenshot 2023-08-02 at 16.25.01.png](/images/Screenshot%202023-08-02%20at%2016.25.01.png)
+
+Sau đó lưu thay đổi.
+
+Vào phần **Settings** (Cài đặt) bằng cách nhấn menu **Settings** phía trên. Chọn dịch vụ FFMPEG cho việc tải video lên và lưu thay đổi như ảnh dưới đây.
+
+![Screenshot 2023-08-02 at 16.28.20.png](/images/Screenshot%202023-08-02%20at%2016.28.20.png)
+
+Bạn cần đảm bảo [cron](/getting-started/install-metafox/) đã được thiết lập để các video tải lên được xử lý.
+
+## Cấu hình tải video lên với Mux
+
+### Tạo tài khoản Mux và cấu hình Mux
+
+Nếu chưa có, hãy đăng ký tài khoản Mux tại [https://mux.com/](https://mux.com/). Mux cung cấp khả năng xử lý video mạnh mẽ, gồm streaming thích ứng và phân tích.
+
+Sau khi đăng ký tài khoản Mux thành công, bạn cần thiết lập Mux để lấy Access Token (**Client ID** và **Client Secret**) và Webhook Secret.
+
+**Thiết lập Access Token**
+
+Sau khi đăng ký, đăng nhập vào bảng điều khiển Mux.
+
+Vào "Settings": trong bảng điều khiển Mux, tìm và nhấn mục "Settings", thường nằm ở góc trên bên phải trang.
+
+![Screenshot 2023-08-02 at 16.54.59.png](/images/Screenshot%202023-08-02%20at%2016.54.59.png)
+
+Chọn menu "Access Tokens" trong phần "Settings". Tại đây bạn quản lý các API token.
+
+![Screenshot 2023-08-02 at 16.57.59.png](/images/Screenshot%202023-08-02%20at%2016.57.59.png)
+
+Nhấn nút "Create New Token" để tạo Access Token mới. Đặt tên dễ hiểu cho token, và có thể gán quyền để kiểm soát truy cập API như dưới đây. Sau đó nhấn "Create" để tạo Access Token.
+
+![Screenshot 2023-08-02 at 17.00.39.png](/images/Screenshot%202023-08-02%20at%2017.00.39.png)
+
+Khi Access Token đã được tạo, hãy sao chép ngay và lưu ở nơi an toàn. Access Token này cần thiết để xác thực các request từ trang MetaFox tới Mux API.
+
+**Thiết lập Mux Webhook**
+
+Trong bảng điều khiển Mux, vào phần "Settings".
+
+Trong phần "Settings", chọn "Webhooks". Đây là nơi bạn thiết lập và quản lý Webhook.
+
+![Screenshot 2023-08-02 at 17.03.26.png](/images/Screenshot%202023-08-02%20at%2017.03.26.png)
+
+Nhấn nút "Create New Webhook" để tạo webhook mới. Bạn cần cung cấp một số thông tin cho webhook.
+
+Nhập URL nhận thông báo webhook vào ô "URL to notify". Hãy điền URL ***https://yourdomain.com/api/v1/video/callback/mux***, thay phần ***yourdomain.com*** bằng tên miền của trang MetaFox.
+
+![Screenshot 2023-08-02 at 17.12.38.png](/images/Screenshot%202023-08-02%20at%2017.12.38.png)
+
+Sau khi cấu hình webhook, nhấn "Create Webhook".
+
+Sau đó nhấn **Show Signing Secret** của webhook vừa tạo để xem signing secret. Sao chép và lưu lại để dùng sau.
+
+Bạn đã thiết lập tài khoản Mux thành công. Bây giờ chuyển sang bước cấu hình dịch vụ Mux trên trang MetaFox.
+
+### Cấu hình dịch vụ Mux trên MetaFox
+
+Vào **AdminCP Dashboard** > **App Settings** > **Video** > **Services**. Sau đó chọn mục **Mux Video** như dưới đây.
+
+![Screenshot 2023-08-02 at 16.43.46.png](/images/Screenshot%202023-08-02%20at%2016.43.46.png)
+
+Điền các cài đặt với giá trị đã có khi thiết lập tài khoản Mux. Sau đó lưu thay đổi.
+
+![Screenshot 2023-08-02 at 16.39.34.png](/images/Screenshot%202023-08-02%20at%2016.39.34.png)
+
+Vào phần **Settings** bằng cách nhấn menu **Settings** phía trên. Chọn dịch vụ Mux cho việc tải video lên và lưu thay đổi như ảnh dưới đây.
+
+![Screenshot 2023-08-02 at 16.47.07.png](/images/Screenshot%202023-08-02%20at%2016.47.07.png)
+
+Chúc mừng! Bạn đã thiết lập thành công chức năng tải video lên bằng FFMPEG hoặc Mux.
+
+Bây giờ người dùng sẽ thấy tuỳ chọn **Upload** (Tải lên) khi tạo video.
+
+![Screenshot 2023-08-02 at 16.31.00.png](/images/Screenshot%202023-08-02%20at%2016.31.00.png)

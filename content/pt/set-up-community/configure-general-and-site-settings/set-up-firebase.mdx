@@ -1,0 +1,74 @@
+---
+title: Configurar o Firebase
+---
+
+# Configurar o Firebase
+
+O MetaFox usa o Firebase em várias funcionalidades, como Vídeo ao vivo, notificações push nos apps móveis e na web, análise de falhas (crash analytics) etc.
+
+Neste artigo, mostramos passo a passo como configurar o Google Firebase no site MetaFox.
+
+### Criar um projeto no Firebase
+
+- Acesse o [Firebase Console](https://console.firebase.google.com/) e entre com a sua conta Google.
+- Clique em "Add project" para criar um novo projeto no Firebase.
+- Siga as instruções na tela para configurar o projeto.
+
+### Obter a configuração do Web App
+
+No painel do projeto Firebase, crie um novo **Web App** e siga as instruções na tela para registrá-lo.
+
+![Screenshot 2024-04-17 at 11.28.47.png](/images/Screenshot%202024-04-17%20at%2011.28.47.png)
+
+Depois de registrar o Web App, vá para **Project Settings** > aba **General** (Configurações do projeto > Geral). Escolha o Web App criado e obtenha a configuração do Firebase, como abaixo.
+
+![Screenshot 2024-04-17 at 11.45.32.png](/images/Screenshot%202024-04-17%20at%2011.45.32.png)
+
+A configuração do Firebase do seu Web App terá este formato:
+
+```js
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBaSdeTWW7zVeYGtv-_XXXXXXXXXX",
+  authDomain: "metafox-XXXXX.firebaseapp.com",
+  projectId: "metafox-XXXXX",
+  storageBucket: "metafox-XXXXX.appspot.com",
+  messagingSenderId: "1087373XXXXX",
+  appId: "1:108737343652:web:05dbe1415089c5XXXXX",
+  measurementId: "G-XXXXX"
+};
+```
+
+Agora vamos inserir essa configuração no site MetaFox.
+
+Entre no site MetaFox como administrador e vá para **AdminCP Dashboard** > **App Settings** > **Firebase** (Painel do AdminCP > Configurações de aplicativos > Firebase).
+
+Preencha as configurações do Firebase com os valores acima, como na captura de tela.
+
+![Screenshot 2024-04-17 at 12.00.37.png](/images/Screenshot%202024-04-17%20at%2012.00.37.png)
+
+Clique no botão **Save Changes** (Salvar alterações) para aplicar.
+
+### Ativar o Firebase Cloud Messaging (FCM)
+
+Em **Project Settings** do Firebase, abra a aba "**Cloud Messaging**" na barra lateral. Depois siga as instruções na tela para ativar o FCM.
+
+![Screenshot 2024-04-17 at 12.04.08.png](/images/Screenshot%202024-04-17%20at%2012.04.08.png)
+
+### Gerar a Service Account
+
+Ainda em Project Settings, abra a aba **Service accounts** e gere uma **New Private Key** (Nova chave privada).
+
+![Screenshot 2024-04-17 at 12.08.01.png](/images/Screenshot%202024-04-17%20at%2012.08.01.png)
+
+Nesta etapa, você pode baixar o arquivo JSON da Service Account.
+
+### Configurar a Service Account no MetaFox
+
+Volte ao Painel do AdminCP do site MetaFox. Vá para a página **App Settings** > **Firebase** > **Import Settings** (Configurações de aplicativos > Firebase > Importar configurações).
+
+![Screenshot 2024-04-17 at 12.11.18.png](/images/Screenshot%202024-04-17%20at%2012.11.18.png)
+
+Envie o arquivo JSON obtido no passo anterior. A configuração da Service Account do Firebase será atualizada automaticamente.
+
+Pronto! Você configurou o Firebase no seu site MetaFox.

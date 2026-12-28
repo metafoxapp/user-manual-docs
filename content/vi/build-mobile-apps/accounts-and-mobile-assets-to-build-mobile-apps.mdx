@@ -1,0 +1,159 @@
+---
+title: Tài khoản và tài nguyên để build ứng dụng di động
+---
+
+# Tài khoản và tài nguyên để build ứng dụng di động
+
+**Yêu cầu**
+
+***\- Hãy làm theo cẩn thận và cung cấp cho chúng tôi đầy đủ thông tin cần thiết cho quá trình build ứng dụng như dưới đây.***
+***\- Nếu bất kỳ thông tin hoặc tài nguyên nào không hợp lệ khi kiểm tra, chúng tôi sẽ không thể tiếp tục quá trình build và bạn cần cung cấp lại bản hợp lệ.***
+
+**Lưu ý về yêu cầu hình ảnh**
+
+Chỉ gửi **1 phiên bản** cho mỗi hình ảnh yêu cầu, đúng kích thước (tính bằng **pixel**) và định dạng (**PNG**).
+
+## Thông tin ứng dụng và tài nguyên di động
+
+### 1\. Tên ứng dụng
+
+![name.png](/images/name.png)
+
+![Infographic_Checklist_App_Title.png](/images/Infographic_Checklist_App_Title.png)
+
+### 2\. Biểu tượng ứng dụng
+
+A. Biểu tượng chính (hiển thị trên màn hình chính hoặc danh sách ứng dụng)
+
+-   Kích thước: **1024 x 1024 pixel** (ảnh vuông, không bo góc)
+-   Định dạng: **PNG**
+
+![icon-1024@1x.png](/images/icon-1024@1x.png)
+
+B. Biểu tượng thông báo đẩy (cho Android)
+
+-   Kích thước: **1024 x 1024 pixel**
+-   Định dạng: **PNG**
+-   Ảnh cần có logo màu **trắng** và nền trong suốt
+
+![Screenshot 2023-06-05 at 16.38.16.png](/images/Screenshot%202023-06-05%20at%2016.38.16.png)
+
+C. Biểu tượng lớp trước (foreground)
+
+-   Kích thước: 1024 x 1024 pixel
+-   Định dạng: PNG
+-   Ảnh cần có logo và nền trong suốt. Xem ảnh tham khảo bên dưới.
+-   Để biểu tượng hiển thị đẹp trên thiết bị Android, hãy thiết kế theo hướng dẫn của Google tại [https://medium.com/google-design/designing-adaptive-icons-515af294c783](https://medium.com/google-design/designing-adaptive-icons-515af294c783)
+    -   Chiều rộng và chiều cao của logo chính nên bằng 50% - 60% chiều rộng và chiều cao của ảnh lớp trước
+
+![Screenshot 2023-06-05 at 16.38.35.png](/images/Screenshot%202023-06-05%20at%2016.38.35.png)
+
+D. Biểu tượng lớp nền (background)
+
+-   Kích thước: 1024 x 1024 pixel
+-   Định dạng: PNG
+-   Ảnh chỉ gồm phần nền. Xem ảnh tham khảo bên dưới.
+
+![images_icon-1024-background.png](/images/images_icon-1024-background.png)
+
+### 3\. Logo và nền trên trang đăng nhập
+
+A. Màu nền: ví dụ #2681D5
+
+![screen-welcome-background.png](/images/screen-welcome-background.png)
+
+B. Logo: **960 x 260** pixel
+Nền của ảnh nên ***trong suốt*** để khi đặt lên màu nền trông hài hoà hơn.
+
+Logo nên gồm ***biểu tượng ứng dụng*** và ***tên ứng dụng***.
+
+Dưới đây là ví dụ logo của ứng dụng di động phpFox. Lưu ý logo phpFox mẫu này có nền ***trong suốt*** và tên ứng dụng màu ***trắng***, bạn có thể nhấn vào để xem.
+
+![Screenshot 2023-06-05 at 16.35.43.png](/images/Screenshot%202023-06-05%20at%2016.35.43.png)
+
+Lưu ý: vùng màu xám trong logo là nền trong suốt.
+
+Định dạng: cả hai đều là **PNG**
+
+### 4\. Màu mặc định
+
+Gửi cho chúng tôi **mã màu chính** của ứng dụng di động. Đây sẽ là màu chủ đạo thể hiện chủ đề của ứng dụng. Dưới đây là ví dụ mã màu mặc định của chúng tôi.
+
+```js
+// Primary Color Code
+primary: '#2681D5'
+```
+
+## Tài khoản
+
+Dưới đây là thông tin tài khoản chúng tôi cần để build ứng dụng di động Premium cho bạn.
+
+### Google Firebase
+
+Ứng dụng di động dùng Firebase cho thông báo đẩy và các chức năng khác.
+
+Hãy đăng ký một dự án Firebase bằng tài khoản Google của bạn và mời chúng tôi làm **Owner** (Chủ sở hữu) của dự án theo [hướng dẫn này](https://www.mobiloud.com/help/knowledge-base/how-to-invite-someone-to-my-firebase-project/).
+
+### Tài khoản Google Developer
+
+Nếu không định có ứng dụng Android, bạn có thể bỏ qua việc đăng ký tài khoản Google Developer.
+
+Bạn cần đăng ký [chương trình Google Developer](https://play.google.com/apps/publish). Tham khảo [Hướng dẫn đăng ký tài khoản Google Developer](https://www.mobiloud.com/help/knowledge-base/how-to-register-for-a-google-developer-account/).
+Hãy đảm bảo gói đăng ký nhà phát triển trên tài khoản đã được kích hoạt. Để kiểm tra trạng thái, đăng nhập vào [tài khoản](https://play.google.com/console) trên trang dành cho nhà phát triển bằng Google ID đã dùng để đăng ký.
+
+Bạn cần mời chúng tôi với vai trò **Developer** trên tài khoản Google Developer. Hãy làm theo [hướng dẫn này](https://support.google.com/googleplay/android-developer/answer/2528691?hl=en) và mời chúng tôi qua email: *[mobile.phpfox4@gmail.com](mailto:mobile.phpfox4@gmail.com)*
+
+### Tài khoản Apple Developer
+
+Nếu không định có ứng dụng iOS, bạn có thể bỏ qua tài khoản Apple Developer.
+
+Bạn cần đăng ký [Chương trình Apple Developer](https://developer.apple.com/support/compare-memberships/). Tham khảo [Hướng dẫn đăng ký tài khoản Apple Developer](https://www.mobiloud.com/help/knowledge-base/how-to-register-for-an-apple-developer-account/).
+Hãy đảm bảo gói đăng ký nhà phát triển trên tài khoản đã được kích hoạt. Để kiểm tra trạng thái, đăng nhập vào [tài khoản](https://developer.apple.com/account/) trên trang dành cho nhà phát triển bằng Apple ID đã dùng để đăng ký.
+
+Chúng tôi cần 2 lời mời từ tài khoản Apple của bạn.
+
+**A. Tài khoản Apple Developer**
+
+Chúng tôi cần truy cập tài khoản Apple Developer để thiết lập chứng chỉ ứng dụng, bundle ID và provisioning profile.
+
+\- Nếu tài khoản Apple Developer của bạn là loại **Cá nhân (Personal)**, bạn **phải cung cấp thông tin đăng nhập** cho chúng tôi. Nếu không, chúng tôi không thể build ứng dụng iOS. Vì Apple yêu cầu xác minh đăng nhập, chúng ta có thể hẹn một cuộc trò chuyện ngắn vào thời điểm phù hợp để bạn hỗ trợ chúng tôi vượt qua bước xác minh.
+
+\- Nếu tài khoản Apple Developer của bạn là loại **Tổ chức (Organization)**, bạn có thể mời chúng tôi (email [mobile-dev@phpfox.net](mailto:mobile-dev@phpfox.net)) với vai trò **Developer**.
+Hãy làm theo [hướng dẫn mời tại đây](https://www.mobiloud.com/help/knowledge-base/adding-a-new-admin-to-your-developer-apple-com-account/) với email [mobile-dev@phpfox.net](mailto:mobile-dev@phpfox.net).
+
+***Mẹo**: [Chuyển chương trình Apple Developer từ Cá nhân sang Tổ chức](https://www.mobiloud.com/help/knowledge-base/convert-apple-developer-program-individual-to-organization/).*
+
+**B. Apple App Store Connect**
+
+Sau khi build ứng dụng iOS, chúng tôi cần truy cập App Store Connect để tải bản build iOS lên TestFlight, giúp bạn cài đặt và kiểm tra.
+
+Để mời chúng tôi vào **App Store (iTunes) Connect**, hãy làm theo hướng dẫn [Cách mời người dùng vào tài khoản App Store Connect](https://www.mobiloud.com/help/knowledge-base/how-to-invite-users-to-your-app-store-connect-account/).
+
+### Đăng nhập bằng Facebook
+
+Mục này dùng để thiết lập Đăng nhập bằng Facebook trên ứng dụng di động. Nếu không cần tính năng này, bạn có thể bỏ qua lời mời ứng dụng Facebook.
+
+Làm theo các bước sau để mời chúng tôi làm **Developer** trên ứng dụng Facebook của bạn:
+
+\- Từ **trang Facebook Developer** > **My Apps** > **Add a New App** (trang Facebook Developer > Ứng dụng của tôi > Thêm ứng dụng mới).
+\- Chọn một tuỳ chọn bất kỳ (hãy chọn **WWW**, chúng tôi sẽ cấu hình giúp sau).
+\- Nhập URL website vào ô và làm theo hướng dẫn trên màn hình.
+\- Sau khi xong, nhấn "**Role** (Vai trò)" ở menu bên trái rồi nhấn "**Add Developers** (Thêm nhà phát triển)". Nhập *"**paul.kell.353**"* rồi nhấn **Submit** (Gửi).
+
+**Dùng lại ứng dụng Facebook có sẵn**
+
+1\. Nếu không muốn tạo ứng dụng Facebook mới cho ứng dụng phpFox mà muốn dùng lại ứng dụng Facebook hiện tại để giữ toàn bộ dữ liệu và báo cáo, bạn cần thông báo và cho phép chúng tôi ghi đè dữ liệu lên ứng dụng Facebook hiện tại. Đồng thời, hãy chuẩn bị sẵn keystore hoặc chứng chỉ của ứng dụng Facebook (có thể bạn cần xin từ bên phát triển trước đây) để chúng tôi ghi đè dữ liệu.
+
+2\. Lưu ý rằng nhiều khả năng sau khi chúng tôi ghi đè dữ liệu, các ứng dụng khác đang kết nối với ứng dụng Facebook hiện tại sẽ không hoạt động nữa. Hãy lên kế hoạch sao lưu trước khi cho phép; chúng tôi không chịu trách nhiệm cho lỗi của các ứng dụng khác sau khi ghi đè dữ liệu.
+
+### Thông tin trang
+
+Hãy cung cấp cho chúng tôi 3 thông tin quan trọng về trang của bạn:
+
+- *URL của trang*
+- *Tài khoản đăng nhập quản trị*
+- *Quyền truy cập cPanel/FTP vào máy chủ*
+
+### Quảng cáo với Google AdMob
+
+Nếu muốn ứng dụng di động hiển thị quảng cáo Google AdMob, hãy đăng ký [Google AdMob](https://admob.google.com/home/) và cung cấp cho chúng tôi **AdMob App ID**. Nếu không, bạn có thể bỏ qua mục này.

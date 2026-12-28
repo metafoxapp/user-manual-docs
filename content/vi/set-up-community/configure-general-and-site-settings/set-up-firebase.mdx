@@ -1,0 +1,74 @@
+---
+title: Thiết lập Firebase
+---
+
+# Thiết lập Firebase
+
+MetaFox dùng Firebase cho nhiều chức năng như Video trực tiếp, thông báo đẩy trên ứng dụng di động và web, phân tích lỗi (crash analytics)…
+
+Bài viết này hướng dẫn từng bước thiết lập Google Firebase trên trang MetaFox.
+
+### Tạo dự án Firebase
+
+- Vào [Firebase Console](https://console.firebase.google.com/) và đăng nhập bằng tài khoản Google.
+- Nhấn "Add project" để tạo dự án Firebase mới.
+- Làm theo hướng dẫn trên màn hình để thiết lập dự án.
+
+### Lấy cấu hình cho Web App
+
+Trên Dashboard của dự án Firebase, tạo một **Web App** mới và làm theo hướng dẫn trên màn hình để đăng ký.
+
+![Screenshot 2024-04-17 at 11.28.47.png](/images/Screenshot%202024-04-17%20at%2011.28.47.png)
+
+Sau khi đăng ký Web App thành công, vào **Project Settings** > thẻ **General**. Chọn Web App vừa tạo và lấy cấu hình Firebase như dưới đây.
+
+![Screenshot 2024-04-17 at 11.45.32.png](/images/Screenshot%202024-04-17%20at%2011.45.32.png)
+
+Cấu hình Firebase của Web App sẽ có dạng như sau:
+
+```js
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBaSdeTWW7zVeYGtv-_XXXXXXXXXX",
+  authDomain: "metafox-XXXXX.firebaseapp.com",
+  projectId: "metafox-XXXXX",
+  storageBucket: "metafox-XXXXX.appspot.com",
+  messagingSenderId: "1087373XXXXX",
+  appId: "1:108737343652:web:05dbe1415089c5XXXXX",
+  measurementId: "G-XXXXX"
+};
+```
+
+Chúng ta sẽ cấu hình các giá trị Firebase này trong trang MetaFox.
+
+Đăng nhập vào trang MetaFox bằng tài khoản quản trị và vào **AdminCP Dashboard** > **App Settings** > **Firebase** (Bảng điều khiển Trang quản trị > Cài đặt ứng dụng > Firebase).
+
+Điền các cài đặt Firebase với giá trị tương ứng ở trên như ảnh.
+
+![Screenshot 2024-04-17 at 12.00.37.png](/images/Screenshot%202024-04-17%20at%2012.00.37.png)
+
+Nhấn nút **Save Changes** (Lưu thay đổi) để áp dụng.
+
+### Bật Firebase Cloud Messaging (FCM)
+
+Trong **Project Settings** của Firebase, vào thẻ "**Cloud Messaging**" ở thanh bên trái. Sau đó làm theo hướng dẫn trên màn hình để bật FCM.
+
+![Screenshot 2024-04-17 at 12.04.08.png](/images/Screenshot%202024-04-17%20at%2012.04.08.png)
+
+### Tạo Service Account
+
+Trong Project Settings của Firebase, vào thẻ **Service accounts** và tạo **New Private Key**.
+
+![Screenshot 2024-04-17 at 12.08.01.png](/images/Screenshot%202024-04-17%20at%2012.08.01.png)
+
+Ở bước này, bạn tải được file JSON của Service Account.
+
+### Cấu hình Service Account trong MetaFox
+
+Quay lại Bảng điều khiển Trang quản trị của trang MetaFox. Vào trang **App Settings** > **Firebase** > **Import Settings** (Cài đặt ứng dụng > Firebase > Nhập cài đặt).
+
+![Screenshot 2024-04-17 at 12.11.18.png](/images/Screenshot%202024-04-17%20at%2012.11.18.png)
+
+Tải lên file JSON lấy ở bước trước. Cấu hình Firebase của Service Account sẽ được cập nhật tự động.
+
+Vậy là xong! Bạn đã thiết lập thành công Firebase trên trang MetaFox.

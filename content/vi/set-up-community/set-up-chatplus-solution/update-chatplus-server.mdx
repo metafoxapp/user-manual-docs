@@ -1,0 +1,18 @@
+---
+title: Cập nhật máy chủ ChatPlus
+---
+
+# Cập nhật máy chủ ChatPlus
+
+Hướng dẫn này chỉ cách cập nhật máy chủ ChatPlus.
+
+Giả sử máy chủ ChatPlus đã được cài trong thư mục `/var/www/chatplus/chat` trên máy chủ. Đăng nhập vào máy chủ bằng tài khoản SSH root và chạy các lệnh sau để cập nhật máy chủ ChatPlus:
+
+```bash
+cd /var/www/chatplus/chat
+docker-compose pull
+docker-compose down
+docker-compose up -d
+```
+
+Chúc mừng. Bạn vừa cập nhật xong máy chủ ChatPlus!

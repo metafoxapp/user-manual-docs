@@ -1,0 +1,32 @@
+---
+title: Preparar a instalação com Docker
+---
+
+# Preparar a instalação com Docker
+
+O MetaFox pode ser configurado e instalado rapidamente com **Docker**. Suponha que o seu servidor suporte Docker e Docker Compose com imagens Docker Linux. Neste guia, mostramos os passos para instalar o site MetaFox.
+
+Depois de baixar o pacote do MetaFox na Área do cliente, extraia-o na pasta */path/to/metafox* do seu computador ou de um servidor com Docker. Siga este guia para iniciar rapidamente o site MetaFox com Docker:
+
+-   Se necessário, altere o *nome do banco de dados*, o *usuário* e a *senha* no arquivo `server.env` da pasta `/path/to/metafox/docker`. Esses dados serão usados no Assistente de instalação ao instalar o MetaFox. Observe que o *nome do host* do banco de dados é **postgres**. Veja abaixo um exemplo de configuração do arquivo `server.env`:
+
+    ```bash
+    POSTGRES_PASSWORD="cANCh@ng3y0UrPaSsHer3!"
+    POSTGRES_USER="phpfox"
+    POSTGRES_DB="metafox"
+    POSTGRES_MAX_CONNECTIONS=300
+    POSTGRES_SHARED_BUFFERS=256MB
+    ```
+
+-   Abra o terminal e entre no servidor com um usuário SSH que tenha permissão para executar o Docker
+-   Vá para a pasta onde o pacote foi extraído
+-   Execute o seguinte comando no terminal:
+
+```bash
+cd /path/to/metafox
+bash quick-start.sh
+```
+
+Não se esqueça de substituir `/path/to/metafox` no comando acima pelo caminho real da pasta.
+
+Agora você pode instalar o MetaFox com o Assistente de instalação em [http://your_server_ip:8080/install/](http://your_server_ip:8080/install/), conforme o artigo [Instalar o MetaFox](/getting-started/install-metafox/).

@@ -1,0 +1,66 @@
+---
+title: Cài đặt MetaFox
+asIndexPage: true
+---
+
+# Cài đặt MetaFox
+
+MetaFox có thể được cài đặt bằng Docker hoặc trên máy chủ LAMP. Trước khi bắt đầu, bạn cần hoàn tất các bước chuẩn bị cài đặt [bằng Docker](/getting-started/install-metafox/prepare-for-installation-with-docker/) hoặc [trên máy chủ LAMP](/getting-started/install-metafox/prepare-for-installation-on-lamp-server/).
+
+Bây giờ chúng ta sẽ đi qua các bước để cài đặt MetaFox đúng cách bằng Trình hướng dẫn cài đặt MetaFox.
+
+Giả sử máy chủ web của bạn đã được thiết lập với tên miền *yourdomain.com*. Bạn có thể mở Trình hướng dẫn cài đặt tại: [https://yourdomain.com/install/](https://yourdomain.com/install/)
+
+Làm theo các bước và nhập đầy đủ thông tin bắt buộc trong Trình hướng dẫn cài đặt để hoàn tất:
+
+-   **System Requirements** (Yêu cầu hệ thống): Hãy đảm bảo mọi mục trong Yêu cầu hệ thống đều có dấu kiểm **xanh** như hình dưới.
+
+![installation_step1.png](/images/installation_step1.png)
+
+-   **License Key and Private Key** (Khoá giấy phép và khoá riêng): Bạn có thể lấy thông tin giấy phép trong Khu vực khách hàng. Lưu ý rằng tên miền của giấy phép cũng sẽ được xác minh ở bước này.
+
+![installation_step2.png](/images/installation_step2.png)
+
+-   **Database** (Cơ sở dữ liệu): Ở bước này, bạn điền thông tin đăng nhập cơ sở dữ liệu đã tạo trong các bước chuẩn bị.
+
+![installation_step3.png](/images/installation_step3.png)
+
+-   **Site Info** (Thông tin trang): Ở bước này, bạn điền tên trang và thông tin người dùng Quản trị viên cấp cao (tên đăng nhập, địa chỉ email và mật khẩu).
+
+![installation_step4.png](/images/installation_step4.png)
+
+-   **Applications** (Ứng dụng): Nếu đã mua ứng dụng trên Cửa hàng ứng dụng, chẳng hạn ChatPlus, bạn có thể chọn các ứng dụng đó để cài ở bước này.
+
+![installation_step5.png](/images/installation_step5.png)
+
+Sau khi nhập đầy đủ thông tin, bạn có thể chuyển sang bước cuối để cài đặt trang MetaFox.
+
+![installation_step6.png](/images/installation_step6.png)
+
+Hoàn tất: Khi cài đặt thành công, bạn sẽ thấy màn hình này.
+
+![installation_step7.png](/images/installation_step7.png)
+
+Bây giờ, mở trang chủ tại URL chính, bạn sẽ thấy trang giới thiệu mặc định của MetaFox.
+
+![Screen Shot 2023-02-12 at 23.19.35.png](/images/Screen%20Shot%202023-02-12%20at%2023.19.35.png)
+
+Sau khi cài đặt xong, bạn nên xoá thư mục public/install để tránh rủi ro bảo mật.
+
+## Thiết lập Cron
+
+Nhiều tính năng cần cron để hoạt động. Hãy cấu hình hai cron sau. Bạn có thể lấy lệnh cron tại **AdminCP > Settings > Schedule** (Trang quản trị > Cài đặt > Lịch chạy).
+
+Cron cho Lịch chạy (Schedule) chạy ***mỗi phút***
+
+```bash
+php path_to_webroot/artisan schedule:run > /dev/null 2>&1
+```
+
+Cron cho Hàng đợi (Queue) chạy ***mỗi 5 phút***
+
+```bash
+php path_to_webroot/artisan queue:work --max-time=300 > /dev/null 2>&1
+```
+
+### Vậy là đã cài đặt xong MetaFox. Bạn có thể bắt đầu cấu hình trang MetaFox của mình.

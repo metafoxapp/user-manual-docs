@@ -1,0 +1,37 @@
+---
+title: SMTP-Mail einrichten
+---
+
+# SMTP-Mail einrichten
+
+SMTP ist das Protokoll für ausgehende Nachrichten. Die meisten E-Mail-Programme nutzen SMTP zum Versenden von E-Mails.
+
+Wir raten von den Standard-Mailfunktionen von PHP ab, da solche E-Mails von großen Anbietern oft als Spam markiert werden. Versende E-Mails besser über einen guten Anbieter per SMTP. Wir empfehlen Sendgrid, Sparkpost oder einen anderen Transaktions-Maildienst. Diese Anleitung zeigt dir, wie du SMTP einrichtest – ob mit dem SMTP deines Servers oder einem Transaktions-Maildienst.
+
+Gehe zu **AdminCP > Settings > Mail** (Adminbereich > Einstellungen > Mail) und öffne den Tab **Mailer**.
+
+![image2022-12-13_15-20-35.png](/images/image2022-12-13_15-20-35.png)
+
+Es gibt Mailer-Optionen für viele bekannte Anbieter wie Mailgun oder Postmark. In dieser Anleitung konfigurieren wir die Option SMTP, die mit jedem Anbieter funktioniert. Scrolle nach unten, wähle die Methode **SMTP** und fülle alle Felder mit den Daten des Server-SMTP oder des Transaktions-Maildienstes aus.
+
+![image2022-12-13_15-31-6.png](/images/image2022-12-13_15-31-6.png)
+
+-   Gib SMTP-Host und SMTP-Port ein. Der richtige Port ist sehr wichtig.
+
+![image2022-12-13_15-32-44.png](/images/image2022-12-13_15-32-44.png)
+
+-   Wähle das Verschlüsselungsprotokoll, das auf deinem SMTP-Server aktiviert ist.
+
+![image2022-12-13_15-33-42.png](/images/image2022-12-13_15-33-42.png)
+
+-   Gib SMTP-Benutzername und SMTP-Passwort ein.
+
+![image2022-12-13_15-36-27.png](/images/image2022-12-13_15-36-27.png)
+
+-   Fülle **From** (Absender) und **Email Address** (E-Mail-Adresse) aus. Damit nichts im Spam landet, sollten From und Email identisch sein und eine E-Mail-Adresse der Website verwenden. Mit anderen Adressen landen viele E-Mails im Spam.
+
+![image2022-12-13_15-37-52.png](/images/image2022-12-13_15-37-52.png)
+
+-   Vergiss nicht, auf **Save Changes** (Änderungen speichern) zu klicken.
+
+Du kannst die Konfiguration auch mit einer Test-E-Mail prüfen.

@@ -1,0 +1,52 @@
+---
+title: ChatGPT Bot einrichten
+---
+
+# ChatGPT Bot einrichten
+
+In diesem Artikel zeigen wir dir, wie du den ChatGPT Bot auf deiner MetaFox-Website einrichtest.
+
+### Voraussetzungen
+
+-   Der ChatGPT Bot wird derzeit nur mit [**ChatPlus**](https://appstore.phpfox.com/apps/chatplus/) unterstützt. Du musst ChatPlus also zuerst kaufen und auf deiner Website installieren.
+-   Für die APIs von OpenAI brauchst du einen OpenAI-Schlüssel. OpenAI berechnet Gebühren für die API-Nutzung; prüfe vorher [die Preise](https://openai.com/pricing).
+
+### OpenAI-Schlüssel erhalten
+
+Angenommen, du hast dich auf der OpenAI-Website unter [https://openai.com](https://openai.com/) registriert und einen passenden API-Tarif abonniert. Melde dich mit deinen Zugangsdaten an.
+
+Jetzt kannst du einen API-Schlüssel erzeugen. API-Schlüssel authentifizieren deine Anfragen an die OpenAI-API.
+
+-   Öffne die Einstellungen deines OpenAI-Kontos, meist über dein Profil oder das Einstellungssymbol.
+
+-   Suche den Bereich **API Key** (API-Schlüssel) und klicke auf "Generate API Key" (API-Schlüssel erzeugen) oder eine ähnliche Schaltfläche, um einen neuen Schlüssel zu erstellen.
+
+![Screenshot 2023-10-04 at 10.49.35.png](/images/Screenshot%202023-10-04%20at%2010.49.35.png)
+
+Bewahre den erzeugten API-Schlüssel unbedingt sicher auf. Behandle ihn wie ein Passwort und teile ihn niemals öffentlich. Nutze Umgebungsvariablen oder andere sichere Methoden, um den Schlüssel in deinen Anwendungen zu speichern und zu verwenden.
+
+### OpenAI-Schlüssel konfigurieren und ChatGPT Bot auf der MetaFox-Website aktivieren
+
+Angenommen, du hast die App ChatGPT Bot im AdminCP (Adminbereich) deiner MetaFox-Website installiert.
+
+Gehe nach der Installation zur Seite **AdminCP > App Settings > ChatGPT Bot > Settings** (Adminbereich > App-Einstellungen > ChatGPT Bot > Einstellungen).
+
+Trage in der Einstellung **OpenAI API Key** (OpenAI-API-Schlüssel) den oben erzeugten Schlüssel ein und aktiviere den ChatGPT Bot wie im Screenshot.
+
+Du kannst außerdem zwischen den Modellen GPT-3.5 und GPT-4 wählen und die kreativen Elemente des Bots konfigurieren, von Stil und Tonfall bis zur visuellen Darstellung.
+
+Klicke dann auf **Save Changes** (Änderungen speichern).
+
+![Screenshot 2023-10-04 at 10.36.36.png](/images/Screenshot%202023-10-04%20at%2010.36.36.png)
+
+Jetzt wird der ChatGPT Bot den Benutzern unten rechts auf deiner Website angezeigt:
+
+![Screenshot 2023-10-04 at 10.40.29.png](/images/Screenshot%202023-10-04%20at%2010.40.29.png)
+
+### ChatGPT Bot trainieren
+
+Eventuell möchtest du deinem ChatGPT Bot bestimmtes Wissen über deine Community beibringen. Gehe zur Seite **AdminCP > App Settings > ChatGPT Bot > Chat Bots** und bearbeite den aktuellen Bot.
+
+![Screenshot 2023-10-04 at 10.44.41.png](/images/Screenshot%202023-10-04%20at%2010.44.41.png)
+
+Trage in der Einstellung **Knowledge Base** (Wissensdatenbank) das Wissen ein, mit dem du die Bots trainieren möchtest. Klicke dann auf **Save Changes**.

@@ -1,0 +1,57 @@
+---
+title: Thiết lập mua hàng trong ứng dụng
+---
+
+# Thiết lập mua hàng trong ứng dụng
+
+Bài viết này hướng dẫn bạn thiết lập mua hàng trong ứng dụng cho nền tảng phpFox V5. Mua hàng trong ứng dụng cho phép người dùng mua gói đăng ký ngay trong ứng dụng. Cấu hình đúng giúp người dùng mua hàng liền mạch và tạo doanh thu cho cộng đồng của bạn.
+
+Để thiết lập mua hàng trong ứng dụng, trước hết bạn cần cài ứng dụng In-App Purchases từ Cửa hàng ứng dụng phpFox.
+
+## Cấu hình ứng dụng In-App Purchases
+
+1. Đăng nhập vào Trang quản trị bằng tài khoản quản trị.
+2. Vào **Apps** > **App Settings** > **In-App Purchases** > **Settings** (Ứng dụng > Cài đặt ứng dụng > Mua hàng trong ứng dụng > Cài đặt).
+3. Trong cài đặt Mua hàng trong ứng dụng, bạn sẽ thấy các tuỳ chọn cấu hình cho ứng dụng iOS và Android.
+
+### Thiết lập mua hàng trong ứng dụng cho iOS
+
+#### Apple App Store Connect
+Bạn phải bật **Server-to-Server Notifications** để gói đăng ký tự gia hạn hoạt động trên ứng dụng iOS. Xem [tài liệu chính thức của Apple](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/enter-server-urls-for-app-store-server-notifications) để biết thêm chi tiết.
+
+Trên Apple App Store Connect, bạn cần thêm URL sau vào trường **Subscription Status URL**: https://[yourdomain.com]/api/v1/in-app-purchase/callback/ios
+
+Để tạo key cho mua hàng trong ứng dụng, làm theo hướng dẫn trong [tài liệu chính thức của Apple](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/generate-keys-for-in-app-purchases/).
+
+#### Cấu hình iOS trong Trang quản trị
+1. Đăng nhập vào Trang quản trị bằng tài khoản quản trị.
+2. Vào **Apps** > **App Settings** > **In-App Purchases** > **Settings**.
+3. Trong cài đặt Mua hàng trong ứng dụng, bạn sẽ thấy các tuỳ chọn cho iOS:
+    - **Enable In-App Purchases for iOS** (Bật mua hàng trong ứng dụng cho iOS): bật/tắt mua hàng trong ứng dụng trên ứng dụng iOS.
+    - **Apple App ID**: nhập Apple App ID để kết nối ứng dụng iOS với hệ thống mua hàng trong ứng dụng.
+    - **Apple Issuer ID**: nhập Apple Issuer ID để xác thực.
+    - **Apple Key ID**: nhập Apple Key ID để giao tiếp an toàn giữa ứng dụng và máy chủ Apple.
+    - **Apple Private Key**: tải lên file Apple Private Key để hoàn tất thiết lập mua hàng trong ứng dụng iOS.
+    - **Apple Bundle ID**: nhập Apple Bundle ID để định danh ứng dụng cho mua hàng trong ứng dụng.
+
+### Thiết lập mua hàng trong ứng dụng cho Android
+
+#### Thiết lập trên Google Play Console
+Để thiết lập mua hàng trong ứng dụng cho Android, bạn cần cấu hình sản phẩm trên Google Play Console.
+
+Để hỗ trợ gói đăng ký định kỳ, bạn phải cấu hình **Real-time developer notifications** trên Google Cloud Console và Google Play Console. Làm theo từng bước tại [đường dẫn này](https://developer.android.com/google/play/billing/getting-ready#configure-rtdn) để cấp quyền và tạo "Topic" mới trên Google Cloud Console (Pub/Sub).
+
+Bạn cũng cần tạo một "Subscription" với kiểu phân phối là "Push" và thêm https://your_domain_here/api/v1/in-app-purchase/callback/android vào **Endpoint URL**.
+
+#### Cấu hình Android trong Trang quản trị
+1. Đăng nhập vào Trang quản trị bằng tài khoản quản trị.
+2. Vào **Apps** > **App Settings** > **In-App Purchases** > **Settings**.
+3. Trong cài đặt Mua hàng trong ứng dụng, bạn sẽ thấy các tuỳ chọn cho Android:
+    - **Enable In-App Purchases for Android** (Bật mua hàng trong ứng dụng cho Android): bật/tắt mua hàng trong ứng dụng trên ứng dụng Android.
+    - **Google Package Name**: nhập Google Package Name để kết nối ứng dụng Android với hệ thống mua hàng trong ứng dụng.
+
+### Lưu ý
+
+- Ứng dụng di động (iOS và Android) phải được build lại để bật mua hàng trong ứng dụng.
+
+Xong! Bạn đã thiết lập thành công mua hàng trong ứng dụng cho nền tảng phpFox V5.

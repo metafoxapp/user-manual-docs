@@ -1,0 +1,57 @@
+---
+title: Trocar o domínio
+---
+
+# Trocar o domínio
+
+Este artigo mostra como trocar o domínio do site MetaFox. Suponha que o site MetaFox esteja instalado em ***https://olddomain.com*** e você queira mudar o domínio para ***https://newdomain.com***.
+
+Atualize o domínio da licença na Área do cliente antes de trocar o domínio no site MetaFox.
+
+### Configurar o novo domínio no servidor
+
+Suponha que você já tenha comprado o novo domínio. Verifique se o novo domínio (newdomain.com) está configurado corretamente:
+
+-   O DNS do novo domínio aponta para o seu servidor atual
+-   O novo domínio está configurado no servidor web (Apache ou Nginx)
+-   O SSL do novo domínio está configurado no servidor (opcional)
+
+Se não souber como configurar o novo domínio no servidor, peça ajuda ao seu provedor de hospedagem.
+
+### Atualizar o arquivo .env
+
+O arquivo ***.env*** é gerado automaticamente na pasta webroot ao instalar o site MetaFox. Ele contém várias configurações importantes do banco de dados e do URL do site.
+
+Para acessá-lo e atualizá-lo com o novo domínio, use as credenciais de FTP fornecidas pela sua hospedagem ou o gerenciador de arquivos da ferramenta de gerenciamento do servidor (como cPanel ou Plesk).
+
+Com acesso ao servidor, vá até a pasta webroot (por exemplo, public\_html) e edite o arquivo ***.env***. Você verá algo parecido com:
+
+```bash
+APP_ENV="production"
+APP_DEBUG=false
+APP_URL="https://olddomain.com"
+MFOX_LICENSE_ID="7dc6f977bf1836xxxxxxxxx"
+MFOX_LICENSE_KEY="9a0506e57c0335xxxxxxxxx"
+MFOX_DAT_DRIVER="pgsql"
+MFOX_DAT_HOST="localhost"
+MFOX_DAT_PORT=5432
+MFOX_DAT_DBNAME="metafoxdb"
+MFOX_DAT_USR="metafox"
+MFOX_DAT_PW="wLcktnCxxxxxxxxxx"
+# Other configurations
+.....
+```
+
+Procure a configuração **APP\_URL** e atualize-a com o novo domínio:
+
+```bash
+APP_URL="https://newdomain.com"
+```
+
+Depois, salve o arquivo .env.
+
+### Limpar o cache e recompilar o frontend no AdminCP
+
+Entre no AdminCP para [limpar o cache](/advanced-setups/configure-cache/clear-cache/) e [recompilar o frontend web](/set-up-community/configure-appearances-layout-and-themes/rebuild-web-frontend/).
+
+Parabéns. A troca de domínio está concluída. Agora você pode acessar o site pelo novo domínio.

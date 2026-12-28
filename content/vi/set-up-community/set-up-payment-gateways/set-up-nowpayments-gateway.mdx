@@ -1,0 +1,38 @@
+---
+title: Thiết lập cổng NOWPayments
+---
+
+# Thiết lập cổng NOWPayments
+
+Hướng dẫn này đi qua cách tích hợp cổng NOWPayments làm phương thức thanh toán, giúp giao dịch suôn sẻ và an toàn.
+
+### Yêu cầu trước
+
+Trước khi bắt đầu, bạn cần tạo tài khoản [NOWPayments](https://nowpayments.io) (https://nowpayments.io) và cài ứng dụng NOWPayments trên trang MetaFox.
+
+### Cấu hình NOWPayments trong Trang quản trị MetaFox
+
+Đăng nhập vào trang bằng tài khoản quản trị và vào **AdminCP** > **App Settings > Payments > Gateways** (Trang quản trị > Cài đặt ứng dụng > Thanh toán > Cổng thanh toán). Sau đó sửa mục NOWPayments.
+
+Trong biểu mẫu sửa, cấu hình các trường như sau:
+
+![nowpayments - guide 2.jpg](/images/nowpayments%20-%20guide%202.jpg)
+
+1.  **Title** (Tiêu đề): tên cổng thanh toán hiển thị cho người dùng. Bạn có thể đặt tuỳ ý.
+2.  **API Key:** cần cấu hình sau khi tạo thông tin API trên NOWPayments. Lấy API key tại:
+    -   Production: [https://account.nowpayments.io/store-settings#keys](https://account.nowpayments.io/store-settings#keys)
+    -   Sandbox: [https://account-sandbox.nowpayments.io/store-settings#keys](https://account-sandbox.nowpayments.io/store-settings#keys)
+3.  **IPN Secret:** cần cấu hình để xác minh callback IPN do cổng thanh toán gửi về, chống gian lận. IPN secret có sau khi cấu hình Instant Payment Notifications trên NOWPayments.
+    -   Production: [https://account.nowpayments.io/store-settings#notifications](https://account.nowpayments.io/store-settings#notifications)
+    -   Sandbox: [https://account-sandbox.nowpayments.io/store-settings#notifications](https://account-sandbox.nowpayments.io/store-settings#notifications)
+    -   IPN handler cần trỏ tới [*https://YOUR\_DOMAIN/api/v1/nowpayments/notify*](https://your_domain/api/v1/nowpayments/notify)
+4.  **Active** (Hoạt động): đánh dấu để bật cổng thanh toán, cho phép người dùng thanh toán bằng NOWPayments.
+5.  **Test Mode** (Chế độ thử nghiệm): đánh dấu để bật chế độ thử nghiệm (sandbox), giúp kiểm thử đầy đủ quy trình mà không ảnh hưởng số dư thật.
+    -   Đảm bảo bạn đã cấu hình đúng thông tin API và IPN tương ứng.
+
+### THAM KHẢO
+
+-   Hướng dẫn tích hợp: [https://nowpayments.io/blog/integration-guide](https://nowpayments.io/blog/integration-guide)
+-   API Key: [https://nowpayments.io/help/dashboard/how-to-create-an-api-key](https://nowpayments.io/help/dashboard/how-to-create-an-api-key)
+-   IPN: [https://nowpayments.io/help/what-is/what-is-ipn](https://nowpayments.io/help/what-is/what-is-ipn)
+-   Chế độ thử nghiệm (sandbox): [https://nowpayments.io/blog/how-to-use-the-sandbox-a-guide](https://nowpayments.io/blog/how-to-use-the-sandbox-a-guide)

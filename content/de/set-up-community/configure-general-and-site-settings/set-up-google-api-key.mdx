@@ -1,0 +1,99 @@
+---
+title: Google-API-Schlüssel einrichten
+---
+
+# Google-API-Schlüssel einrichten
+
+Ein API-Schlüssel ist eine eindeutige Kennung. Jedes Mal, wenn du die Google-Maps- oder YouTube-API nutzt, musst du einen Schlüssel oder andere Zugangsdaten mitsenden, um die Anfrage zu validieren.
+
+Der Google-API-Schlüssel wird von mehreren Apps und Seiten benötigt, damit Inhalte wie Karten, Orte, YouTube oder Datumsangaben korrekt und vollständig angezeigt werden. Diese Anleitung zeigt dir, wie du den Google-API-Schlüssel mit allen grundlegenden Diensten erhältst und einrichtest.
+
+## Google-App erstellen
+
+Zuerst erstellst du eine Google-App, um den Schlüssel zu erzeugen.
+
+1/ Öffne die Google Console und melde dich mit deinem Google-Konto an.
+
+[https://console.cloud.google.com/apis/dashboard?project=php-app-9d6e6](https://console.cloud.google.com/apis/dashboard?project=php-app-9d6e6)
+
+2/ Wähle im Console-Dashboard **Create Project** (Projekt erstellen) oder öffne das Projektmenü und klicke im Fenster auf **+**, um ein neues Projekt anzulegen.
+
+![image2022-11-22_16-50-48.png](/images/image2022-11-22_16-50-48.png)
+
+3/ Gib den Namen des neuen Projekts ein, lege deine E-Mail-Benachrichtigungen fest und wähle Yes, um den Nutzungsbedingungen zuzustimmen >> **Create** (Erstellen).
+
+![image2022-11-22_16-51-46.png](/images/image2022-11-22_16-51-46.png)
+
+## Dienste für die Google-App aktivieren
+
+Klicke im Projekt-Dashboard im Abschnitt API auf **Go to APIs overview** (Zur API-Übersicht).
+
+![image2022-11-22_16-53-8.png](/images/image2022-11-22_16-53-8.png)
+
+Wähle auf der nächsten Seite oben **Enable APIs and Services** (APIs und Dienste aktivieren).
+
+![image2022-11-22_16-53-20.png](/images/image2022-11-22_16-53-20.png)
+
+Du siehst die Bibliothek der verfügbaren Dienste. Suche die gewünschten Dienste in der Liste oder nutze das Suchfeld.
+
+![image2022-11-22_16-53-59.png](/images/image2022-11-22_16-53-59.png)
+
+Als Beispiel aktivieren wir die "Google Calendar API", die für die Anzeige von Datum und Uhrzeit in vielen Komponenten wichtig ist.
+
+1.  Gib "Google Calendar API" in das Suchfeld ein und wähle sie in der Ergebnisliste aus.
+
+![image2022-11-22_16-54-42.png](/images/image2022-11-22_16-54-42.png)
+
+2.  Wähle **Enable** (Aktivieren). Der Dienst ist *jetzt für deine Google-App aktiviert*.
+
+![image2022-11-22_17-16-23.png](/images/image2022-11-22_17-16-23.png)
+
+Aktiviere die folgenden Dienste, damit alle Einstellungen funktionieren und Inhalte auf deiner Website korrekt angezeigt werden.
+
+**Karten- und Standortdienste:**
+
+-   Google Places API Web Service
+
+-   Google Places API (New) (ab phpFox v5.2.7)
+
+-   Google Maps Geocoding API
+
+-   Google Maps Geolocation API
+
+-   Google Maps JavaScript API
+
+-   Google Static Maps API
+
+**YouTube-Dienste:**
+
+-   YouTube Data API v3
+
+## Google-API-Schlüssel in der Google-App erzeugen
+
+Nach dem Aktivieren der Dienste erzeugst du den API-Schlüssel für die phpFox-Einstellungen.
+
+Gehe zurück zum **Dashboard** und wähle im linken Menü **Credentials** (Anmeldedaten).
+
+![image2022-11-22_17-19-24.png](/images/image2022-11-22_17-19-24.png)
+
+Wähle **Create credentials** (Anmeldedaten erstellen) und in der Liste **API key** (API-Schlüssel).
+
+![image2022-11-22_17-22-13.png](/images/image2022-11-22_17-22-13.png)
+
+Ein Fenster zeigt den **erzeugten API-Schlüssel** der App. Das ist dein Google-API-Schlüssel – *notiere ihn dir*.
+
+![image2022-11-22_17-25-9.png](/images/image2022-11-22_17-25-9.png)
+
+## Google-API-Schlüssel in MetaFox einrichten
+
+Jetzt trägst du den Schlüssel in die MetaFox-Einstellungen ein.
+
+Gib im AdminCP "**Google Map API Key**" in das Suchfeld der Einstellungen ein und wähle das Ergebnis, oder gehe zu **AdminCP > Settings > Site Settings** (Adminbereich > Einstellungen > Website-Einstellungen).
+
+![Screen Shot 2023-02-12 at 23.43.34.png](/images/Screen%20Shot%202023-02-12%20at%2023.43.34.png)
+
+Trage deinen Google-Maps-API-Schlüssel ein und klicke auf **Save Changes** (Änderungen speichern).
+
+Suche auf dieselbe Weise die Einstellung "**YouTube Data API Key**" und trage deinen Google-API-Schlüssel ein.
+
+Glückwunsch, die Google-API-Schlüssel für deine MetaFox-Website sind eingerichtet.

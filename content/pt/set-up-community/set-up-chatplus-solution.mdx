@@ -1,0 +1,45 @@
+---
+title: Solução ChatPlus
+asIndexPage: true
+---
+
+# Configurar a solução ChatPlus
+
+O ChatPlus é a solução de comunicação para sites phpFox, com mensagens avançadas, reações divertidas, mensagens de voz, chamadas de vídeo e muito mais. A solução ChatPlus funciona tanto na versão web quanto nos aplicativos móveis e torna a interação entre os usuários mais divertida.
+
+O preço único da solução (US$ 539) cobre apenas o software ChatPlus e a instalação. Ele não inclui a mensalidade da infraestrutura (servidor, serviços) necessária para o recurso.
+
+A solução ChatPlus tem 2 partes:
+
+-   O aplicativo ChatPlus, instalado no seu site phpFox. Ele fornece as funcionalidades de frontend do ChatPlus na versão web, APIs para os aplicativos móveis e se comunica com o servidor ChatPlus. Este aplicativo pode ser instalado e atualizado no AdminCP (Painel de administração), como os outros aplicativos da phpFox AppStore.
+-   O servidor ChatPlus, que processa e armazena todos os chats/conversas. Observe que o processamento de chamadas de vídeo sempre exige muita CPU. Para evitar impacto significativo no desempenho do site e dos aplicativos móveis quando há muitas chamadas de vídeo, o servidor ChatPlus deve ser instalado em um servidor diferente daquele onde está o site phpFox. Veja os [requisitos do servidor ChatPlus](/set-up-community/set-up-chatplus-solution/chatplus-server-requirements/).
+
+### Principais recursos
+
+1.  Mensagens instantâneas avançadas:
+    1.  Chat privado (entre 2 usuários) ou chat em grupo (com vários usuários). No chat em grupo, os usuários podem entrar em grupos privados (que exigem convite) ou públicos.
+    2.  Compartilhamento de fotos, vídeos, GIFs, arquivos, emojis e figurinhas no chat/conversa
+    3.  Envio de mensagens de voz (somente nos aplicativos móveis)
+    4.  Reações às mensagens
+2.  Chamadas:
+    1.  Chamadas de áudio e de vídeo.
+    2.  Os usuários podem fazer chamadas diretas (2 membros) e reuniões em conferência (no grupo de chat).
+3.  Back-end: várias configurações gerais e por grupo de usuários no AdminCP para configurar o ChatPlus. Todas as configurações são sincronizadas com o servidor ChatPlus.
+    1.  A área **Manage Permissions** (Gerenciar permissões) permite definir se os membros podem criar um canal (grupo de chat), um canal de transmissão, um canal somente leitura, entre outros.
+    2.  Configurações
+        1.  Configurar e proteger os servidores ChatPlus e VoIP
+        2.  Ativar chat de vídeo/áudio
+        3.  Ativar chat de vídeo/áudio no canal (grupo de chat)
+    3.  Configurações de privacidade:
+        1.  Friend Only (Somente amigos): os usuários conversam com seus amigos
+        2.  Public Mode (Modo público): os usuários conversam com todos os membros
+    4.  Configuração de notificações push nos aplicativos móveis:
+        1.  Firebase/APN para enviar notificações aos dispositivos móveis
+
+## Configurar o ChatPlus
+
+- [Requisitos do servidor ChatPlus](/set-up-community/set-up-chatplus-solution/chatplus-server-requirements/)
+- [Configurar o servidor ChatPlus](/set-up-community/set-up-chatplus-solution/set-up-chatplus-server/)
+- [Configurar proxy reverso com Nginx](/set-up-community/set-up-chatplus-solution/set-up-reverse-proxy-with-nginx/)
+- [Atualizar o servidor ChatPlus](/set-up-community/set-up-chatplus-solution/update-chatplus-server/)
+- [Configurar o ChatGPT Bot](/set-up-community/set-up-chatplus-solution/set-up-chatgpt-bot/)

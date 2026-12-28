@@ -1,0 +1,41 @@
+---
+title: Configurar compartilhamento de vídeo por URL
+---
+
+# Configurar compartilhamento de vídeo por URL
+
+O MetaFox permite compartilhar URLs de vídeos de vários provedores populares, como YouTube, Facebook e Vimeo. Este guia mostra como configurar o compartilhamento de vídeos por URL.
+
+### YouTube
+
+Veja o passo a passo para ativar o compartilhamento de vídeos do YouTube no MetaFox.
+
+Supomos que você já tenha [criado um projeto no Google Cloud e obtido a chave de API](/set-up-community/configure-general-and-site-settings/set-up-google-api-key/).
+
+No Google Cloud Console, vá para **APIs & Services > Enable APIs & Services**, procure e ative o serviço **YouTube Data API v3**.
+
+![Screenshot 2024-03-12 at 09.11.21.png](/images/Screenshot%202024-03-12%20at%2009.11.21.png)
+
+Agora vá ao AdminCP do site MetaFox > **Settings** > **Service Keys** (Configurações > Chaves de serviço).
+
+Informe a chave de API do Google obtida no passo anterior na configuração **Youtube Data API Key** e clique no botão **Save Changes** (Salvar alterações).
+
+![Screenshot 2024-03-12 at 09.15.32.png](/images/Screenshot%202024-03-12%20at%2009.15.32.png)
+
+### Vídeos do Facebook
+
+Nesta seção, vamos configurar o compartilhamento de vídeos do Facebook.
+
+Supomos que você já tenha [criado um app do Facebook](/set-up-community/set-up-social-connect/set-up-facebook-login/) e obtido o **App ID** e a **Secret Key**.
+
+No painel do app do Facebook, vá para **App Reviews** e envie solicitações para o recurso **OEmbed Read**. Siga o guia do Facebook para obter a aprovação dessa permissão.
+
+![Screenshot 2024-03-12 at 09.24.48.png](/images/Screenshot%202024-03-12%20at%2009.24.48.png)
+
+Agora vá ao AdminCP do site MetaFox > **Settings** > **Service Keys**.
+
+Preencha as configurações **Facebook App ID** e **Facebook App Secret** com os dados obtidos no passo anterior e clique no botão **Save Changes**.
+
+![Screenshot 2024-03-12 at 09.26.22.png](/images/Screenshot%202024-03-12%20at%2009.26.22.png)
+
+#### *Pronto. O compartilhamento de vídeos está configurado. Agora você pode compartilhar URLs de vídeos desses provedores no seu site MetaFox.*

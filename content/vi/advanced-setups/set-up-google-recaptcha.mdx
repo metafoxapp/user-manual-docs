@@ -1,0 +1,62 @@
+---
+title: Thiết lập Google reCaptcha
+---
+
+# Thiết lập Google reCaptcha
+
+### reCAPTCHA là gì?
+
+reCAPTCHA là dịch vụ miễn phí của Google giúp bảo vệ website khỏi spam và lạm dụng. "CAPTCHA" là một bài kiểm tra Turing để phân biệt con người với bot: dễ với con người nhưng khó với "bot" và phần mềm độc hại. Khi thêm reCAPTCHA vào trang, bạn có thể chặn phần mềm tự động mà người dùng thật vẫn vào trang dễ dàng.
+
+Để bật ứng dụng CAPTCHA, vào **AdminCP > Settings > Captcha** (Trang quản trị > Cài đặt > Captcha). MetaFox hỗ trợ sẵn 2 loại captcha là ReCaptcha v3 và Captcha hình ảnh.
+
+![image2022-12-6_15-17-51.png](/images/image2022-12-6_15-17-51.png)
+
+## Thiết lập ReCaptcha v3
+
+Trước hết, bạn cần thiết lập tài khoản [Google reCAPTCHA](https://www.google.com/recaptcha/admin).
+
+![image2022-12-6_15-26-45.png](/images/image2022-12-6_15-26-45.png)
+
+1.  Thêm **Label** (Nhãn) để biết reCAPTCHA này dùng cho trang nào.
+2.  Chọn ReCaptcha v3.
+3.  Thêm tên miền, ví dụ [yourdomain.com](http://yourdomain.com). Cấu hình áp dụng cho toàn bộ tên miền, nên các thư mục con hoặc tên miền phụ cũng dùng được.
+4.  **Owner** (Chủ sở hữu): nhập địa chỉ email của bạn.
+5.  Chọn có muốn nhận cảnh báo khi Google phát hiện vấn đề với trang của bạn hay không, chẳng hạn lỗi cấu hình hoặc lưu lượng đáng ngờ tăng cao.
+6.  Nhấn nút **Submit** (Gửi) để đăng ký.
+
+![image2022-12-6_15-27-15.png](/images/image2022-12-6_15-27-15.png)
+
+Sau khi đăng ký, bạn sẽ nhận được **Site Key** và **Secret Key**. Hãy sao chép lại vì sẽ cần ở bước tiếp theo.
+
+![image2022-12-6_15-29-20.png](/images/image2022-12-6_15-29-20.png)
+
+-   Quay lại **AdminCP > Settings > Captcha** > chọn reCaptcha V3 > chọn **Edit** (Sửa).
+
+![image2022-12-6_15-45-56.png](/images/image2022-12-6_15-45-56.png)
+
+-   Ở trang tiếp theo, bạn sẽ thấy 2 ô để dán **Site Key** và **Secret Key**. Đừng quên nhấn **Save Changes** (Lưu thay đổi).
+
+![image2022-12-6_15-46-32.png](/images/image2022-12-6_15-46-32.png)
+
+> **Mẹo:** Nên [xoá bộ nhớ đệm của trang](/advanced-setups/configure-cache/clear-cache) sau mỗi lần thêm cấu hình.
+
+Sau khi thiết lập ReCaptcha v3, bạn có thể bật captcha cho đăng nhập và đăng ký.
+
+Chọn thẻ **Rules** (Quy tắc) ở góc trên bên phải, bạn sẽ thấy danh sách tuỳ chọn, trong đó có 2 tuỳ chọn **Captcha on Login** (Captcha khi đăng nhập) và **Captcha on Registration** (Captcha khi đăng ký).
+
+![image2022-12-6_16-37-2.png](/images/image2022-12-6_16-37-2.png)
+
+Nhớ nhấn **Save Changes** để lưu từng cài đặt.
+
+Bây giờ biểu mẫu đăng ký và đăng nhập của trang sẽ được bảo vệ bằng Captcha. Người dùng cần hoàn thành captcha trước khi gửi biểu mẫu.
+
+## Thiết lập Captcha hình ảnh
+
+Thiết lập captcha hình ảnh đơn giản hơn. Vào **AdminCP > Settings > Captcha > Settings > Select Image Captcha** (Trang quản trị > Cài đặt > Captcha > Cài đặt > chọn Captcha hình ảnh).
+
+![image2022-12-6_16-44-32.png](/images/image2022-12-6_16-44-32.png)
+
+Thử thách captcha hình ảnh trông như sau:
+
+![image2022-12-6_16-51-9.png](/images/image2022-12-6_16-51-9.png)

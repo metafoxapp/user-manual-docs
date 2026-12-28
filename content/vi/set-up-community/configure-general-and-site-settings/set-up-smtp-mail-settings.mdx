@@ -1,0 +1,37 @@
+---
+title: Thiết lập gửi mail SMTP
+---
+
+# Thiết lập gửi mail SMTP
+
+SMTP là giao thức dùng cho thư gửi đi. Hầu hết phần mềm email được thiết kế để dùng SMTP khi gửi thư.
+
+Chúng tôi khuyên không dùng hàm mail mặc định của PHP vì thư gửi bằng cách này thường bị các nhà cung cấp email lớn đánh dấu là spam. Bạn nên gửi email qua dịch vụ email của các nhà cung cấp uy tín bằng phương thức SMTP, ví dụ Sendgrid, Sparkpost hoặc các dịch vụ mail giao dịch (transactional) khác. Hướng dẫn này chỉ cách cài đặt SMTP, dù bạn dùng SMTP của máy chủ hay dịch vụ mail giao dịch.
+
+Vào **AdminCP > Settings > Mail** (Trang quản trị > Cài đặt > Thư). Chọn thẻ **Mailer** (Trình gửi thư).
+
+![image2022-12-13_15-20-35.png](/images/image2022-12-13_15-20-35.png)
+
+Có nhiều lựa chọn trình gửi thư của các nhà cung cấp phổ biến như Mailgun, Postmark. Trong hướng dẫn này, chúng ta cấu hình lựa chọn SMTP, dùng được với mọi nhà cung cấp dịch vụ mail. Cuộn xuống, chọn phương thức **SMTP** và điền đầy đủ các trường theo thông tin SMTP của máy chủ hoặc của dịch vụ mail giao dịch.
+
+![image2022-12-13_15-31-6.png](/images/image2022-12-13_15-31-6.png)
+
+-   Nhập máy chủ SMTP và cổng SMTP. Việc nhập đúng cổng là rất quan trọng.
+
+![image2022-12-13_15-32-44.png](/images/image2022-12-13_15-32-44.png)
+
+-   Chọn giao thức mã hoá đang bật trên máy chủ mail SMTP.
+
+![image2022-12-13_15-33-42.png](/images/image2022-12-13_15-33-42.png)
+
+-   Nhập tên đăng nhập và mật khẩu SMTP.
+
+![image2022-12-13_15-36-27.png](/images/image2022-12-13_15-36-27.png)
+
+-   Điền **From** (Người gửi) và **Email Address** (Địa chỉ email). Lưu ý để tránh vào spam, Người gửi và Email nên giống nhau, đều là email của trang. Nếu dùng email không thuộc trang, rất nhiều thư sẽ rơi vào spam.
+
+![image2022-12-13_15-37-52.png](/images/image2022-12-13_15-37-52.png)
+
+-   Đừng quên nhấn nút **Save Changes** (Lưu thay đổi) để lưu cấu hình.
+
+Bạn cũng có thể kiểm tra cấu hình có hoạt động hay không bằng cách nhập một email thử.

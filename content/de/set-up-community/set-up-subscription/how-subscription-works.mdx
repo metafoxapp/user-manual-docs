@@ -1,0 +1,78 @@
+---
+title: So funktionieren Abonnements
+---
+
+# So funktionieren Abonnements
+
+Dieser Artikel erklärt dir die wichtigsten Einstellungen, die Abonnements beeinflussen, sowie häufige Anwendungsfälle.
+
+## Einstellungen, die den Ablauf beeinflussen
+
+### Website-Einstellungen
+
+Folgende Website-Einstellungen steuern den Ablauf von Abonnements:
+
+#### Default Downgraded User Role (Standardrolle nach Herabstufung)
+
+Läuft ein Abonnement ab oder wird es (vom Benutzer oder Admin) gekündigt und ist beim Paket "Default Package For Canceled or Expired Subscription" nicht konfiguriert, erhält der Benutzer wieder diese Rolle.
+
+#### Enable Subscription Packages (Abonnementpakete aktivieren)
+
+Der Admin muss diese Einstellung aktivieren, um die Abonnementfunktion zu nutzen.
+
+#### Is a Subscription required in Registration? (Abonnement bei der Registrierung erforderlich?)
+
+Zwingt Benutzer, beim Erstellen eines Kontos ein Paket zu wählen. Wählt der Benutzer ein kostenpflichtiges Paket, muss er die Rechnung bezahlen oder ein anderes Paket (kostenlos oder kostenpflichtig) wählen. Benutzer erhalten erst Zugriff auf die Funktionen der Website, wenn das Abonnement aktiviert ist.
+
+#### Extra Days For Subscriptions Before They Expire Completely (Zusätzliche Tage vor dem endgültigen Ablauf)
+
+Anzahl zusätzlicher Tage, die einer Rechnung hinzugefügt werden, bevor sie als abgelaufen gilt.
+
+### Paketeinstellungen
+
+Folgende Einstellungen auf Paketebene steuern das Verhalten einzelner Abonnements:
+
+#### User Role On Success (Rolle nach Abschluss)
+
+Die Benutzerrolle, die beim Aktivieren des Abonnements zugewiesen wird.
+
+#### Packages that this package can be upgraded to (Mögliche Upgrade-Pakete)
+
+Pakete, die Benutzer sehen, wenn ihr Abonnement für das aktuelle Paket aktiv ist.
+
+#### Default Package For Canceled or Expired Subscription (Standardpaket für gekündigte oder abgelaufene Abonnements)
+
+Läuft das Abonnement eines Benutzers ab oder wird es (vom Benutzer oder Admin) gekündigt, prüft das System zuerst diese Einstellung und stuft auf dieses Paket herab. Dabei wird ein neues aktives Abonnement für das Herabstufungspaket angelegt. Das ist in der Regel das kostenlose Standardpaket.
+
+#### Available For User Roles (Verfügbar für Rollen)
+
+Rollen, die dieses Paket sehen können.
+
+## Häufige Anwendungsfälle
+
+### Paketauswahl bei der Registrierung verlangen
+
+Wenn Benutzer beim Erstellen des Kontos ein Paket wählen sollen:
+
+1. Aktiviere die Website-Einstellung "Is a Subscription required in Registration?" unter:
+   - [AdminCP > App Settings > Subscription > Settings](https://your_domain/admincp/app/subscription/setting) (Adminbereich > App-Einstellungen > Abonnements > Einstellungen)
+
+2. Beim Erstellen der Pakete musst du:
+   - die Einstellung "Enable on Registration?" (Bei Registrierung anbieten?) aktivieren
+   - die Rolle "Guest User" (Gast) wählen, damit Benutzer ohne Konto das Paket sehen
+
+3. **Empfehlung**: Wenn du ein kostenloses Standardpaket anbietest, mit dem Benutzer vor dem Kauf anderer Pakete testen können, solltest du eine Zwischenrolle anlegen. Diese Rolle erhalten Benutzer standardmäßig nach dem Erstellen ihres Kontos. Trage die Zwischenrolle in der Einstellung "Role on Registration" (Rolle bei Registrierung) unter [https://your_domain/admincp/user/setting/registration](https://your_domain/admincp/user/setting/registration) ein.
+
+   So vermeidest du Sackgassen. Ein Beispiel:
+   - Sowohl das kostenlose als auch das kostenpflichtige Paket sind für "Guest User" sichtbar
+   - Das kostenlose Paket stuft das Konto auf "Register User" hoch
+   - Das kostenpflichtige Paket stuft die Benutzerrolle auf "VIP" hoch
+   - Wählt ein Benutzer beim Erstellen des Kontos ein kostenpflichtiges Paket, sieht er das kostenlose Paket nicht mehr, weil dessen sichtbare Rollen "Register User" nicht enthalten
+   - Das ist eine Sackgasse: Der Benutzer kann nicht zurück und das kostenlose Paket wählen
+
+   Bei Fragen eröffne bitte ein Ticket unter [https://clients.phpfox.com](https://clients.phpfox.com).
+
+## Verwandte Dokumentation
+
+- [Abonnementpakete erstellen](/set-up-community/set-up-subscription/create-subscription-packages/)
+- [Abonnement bei der Registrierung aktivieren](/set-up-community/set-up-subscription/enable-subscription-on-registration/)

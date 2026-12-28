@@ -1,0 +1,202 @@
+---
+title: Thiết lập máy chủ ChatPlus
+---
+
+# Thiết lập máy chủ ChatPlus
+
+Bài viết này hướng dẫn bạn tự thiết lập ChatPlus trên máy chủ. Chúng tôi giả sử bạn đã quen quản lý máy chủ Linux và Docker, biết dùng terminal, truy cập SSH với quyền root/super user và cài các phần mềm cần thiết như Git, Docker, Nginx/Apache làm reverse proxy…
+
+Nếu không quen thiết lập máy chủ ChatPlus, bạn cứ mở ticket để yêu cầu chúng tôi hỗ trợ. Lần thiết lập đầu tiên không tính phí.
+
+Trước hết, bạn cần cài và chạy các phần mềm sau trên máy chủ Linux:
+
+-   Docker và Docker-compose
+-   Nginx hoặc Apache (làm reverse proxy)
+-   Git
+
+Sau đó, bắt đầu thiết lập máy chủ ChatPlus.
+
+## Cấu hình tên miền phụ cho máy chủ ChatPlus
+
+-   Tạo 2 tên miền hoặc tên miền phụ khác nhau cho tính năng chat và gọi, ví dụ [chat.yourdomain.com](http://chat.yourdomain.com) và [voip.yourdomain.com](http://voip.yourdomain.com)
+-   Cấu hình 2 tên miền/tên miền phụ trên với máy chủ reverse proxy (Nginx hoặc Apache) cho Websocket (xem [Thiết lập reverse proxy với Nginx](/set-up-community/set-up-chatplus-solution/set-up-reverse-proxy-with-nginx/)).
+    -   Thiết lập SSL cho tên miền/tên miền phụ
+    -   Với tên miền chat, cấu hình chuyển request tới cổng 3000 (cổng mặc định của ChatPlus), ví dụ [http://127.0.0.1:3000](http://127.0.0.1:3000). Bạn có thể dùng cổng khác cho ChatPlus, nhưng cần cập nhật cổng này vào file `docker-compose.yml` và `chatplus.env` của Chat như mô tả bên dưới.
+    -   Với tên miền gọi, cấu hình chuyển request tới cổng 8443 (cổng mặc định của tính năng gọi), ví dụ [https://127.0.0.1:8443](https://127.0.0.1:8443). Bạn có thể dùng cổng khác cho tính năng gọi nhưng cần làm theo hướng dẫn cấu hình cổng này cho máy chủ gọi/VoIP như mô tả bên dưới.
+
+## Thiết lập Chat
+
+-   Tạo thư mục chính cho Chat, ví dụ `/var/www/chatplus/chat`
+-   Vào thư mục chính của Chat, tạo file `docker-compose.yml` và `chatplus.env` như sau:
+
+docker-compose.yml
+```
+services:
+  
+  chatplus:
+    image: foxsystem/metafox-chatplus:latest
+    command: >
+      bash -c
+        "for i in `seq 1 30`; do
+          node main.js &&
+          s=$$? && break || s=$$?;
+          echo \"Tried $$i times. Waiting 5 secs...\";
+          sleep 5;
+        done; (exit $$s)"
+    restart: unless-stopped
+    volumes:
+      - ./uploads:/app/uploads
+    env_file:
+      - ./.env
+    environment:
+      - MONGO_OPLOG_URL=mongodb://chatplusdb:27017/local
+    depends_on:
+      - chatplusdb
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    ports:
+      - 3000:3000
+    networks:
+      - "chatplus-tier"
+
+  chatplusdb:
+    image: mongo:4.4
+    restart: unless-stopped
+    volumes:
+      - ./data/db:/data/db
+    command: mongod --oplogSize 128 --replSet rs0 --storageEngine=wiredTiger
+    networks:
+      - "chatplus-tier"
+
+  chatplusdb-init-replica:
+    image: mongo:4.4
+    command: >
+      bash -c
+        "for i in `seq 1 30`; do
+          mongo chatplusdb/rocketchat --eval \"
+            rs.initiate({
+              _id: 'rs0',
+              members: [ { _id: 0, host: 'localhost:27017' } ]})\" &&
+          s=$$? && break || s=$$?;
+          echo \"Tried $$i times. Waiting 5 secs...\";
+          sleep 5;
+        done; (exit $$s)"
+    depends_on:
+      - chatplusdb
+    networks:
+      - "chatplus-tier"
+networks:
+  chatplus-tier:
+    driver: bridge
+    driver_opts:
+      com.docker.network.driver.mtu: 1300
+
+```
+
+chatplus.env
+```
+# ChatPlus server environment variables
+# Please update values for these variables before starting ChatPlus server
+
+PORT=3000
+ROOT_URL=http://localhost:3000
+MONGO_URL=mongodb://chatplusdb:27017/rocketchat
+MONGO_OPLOG_URL=mongodb://chatplusdb:27017/local
+MAIL_URL=smtp://[ chatplus_service_smtp_email ]:[ chatplus_service_smtp_password ]@[ chatplus_service_smtp_host ]:[ chatplus_service_smtp_port ]
+ADMIN_USERNAME=[ chatplus_service_admin_user ]
+ADMIN_PASSWORD=[ chatplus_service_admin_password ]
+ADMIN_EMAIL=[ chatplus_service_admin_email ]
+SECRET_CODE=[ chatplus_service_secret_code ]
+NODE_ENV=production
+METAFOX_LICENSE_ID=[ metafox_license_key ]
+METAFOX_LICENSE_KEY=[ metafox_license_private_key ]
+
+```
+
+- Nếu dùng cổng tuỳ chỉnh thay cho cổng mặc định 3000, bạn cần cập nhật cổng đó trong `docker-compose.yml`.
+
+- Cập nhật biến môi trường cho Chat bằng cách thay các cụm trong ngoặc vuông [ ] bằng giá trị tương ứng. Hãy đặt biến SECRET_CODE bằng một chuỗi ngẫu nhiên; chuỗi này dùng để kết nối máy chủ ChatPlus với trang MetaFox và cần được giữ bí mật.
+
+#### Khởi động máy chủ Chat
+
+-   Chạy lệnh sau để tải/cập nhật image Docker và chạy các container:
+
+```bash
+cd /var/www/chatplus/chat
+docker-compose pull
+docker-compose up -d
+```
+
+-   Khi các container ChatPlus đã chạy ổn định, hãy kiểm tra trang Thiết lập có hoạt động tại [https://chat.yourdomain.com](https://chat.yourdomain.com) hay không. Tuy nhiên, lúc này bạn chưa cần làm bước thiết lập nào ở đó; việc này sẽ được thực hiện tự động khi cấu hình trong Trang quản trị của trang MetaFox.
+
+## Cấu hình ChatPlus trên trang MetaFox
+
+-   Cài ứng dụng **ChatPlus** trong Trang quản trị (sau khi mua giải pháp ChatPlus, bạn sẽ thấy ứng dụng ChatPlus tại **AdminCP > Apps > Purchased** (Trang quản trị > Ứng dụng > Đã mua). Nếu không thấy, hãy mở ticket hỗ trợ trong [Khu vực khách hàng](https://clients.phpfox.com/).)
+-   Vào trang **AdminCP > App Settings > ChatPlus** (Trang quản trị > Cài đặt ứng dụng > ChatPlus)
+-   Trong **Settings** (Cài đặt), cấu hình các cài đặt sau rồi lưu lại:
+    -   **Server** (Máy chủ): URL của tên miền/tên miền phụ cho chat. Trong ví dụ của chúng ta là "[https://chat.yourdomain.com](https://chat.yourdomain.com)".
+    -   **ChatPlus Secret Code** (Mã bí mật ChatPlus): điền cùng chuỗi đã cấu hình cho SECRET\_CODE trong file `chatplus.env`
+    -   Cấu hình các cài đặt iOS cho thông báo đẩy trên ứng dụng iOS như iOS bundle ID, APN Key, APN Key ID, Apple Team ID.
+    -   **Select Video Bridge Service** (Chọn dịch vụ Video Bridge): tạm thời bạn có thể chọn "Dịch vụ Video Bridge miễn phí" hoặc "Dịch vụ Video Bridge của phpFox". Bạn có thể tự dựng dịch vụ gọi và cấu hình các cài đặt liên quan sau.
+        -   Với *Dịch vụ Video Bridge miễn phí*, cuộc gọi dùng dịch vụ miễn phí của Jitsi Meet
+        -   Với *Dịch vụ Video Bridge của phpFox*, dịch vụ do phpFox cung cấp với mức sử dụng giới hạn.
+-   Trong **Sync Users** (Đồng bộ người dùng), nhấn **Sync Users** để đồng bộ thủ công người dùng từ trang MetaFox sang ChatPlus. Máy chủ ChatPlus cần lấy thông tin người dùng hiện có ở lần thiết lập đầu tiên. Những người đăng ký mới hoặc thay đổi thông tin người dùng sau đó sẽ được đồng bộ tự động.
+
+## Thiết lập thư mục và môi trường cho tính năng gọi tích hợp (không bắt buộc)
+
+Máy chủ ChatPlus hỗ trợ và có thể dùng máy chủ VoIP mặc định của [Jitsi](https://meet.jit.si/) để gọi thoại/video. Để có hiệu năng tốt hơn, hãy thiết lập máy chủ này **tách riêng** với máy chủ ChatPlus. Xem hướng dẫn đầy đủ [tại đây](https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-docker).
+
+Sau khi cài xong máy chủ VoIP Jitsi, bạn cần cập nhật một số cấu hình để thay thương hiệu Jitsi bằng thương hiệu của bạn. Hãy thay các cụm trong ngoặc vuông \[\] bằng giá trị tương ứng.
+
+### Bật Jitsi JWT
+
+Để máy chủ VoIP chỉ chấp nhận cuộc gọi từ trang phpFox của bạn, cần bật Jitsi JWT như sau:
+
+-   Vào `voip_folder/.env` và thay đổi các giá trị sau:
+
+    ```bash
+    ENABLE_AUTH=1
+    ENABLE_GUESTS=0
+    AUTH_TYPE=jwt
+    JWT_APP_ID=[your_app_id_configs_in_phpfox_chatplus_app_in_section_call_server]
+    JWT_APP_SECRET=[your_app_secret_configs_in_phpfox_chatplus_app_in_section_call_server]
+    ```
+-   Xoá thư mục ~/.jitsi-meet-config/ và khởi động lại Docker của VoIP.
+-   Đồng thời, bật **JWT Authentication** (Xác thực JWT) và cấu hình cùng giá trị JWT\_APP\_ID và JWT\_APP\_SECRET tại trang **AdminCP > Apps > ChatPlus > Settings**.
+
+![Screen Shot 2023-03-17 at 17.06.43.png](/images/Screen%20Shot%202023-03-17%20at%2017.06.43.png)
+
+### Đổi cấu hình web mặc định của Jitsi
+
+Vào `~/.jitsi-meet-config/web` và thay đổi các giá trị sau trong file `interface_config.js`:
+
+```js
+SHOW_BRAND_WATERMARK=false
+SHOW_JITSI_WATERMARK=false
+APP_NAME=[YOUR_APP_NAME]
+NATIVE_APP_NAME=[YOUR_APP_NAME]
+MOBILE_APP_PROMO= true
+MOBILE_DOWNLOAD_LINK_ANDROID=[GOOGLE_PLAY_STORE_LINK_TO_DOWNLOAD_APP]
+MOBILE_DOWNLOAD_LINK_IOS=[APPLE_STORE_LINK_TO_DOWNLOAD_APP]
+ANDROID_APP_PACKAGE=[ANDROID_BUNDLE_ID]
+APP_SCHEME=[IOS_BUNDLE_ID]
+```
+
+### Cập nhật hình ảnh/logo web của Jitsi
+
+-   Chạy "docker ps" để lấy ID container đang chạy của jiti-web.
+-   Truy cập vào container Docker của dịch vụ `jiti-web`:
+
+    ```bash
+    docker exec -it container_id bin/bash
+    ```
+-   Vào thư mục chứa hình ảnh:
+
+    ```bash
+    cd /usr/share/jitsi-meet/images
+    ```
+-   Thay hình ảnh/logo bạn muốn:
+    -   `watermark.png` -> ảnh watermark khi người dùng đang trong cuộc gọi nếu cờ SHOW\_JITSI\_WATERMARK là true
+    -   `logo-deep-linking.png` -> ảnh ở trên cùng khi hiển thị trang deep linking (chưa cài ứng dụng di động) nếu cờ MOBILE\_APP\_PROMO là true
+    -   `jitsiLogo.png`, `JitsiLogo_square.png`

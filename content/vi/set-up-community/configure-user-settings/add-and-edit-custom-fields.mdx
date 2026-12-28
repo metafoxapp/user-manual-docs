@@ -1,0 +1,68 @@
+---
+title: Thêm và sửa trường tuỳ chỉnh
+---
+
+# Thêm và sửa trường tuỳ chỉnh
+
+**Custom Fields** (Trường tuỳ chỉnh) trong trang cá nhân là các trường dữ liệu bổ sung mà bạn có thể thêm vào trang cá nhân người dùng để lưu thông tin ngoài các thuộc tính tiêu chuẩn như tên đăng nhập, địa chỉ email và mật khẩu. Các trường này cho phép bạn thu thập, lưu trữ và hiển thị thông tin cụ thể về người dùng trên trang MetaFox. Mặc định MetaFox có sẵn nhóm tuỳ chỉnh "Giới thiệu" và một số trường tuỳ chỉnh; bạn có thể xem nhanh cách trường tuỳ chỉnh hiển thị trên trang cá nhân dưới đây.
+
+![Screenshot 2023-10-18 at 16.02.28.png](/images/Screenshot%202023-10-18%20at%2016.02.28.png)
+
+Bài viết này hướng dẫn từng bước tạo nhóm tuỳ chỉnh mới cùng các trường tuỳ chỉnh của nhóm. Để dễ giải thích, chúng ta sẽ thêm nhóm tuỳ chỉnh "Thông tin công việc" và trường tuỳ chỉnh "Tên công ty" vào nhóm này.
+
+## Thêm nhóm tuỳ chỉnh mới
+
+Đăng nhập vào Bảng điều khiển Trang quản trị và vào **Members** > **Custom Fields** > **Manage Custom Section** (Thành viên > Trường tuỳ chỉnh > Quản lý mục tuỳ chỉnh).
+
+Trang này liệt kê tất cả nhóm tuỳ chỉnh hiện có. Mục **About** (Giới thiệu) và **Basic Information** (Thông tin cơ bản) được thêm sẵn mặc định.
+
+![Screenshot 2024-12-03 at 09.27.22.png](/images/Screenshot%202024-12-03%20at%2009.27.22.png)
+
+Nhấn nút **Add Section** (Thêm mục) trên thanh menu phía trên, rồi điền thông tin nhóm mới vào biểu mẫu như dưới đây.
+
+![Screenshot 2024-12-03 at 09.31.54.png](/images/Screenshot%202024-12-03%20at%2009.31.54.png)
+
+Sau đó nhấn nút **Create** (Tạo). Bạn sẽ thấy nhóm tuỳ chỉnh "working" đã được tạo và đang hoạt động.
+
+![Screenshot 2024-12-03 at 09.32.54.png](/images/Screenshot%202024-12-03%20at%2009.32.54.png)
+
+## Thêm trường tuỳ chỉnh vào mục tuỳ chỉnh
+
+Bây giờ, chúng ta thêm trường tuỳ chỉnh "Tên công ty" vào nhóm "Thông tin công việc" vừa tạo ở bước trước.
+
+Vào trang **AdminCP** > **Members** > **Custom Fields** > **Add Custom Field** (Trang quản trị > Thành viên > Trường tuỳ chỉnh > Thêm trường tuỳ chỉnh) và điền biểu mẫu như ảnh dưới đây.
+
+![Screenshot 2023-10-18 at 16.26.36.png](/images/Screenshot%202023-10-18%20at%2016.26.36.png)
+
+Có nhiều lựa chọn cho **Editing Component** (Thành phần nhập liệu) như Radio, Checkbox, TextArea… Trong ví dụ này, chúng ta chọn Text để người dùng nhập.
+
+Bạn có thể điền các trường bắt buộc khác:
+   - **Name** (Tên): nhập tên của trường tuỳ chỉnh.
+   - **Label** (Nhãn): nhãn hiển thị cho người dùng. Bạn có thể thêm nhãn cho nhiều ngôn ngữ nếu cần.
+   - **Type** (Loại): chọn loại trường tuỳ chỉnh (ví dụ Text, Dropdown…).
+   - **Section** (Mục): chọn mục sẽ hiển thị trường tuỳ chỉnh này (ví dụ Giới thiệu, Thông tin công việc…).
+   - **Applicable Roles** (Vai trò áp dụng): chọn các vai trò người dùng được áp dụng trường này.
+   - **Viewable Roles** (Vai trò được xem): chọn các vai trò người dùng được xem trường này.
+   - **Active** (Hoạt động): bật hoặc tắt trường tuỳ chỉnh.
+   - **Registration** (Đăng ký): bật nếu muốn trường này xuất hiện khi người dùng đăng ký.
+   - **Include in Search** (Đưa vào tìm kiếm): bật nếu muốn trường này là tiêu chí tìm kiếm.
+   - **Is required** (Bắt buộc): bật nếu muốn trường này là bắt buộc.
+
+Sau khi điền xong biểu mẫu, nhấn nút **Create**.
+
+Chúc mừng! Bạn đã thêm xong trường tuỳ chỉnh vào trang cá nhân người dùng. Người dùng có thể điền thông tin khi sửa trang cá nhân. Trường tuỳ chỉnh mới sẽ hiển thị trong thẻ **About** của trang cá nhân.
+
+![Screenshot 2023-10-18 at 16.29.17.png](/images/Screenshot%202023-10-18%20at%2016.29.17.png)
+
+## Dịch cụm từ của trường tuỳ chỉnh
+
+Nếu trang MetaFox hỗ trợ nhiều ngôn ngữ, bạn có thể dễ dàng dịch cụm từ của trường tuỳ chỉnh mới như sau.
+
+Vào **AdminCP** > **Localization** > **Phrases** (Trang quản trị > Bản địa hoá > Cụm từ). Các khoá dịch gắn với nhãn và mô tả của trường tuỳ chỉnh "companyname" là:
+
+-   profile::phrase.companyname\_description
+-   profile::phrase.companyname\_label
+
+Thêm các khoá trên cùng cụm từ tương ứng cho các ngôn ngữ được hỗ trợ. Sau đó nhấn nút **Save Changes** (Lưu thay đổi).
+
+Bây giờ, xoá bộ nhớ đệm của trang và tải lại trang cá nhân ở ngôn ngữ đó, bạn sẽ thấy nhãn và mô tả của trường tuỳ chỉnh đã được dịch.

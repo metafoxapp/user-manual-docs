@@ -1,0 +1,80 @@
+---
+title: Thiết lập đăng nhập bằng Facebook
+---
+
+# Thiết lập đăng nhập bằng Facebook
+
+Facebook là một trong những mạng xã hội lớn và phổ biến nhất, nên nhiều người muốn dùng tài khoản Facebook để tham gia các mạng khác. Với ứng dụng Facebook Connect, người dùng có thể tham gia cộng đồng của bạn thuận tiện bằng cách đăng nhập bằng tài khoản Facebook.
+
+Hướng dẫn này chỉ cách thiết lập đăng nhập bằng Facebook cho trang của bạn qua Facebook Connect.
+
+## Tạo ứng dụng Facebook
+
+-   Vào [trang Facebook Developers](https://developers.facebook.com/) và đăng nhập tài khoản Facebook.
+-   Trên menu phía trên, chọn **My Apps**, rồi **Create app**.
+
+![image2021-7-12_22-3-34.png](/images/image2021-7-12_22-3-34.png)
+
+Nhập **Display Name** và **Contact Email** cho ứng dụng, rồi nhấn **Create App ID** để tạo ứng dụng. Có thể bạn cần nhập captcha để xác minh.
+
+![Screenshot(1).png](/images/Screenshot(1).png)
+
+Chọn **Settings** ở menu bên trái > nội dung **Basic** sẽ hiển thị bên phải.
+
+![app id and secret.png](/images/app%20id%20and%20secret.png)
+
+Trong nội dung **Settings**, bạn sẽ thấy **App ID**. Nhấn nút **Show** để hiện **App Secret**. Vậy là bạn đã có **App ID & App Secret** để dùng với ứng dụng Facebook Connect. Tuy nhiên, bạn cần cấu hình thêm ứng dụng Facebook để nó hoạt động đầy đủ.
+
+Chọn **Settings** ở menu bên trái, chọn **Basic**. Nhập **website URL**, **App Domains**, **Contact email** và nhấn **Save changes**.
+
+![Screen Shot 2023-04-28 at 10.01.25.png](/images/Screen%20Shot%202023-04-28%20at%2010.01.25.png)
+
+Cuộn xuống, chọn **Add Platform** và chọn **Website** trong danh sách trên cửa sổ hiện ra.
+
+![Screenshot(4).png](/images/Screenshot(4).png)
+
+Trường Website mới sẽ hiện ra bên dưới sau khi chọn nền tảng Website. **Enter your Site URL** (Nhập URL trang của bạn) vào trường này rồi nhấn **Save changes**.
+
+![Screenshot(5).png](/images/Screenshot(5).png)
+
+Trên thanh phía trên, chuyển **App Mode** sang **Live** để ứng dụng hoạt động với người dùng thông thường.
+
+![Screen Shot 2023-04-28 at 09.40.24.png](/images/Screen%20Shot%202023-04-28%20at%2009.40.24.png)
+
+Từ **Product** > nhấn **Add product**, chọn **Facebook login**.
+
+![image2021-7-12_21-55-28.png](/images/image2021-7-12_21-55-28.png)
+
+Trong **Products** > chọn **Settings** dưới **Facebook Login** (có thể bạn cần thêm phần Facebook Login trước).
+
+Chọn các cài đặt như trong ảnh dưới đây.
+
+![Screen Shot 2023-04-28 at 09.48.24.png](/images/Screen%20Shot%202023-04-28%20at%2009.48.24.png)
+
+Nhập tên miền của trang vào trường **Allowed Domains for the JavaScript SDK**.
+
+## Yêu cầu các quyền cần thiết cho Facebook Login
+
+Facebook Login cần 2 quyền với cấp truy cập **Advanced Access**: **public\_profile** và **email**.
+
+Ở bước này, vào **App Review > Permissions and Features**, tìm 2 quyền public\_profile và email rồi yêu cầu Advanced access như dưới đây.
+
+![Screenshot 2023-09-25 at 14.23.15.png](/images/Screenshot%202023-09-25%20at%2014.23.15.png)
+
+Bạn cần làm theo hướng dẫn của Facebook và cung cấp thông tin cần thiết (nếu có) để hoàn tất yêu cầu quyền.
+
+Vậy là bạn đã thiết lập xong ứng dụng Facebook. Quay lại **Dashboard** và ghi lại **App ID & App Secret** của ứng dụng Facebook. Chúng ta cần 2 thông tin này cho bước tiếp theo.
+
+## Thiết lập ứng dụng Facebook trên trang MetaFox
+
+Đăng nhập vào trang MetaFox bằng tài khoản quản trị, vào **AdminCP** > **App Settings** > **Social Connect** > **Facebook** (Trang quản trị > Cài đặt ứng dụng > Đăng nhập mạng xã hội > Facebook).
+
+Tại đây bạn sẽ thấy các cài đặt sau:
+
+![Screen Shot 2023-04-28 at 09.54.54.png](/images/Screen%20Shot%202023-04-28%20at%2009.54.54.png)
+
+-   **Enable Facebook Login** (Bật đăng nhập bằng Facebook): bật/tắt đăng nhập bằng tài khoản Facebook. Trong trường hợp này, chọn Bật để cho phép đăng nhập bằng Facebook.
+-   **Client ID**: nhập **App ID** của ứng dụng Facebook.
+-   **Client Secret**: nhập **App Secret** của ứng dụng Facebook.
+
+Nhấn **Save Changes** (Lưu thay đổi) để lưu cài đặt. Bạn đã thiết lập thành công đăng nhập bằng Facebook.

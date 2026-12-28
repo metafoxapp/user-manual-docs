@@ -1,0 +1,78 @@
+---
+title: Configurar o login com Facebook
+---
+
+# Configurar o login com Facebook
+
+Como o Facebook é uma das maiores e mais populares redes sociais, muitas pessoas gostam de usar a conta do Facebook para entrar em outras redes. Com o aplicativo Facebook Connect, seus usuários entram na comunidade de forma prática usando a conta do Facebook.
+
+Este guia mostra como configurar o login com Facebook no seu site usando o Facebook Connect.
+
+## Criar um aplicativo no Facebook
+
+-   Acesse a [página Facebook Developers](https://developers.facebook.com/) e entre na sua conta do Facebook.
+-   No menu do cabeçalho, selecione **My Apps** (Meus aplicativos) e depois **Create app** (Criar aplicativo).
+
+![image2021-7-12_22-3-34.png](/images/image2021-7-12_22-3-34.png)
+
+Informe o **Display Name** (Nome de exibição) e o **Contact Email** (E-mail de contato) do aplicativo e clique em **Create App ID** (Criar ID do aplicativo). Talvez seja preciso preencher um captcha.
+
+![Screenshot(1).png](/images/Screenshot(1).png)
+
+Escolha **Settings** (Configurações) no menu à esquerda; o conteúdo **Basic** (Básico) aparece à direita.
+
+![app id and secret.png](/images/app%20id%20and%20secret.png)
+
+Em **Settings**, você verá o **App ID** (ID do aplicativo). Clique no botão **Show** (Mostrar) para revelar o **App Secret** (Chave secreta do aplicativo). Agora você já tem o **App ID e o App Secret** para usar no aplicativo Facebook Connect. Porém, ainda é preciso configurar um pouco mais o aplicativo do Facebook para que tudo funcione.
+
+Escolha **Settings** no menu à esquerda e selecione **Basic**. Informe a **website URL** (URL do site), os **App Domains** (Domínios do aplicativo) e o **Contact email** e clique em **Save changes** (Salvar alterações).
+
+![Screen Shot 2023-04-28 at 10.01.25.png](/images/Screen%20Shot%202023-04-28%20at%2010.01.25.png)
+
+Role para baixo, selecione **Add Platform** (Adicionar plataforma) e escolha **Website** na lista do pop-up.
+
+![Screenshot(4).png](/images/Screenshot(4).png)
+
+Depois de selecionar a plataforma Website, um novo campo Website aparece abaixo. **Informe a URL do site** nesse campo e clique em **Save changes**.
+
+![Screenshot(5).png](/images/Screenshot(5).png)
+
+No painel superior, mude o **App Mode** (Modo do aplicativo) para **Live** (Ativo) para que o aplicativo funcione com usuários comuns.
+
+![Screen Shot 2023-04-28 at 09.40.24.png](/images/Screen%20Shot%202023-04-28%20at%2009.40.24.png)
+
+Em **Products** (Produtos), clique em **Add product** (Adicionar produto) e escolha **Facebook Login**.
+
+![image2021-7-12_21-55-28.png](/images/image2021-7-12_21-55-28.png)
+
+Em **Products**, escolha **Settings** abaixo de **Facebook Login** (talvez seja preciso adicionar a seção Facebook Login antes) e defina as configurações como na imagem abaixo.
+
+![Screen Shot 2023-04-28 at 09.48.24.png](/images/Screen%20Shot%202023-04-28%20at%2009.48.24.png)
+
+Informe os domínios do site no campo **Allowed Domains for the JavaScript SDK** (Domínios permitidos para o SDK de JavaScript).
+
+## Solicitar as permissões necessárias para o login com Facebook
+
+O login com Facebook exige 2 permissões com nível de acesso **Advanced Access** (Acesso avançado): **public\_profile** e **email**.
+
+Nesta etapa, vá para **App Review > Permissions and Features** (Análise do app > Permissões e recursos), procure as 2 permissões public\_profile e email e solicite o acesso avançado, como abaixo.
+
+![Screenshot 2023-09-25 at 14.23.15.png](/images/Screenshot%202023-09-25%20at%2014.23.15.png)
+
+Siga o guia do Facebook e forneça as informações necessárias para concluir as solicitações de permissão.
+
+Pronto, o aplicativo do Facebook está configurado. Volte ao **Dashboard** (Painel) e anote o **App ID e o App Secret** do aplicativo. Você precisará dessas 2 informações na próxima etapa.
+
+## Configurar o aplicativo do Facebook no site MetaFox
+
+Entre no site MetaFox com um usuário administrador, vá para o **AdminCP** (Painel de administração) e acesse **App Settings** > **Social Connect** > **Facebook** (Configurações de aplicativos > Login social > Facebook).
+
+Ali você verá as seguintes configurações:
+
+![Screen Shot 2023-04-28 at 09.54.54.png](/images/Screen%20Shot%202023-04-28%20at%2009.54.54.png)
+
+-   **Enable Facebook Login** (Ativar login com Facebook): ativa/desativa o login com a conta do Facebook. Neste caso, escolhemos ativar.
+-   **Client ID** (ID do cliente): informe o **App ID** do aplicativo do Facebook.
+-   **Client Secret** (Chave secreta do cliente): informe o **App Secret** do aplicativo do Facebook.
+
+Clique em **Save Changes** (Salvar alterações) para salvar as configurações. O login com Facebook está configurado.

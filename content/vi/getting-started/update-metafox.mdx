@@ -1,0 +1,54 @@
+---
+title: Cập nhật MetaFox
+---
+
+# Cập nhật MetaFox
+
+Trang MetaFox có thể được cập nhật nhanh chóng và dễ dàng theo 2 cách:
+
+-   Cập nhật trong Trang quản trị
+-   Cập nhật thủ công
+
+Trước khi cập nhật, hãy sao lưu toàn bộ trang để có thể khôi phục nếu xảy ra sự cố trong quá trình cập nhật. MetaFox đã hỗ trợ tính năng **Backup** (Sao lưu) tại **AdminCP** > **Maintenance** > **Backup** (Trang quản trị > Bảo trì > Sao lưu).
+
+Giả sử bạn đã sao lưu trang thành công. Bây giờ chúng ta có thể cập nhật trang MetaFox.
+
+## Cập nhật trong Trang quản trị
+
+Tại **AdminCP > Site Status** (Trang quản trị > Trạng thái trang), sẽ có liên kết **Update** (Cập nhật) nếu có phiên bản mới để nâng cấp.
+
+![Screen Shot 2023-06-19 at 18.13.48.png](/images/Screen%20Shot%202023-06-19%20at%2018.13.48.png)
+
+Nhấn liên kết **Update** để mở **Update Wizard** (Trình hướng dẫn cập nhật).
+
+![Screen Shot 2023-06-19 at 18.16.24.png](/images/Screen%20Shot%202023-06-19%20at%2018.16.24.png)
+
+Khi đã có bản sao lưu, nhấn nút **Continue** (Tiếp tục) để sang bước chọn ứng dụng cần cập nhật.
+
+![Screen Shot 2023-06-19 at 18.16.50.png](/images/Screen%20Shot%202023-06-19%20at%2018.16.50.png)
+
+Ở bước **Application** (Ứng dụng), bạn có thể chọn các ứng dụng muốn nâng cấp cùng với MetaFox Core. Chọn **Select All** (Tất cả) để cập nhật mọi ứng dụng. Sau đó nhấn **Continue** để bắt đầu cập nhật.
+
+![Screen Shot 2023-06-19 at 18.17.08.png](/images/Screen%20Shot%202023-06-19%20at%2018.17.08.png)
+
+Gói MetaFox mới và các ứng dụng sẽ được tải về và cập nhật trên trang của bạn. Quá trình này mất vài phút.
+
+![Screen Shot 2023-06-19 at 18.29.29.png](/images/Screen%20Shot%202023-06-19%20at%2018.29.29.png)
+
+## Cập nhật thủ công
+
+Với cách này, bạn cần tải gói MetaFox mới nhất trong Khu vực khách hàng và tải mã nguồn lên máy chủ.
+
+Sau đó, mở Trình hướng dẫn cài đặt MetaFox tại URL ***yourdomain.com/install/*** để bắt đầu cập nhật. *Lưu ý: thay yourdomain.com bằng tên miền thực tế của trang MetaFox.*
+
+Ở bước 1 **Prepare** (Chuẩn bị), bạn nên sao lưu trang trước khi tiến hành cập nhật.
+
+![upgrade_step1.png](/images/upgrade_step1.png)
+
+Khi đã sao lưu xong, nhấn nút **Continue** để bắt đầu cập nhật trang MetaFox.
+
+![upgrade_step2.png](/images/upgrade_step2.png)
+
+Quá trình cập nhật sẽ tự động chạy qua tất cả các bước cần thiết để nâng cấp trang và build lại frontend (web). Trang sẽ không truy cập được trong lúc cập nhật và sẽ hoạt động trở lại khi hoàn tất.
+
+![upgrade_step3.png](/images/upgrade_step3.png)

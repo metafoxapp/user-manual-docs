@@ -1,0 +1,53 @@
+---
+title: Sign in with Apple in der iOS-App einrichten
+---
+
+# Sign in with Apple in der iOS-App einrichten
+
+Dieser Artikel zeigt dir, wie du die Anmeldung mit Apple in deiner iOS-App einrichtest. Die Einrichtung besteht aus 2 Schritten: Service Key bei Apple Developer erzeugen und den Schlüssel auf der MetaFox-Website konfigurieren.
+
+## Service Key bei Apple Developer erzeugen
+
+Melde dich bei Apple Developer an und gehe zu **Certificates, Identifiers & Profiles** (Zertifikate, Kennungen und Profile).
+
+![apple 1.png](/images/apple%201.png)
+
+Klicke auf **+**, um eine neue Kennung für die Apple-Anmeldung zu registrieren. Wähle auf der Registrierungsseite die Option **Service IDs** wie unten.
+
+![apple2.png](/images/apple2.png)
+
+Klicke auf **Continue** (Weiter), um im nächsten Schritt Identifier und Description auszufüllen.
+
+Der Identifier sollte mit der Bundle-ID der App beginnen. Hat deine iOS-App z. B. die Bundle-ID *com.metafoxapp.mobile*, kannst du den Identifier *com.metafoxapp.mobile.apple1* verwenden.
+
+Klicke dann auf **Continue**.
+
+![apple3.png](/images/apple3.png)
+
+Wähle in diesem Schritt die Option Sign in with Apple. Klicke dann auf **Configure** (Konfigurieren), um die App-ID zu konfigurieren.
+
+![apple5.png](/images/apple5.png)
+
+Wähle im Bildschirm **Configure Key** (Schlüssel konfigurieren) die Bundle-ID deiner iOS-App wie unten. Klicke dann auf **Continue**.
+
+![apple4.png](/images/apple4.png)
+
+Klicke auf **Register** (Registrieren), um die Registrierung abzuschließen.
+
+![apple6.png](/images/apple6.png)
+
+Lade den Schlüssel herunter und notiere die Key ID für die Konfiguration auf der MetaFox-Website.
+
+![apple7.png](/images/apple7.png)
+
+Die Kennung für Sign in with Apple ist bei Apple Developer registriert. Jetzt konfigurieren wir Sign in with Apple auf der MetaFox-Website.
+
+## MetaFox-Website konfigurieren
+
+Melde dich als Administrator auf deiner MetaFox-Website an und gehe zu **AdminCP > App Settings > Social Connect** (Adminbereich > App-Einstellungen > Social Login). Wähle dann oben den Tab **Apple**.
+
+Konfiguriere die Einstellungen wie unten und speichere, um die Einrichtung abzuschließen.
+
+![Screenshot 2023-05-30 at 16.54.50.png](/images/Screenshot%202023-05-30%20at%2016.54.50.png)
+
+Glückwunsch. Sign in with Apple ist jetzt für deine iOS-App eingerichtet.

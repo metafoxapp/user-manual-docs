@@ -1,0 +1,66 @@
+---
+title: Instalar o MetaFox
+asIndexPage: true
+---
+
+# Instalar o MetaFox
+
+O MetaFox pode ser instalado com Docker ou em um servidor LAMP. Antes de começar, conclua todos os passos de preparação para a instalação [com Docker](/getting-started/install-metafox/prepare-for-installation-with-docker/) ou [em servidor LAMP](/getting-started/install-metafox/prepare-for-installation-on-lamp-server/).
+
+Agora vamos mostrar os passos para instalar corretamente o MetaFox com o Assistente de instalação do MetaFox.
+
+Suponha que o seu servidor web já esteja configurado com o domínio *yourdomain.com*. Você pode acessar o Assistente de instalação no link: [https://yourdomain.com/install/](https://yourdomain.com/install/)
+
+Siga as etapas e preencha todas as informações obrigatórias no Assistente de instalação para concluir a instalação:
+
+-   **System Requirements** (Requisitos do sistema): verifique se todos os itens em System Requirements estão com marcação **verde**, como abaixo.
+
+![installation_step1.png](/images/installation_step1.png)
+
+-   **License Key and Private Key** (Chave de licença e chave privada): você encontra as informações da licença na Área do cliente. O domínio da licença também é verificado nesta etapa.
+
+![installation_step2.png](/images/installation_step2.png)
+
+-   **Database** (Banco de dados): nesta etapa, preencha as credenciais do banco de dados criadas durante a preparação.
+
+![installation_step3.png](/images/installation_step3.png)
+
+-   **Site Info** (Informações do site): preencha o nome do site e os dados do Superadministrador (nome de usuário, e-mail e senha).
+
+![installation_step4.png](/images/installation_step4.png)
+
+-   **Applications** (Aplicativos): se você comprou aplicativos na Appstore, como o ChatPlus, pode selecioná-los para instalar nesta etapa.
+
+![installation_step5.png](/images/installation_step5.png)
+
+Com todas as informações corretas, avance para a última etapa e instale o site MetaFox.
+
+![installation_step6.png](/images/installation_step6.png)
+
+Concluído: quando a instalação terminar com sucesso, você verá esta tela.
+
+![installation_step7.png](/images/installation_step7.png)
+
+Agora, ao acessar a página inicial pelo URL principal, você verá a página inicial padrão do MetaFox.
+
+![Screen Shot 2023-02-12 at 23.19.35.png](/images/Screen%20Shot%202023-02-12%20at%2023.19.35.png)
+
+Depois da instalação, remova a pasta public/install para evitar riscos de segurança.
+
+## Configurar o cron
+
+Muitos recursos dependem do cron. Configure os dois crons abaixo. Você encontra o comando do cron em **AdminCP > Settings > Schedule** (Painel de administração > Configurações > Agendamento).
+
+Cron do Schedule, executado ***a cada minuto***
+
+```bash
+php path_to_webroot/artisan schedule:run > /dev/null 2>&1
+```
+
+Cron da fila (Queue), executado ***a cada 5 minutos***
+
+```bash
+php path_to_webroot/artisan queue:work --max-time=300 > /dev/null 2>&1
+```
+
+### A instalação do MetaFox está concluída. Aproveite e comece a configurar o seu site MetaFox.

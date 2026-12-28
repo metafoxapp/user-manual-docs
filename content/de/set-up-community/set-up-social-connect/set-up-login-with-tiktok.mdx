@@ -1,0 +1,50 @@
+---
+title: Login mit TikTok einrichten
+---
+
+# Login mit TikTok einrichten
+
+In diesem Artikel zeigen wir dir, wie du den Login mit TikTok auf der MetaFox-Website in folgenden Schritten einrichtest:
+
+-   TikTok API Client Key und Secret Key erhalten
+-   Login mit TikTok in MetaFox konfigurieren
+
+### TikTok API Client Key und Secret Key erhalten
+
+Für den API Client Key und das Client Secret brauchst du ein TikTok-Entwicklerkonto. Falls du noch keins hast, registriere dich auf der Seite TikTok Developer ([https://developers.tiktok.com/](https://developers.tiktok.com/)).
+
+Melde dich nun mit deinen Zugangsdaten bei TikTok Developer an und gehe zum Bereich **Manage Apps** (Apps verwalten) unter [https://developers.tiktok.com/apps/](https://developers.tiktok.com/apps/).
+
+![Screenshot 2023-10-04 at 11.39.43.png](/images/Screenshot%202023-10-04%20at%2011.39.43.png)
+
+Klicke auf **Connect An App** (App verbinden) und folge der Anleitung, um die App für den Login mit TikTok zu erstellen.
+
+![Screenshot 2023-10-04 at 11.40.04.png](/images/Screenshot%202023-10-04%20at%2011.40.04.png)
+
+In diesem Schritt füllst du alle Pflichtangaben zu deiner App aus und reichst sie zur Prüfung und Freigabe ein.
+
+![Screenshot 2023-10-04 at 11.40.24.png](/images/Screenshot%202023-10-04%20at%2011.40.24.png)
+
+Sobald die App erstellt und freigegeben ist, findest du **Client Key** und **Client Secret** auf der Seite App Details (App-Details). Diese Werte tragen wir anschließend in MetaFox ein, um den Login mit TikTok zu aktivieren.
+
+Füge der TikTok-App jetzt 2 Produkte hinzu: **Login Kit** und **Scopes**.
+
+![image_2024-05-06_14_29_51.png](/images/image_2024-05-06_14_29_51.png)
+
+![image_2024-05-06_14_29_21.png](/images/image_2024-05-06_14_29_21.png)
+
+Konfiguriere dann wie im Screenshot die ***Web Redirect URI*** des Login Kit und ***user.info.basic*** unter Scopes.
+
+![image_2024-05-06_14_27_23.png](/images/image_2024-05-06_14_27_23.png)
+
+### Login mit TikTok in MetaFox konfigurieren
+
+Melde dich nun im AdminCP Dashboard (Adminbereich) an und gehe zur Seite **App Settings** > **Social Connect** > **Tiktok** (App-Einstellungen > Social Login > Tiktok).
+
+Trage dort Client Key und Client Secret aus dem vorherigen Schritt ein. Verwende wie im Screenshot unten die URL deiner Website als **Redirect URL** (Weiterleitungs-URL).
+
+![Screenshot 2023-10-04 at 11.54.48.png](/images/Screenshot%202023-10-04%20at%2011.54.48.png)
+
+Klicke auf **Save Changes** (Änderungen speichern), um die Einrichtung abzuschließen. Die Anmeldeoption mit TikTok erscheint jetzt wie unten im Registrierungsformular.
+
+![Screenshot 2023-10-04 at 12.00.57.png](/images/Screenshot%202023-10-04%20at%2012.00.57.png)

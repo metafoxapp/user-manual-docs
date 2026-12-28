@@ -1,0 +1,31 @@
+---
+title: Chat mit Pusher konfigurieren
+---
+
+# Chat mit Pusher konfigurieren
+
+Dieser Artikel zeigt dir Schritt für Schritt, wie du die Chat-App konfigurierst.
+
+Die Chat-App nutzt Pusher ([https://pusher.com/](https://pusher.com/)), um Nachrichten in Echtzeit zu übertragen. Wir gehen davon aus, dass du ein Pusher-Konto mit passendem Tarif hast. Melde dich bei Pusher an und erstelle eine **Channel**-App.
+
+Fülle im Formular **Create your Channels app** die Felder **Name of your app** (Name der App) und **Select Cluster** (Cluster auswählen) aus.
+
+Wähle den Cluster passend zu deinen Zielbenutzern, um die beste Leistung zu erzielen.
+
+![Screen Shot 2023-04-10 at 14.45.27.png](/images/Screen%20Shot%202023-04-10%20at%2014.45.27.png)
+
+Nachdem die App erstellt ist, gehe zur App-Detailseite > **App Keys**, um die Pusher-Schlüssel abzurufen.
+
+![Screen Shot 2023-04-10 at 14.45.27.png](/images/Screen%20Shot%202023-04-10%20at%2014.45.27.png)
+
+Gehe jetzt im AdminCP deiner MetaFox-Website zu **App Settings > Chat** (App-Einstellungen > Chat), um den Chat mit Pusher zu konfigurieren.
+
+![Screen Shot 2023-04-10 at 15.10.14.png](/images/Screen%20Shot%202023-04-10%20at%2015.10.14.png)
+
+[Leere](/advanced-setups/configure-cache/clear-cache/) zum Schluss den Cache, um die Chat-Konfiguration zu übernehmen.
+
+Fertig! Der Chat mit Pusher ist konfiguriert.
+
+HINWEIS: Damit der Chat funktioniert, müssen die MetaFox-Cronjobs korrekt eingerichtet sein. Siehe die [Anleitung zur Cron-Einrichtung](/getting-started/install-metafox/).
+
+Jetzt kannst du im Frontend prüfen, wie der Chat funktioniert.

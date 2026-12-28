@@ -1,0 +1,59 @@
+---
+title: Chuyển dữ liệu từ phpFox V4
+---
+
+# Chuyển dữ liệu từ phpFox V4
+
+Bài viết này hướng dẫn bạn chuyển cộng đồng từ phpFox V4 sang MetaFox. Quá trình chuyển gồm 2 phần: Xuất dữ liệu trên trang phpFox V4, sau đó Nhập dữ liệu vào MetaFox.
+
+## Xuất dữ liệu trên trang phpFox V4
+
+Đăng nhập vào Trang quản trị của trang phpFox V4.
+
+Vào **AdminCP > Apps > Find More** (Trang quản trị > Ứng dụng > Tìm thêm), rồi tìm và cài ứng dụng **MetaFox Exporter** từ Cửa hàng phpFox ([https://store.phpfox.com/apps/metafox-exporter/](https://store.phpfox.com/apps/metafox-exporter/)).
+
+![Screenshot 2023-05-17 at 16.55.49.png](/images/Screenshot%202023-05-17%20at%2016.55.49.png)
+
+Vào **AdminCP > Apps > Installed > MetaFox Exporter** (Trang quản trị > Ứng dụng > Đã cài đặt > MetaFox Exporter) và nhấn nút **Export** (Xuất) để bắt đầu xuất dữ liệu trên trang phpFox V4.
+
+![Screenshot 2023-05-17 at 16.34.30.png](/images/Screenshot%202023-05-17%20at%2016.34.30.png)
+
+Một cron job của phpFox sẽ xử lý quá trình xuất. Khi file xuất đã sẵn sàng, nhấn nút **Download Zip** (Tải file Zip) để tải file zip về máy. Chúng ta sẽ tải file zip này lên trang MetaFox để nhập dữ liệu.
+
+Quá trình xuất có thể mất tới vài giờ.
+
+## Nhập dữ liệu vào MetaFox
+
+Giả sử bạn đã cài đặt trang MetaFox thành công. Bây giờ chúng ta có thể nhập dữ liệu vào trang MetaFox.
+
+### Nhập dữ liệu
+
+Đăng nhập vào trang MetaFox, vào **AdminCP > Maintenance > Import Data** (Trang quản trị > Bảo trì > Nhập dữ liệu) và nhấn liên kết **Upload Data** (Tải dữ liệu lên) trên menu phía trên.
+
+![Screenshot 2023-05-17 at 17.20.34.png](/images/Screenshot%202023-05-17%20at%2017.20.34.png)
+
+Nhấn nút **Attach** (Đính kèm) và chọn file zip đã tải ở bước **Xuất dữ liệu trên trang phpFox V4**. Sau đó nhấn nút **Upload** (Tải lên).
+
+Một cron job của MetaFox sẽ xử lý quá trình nhập. Bạn có thể xem trạng thái nhập dữ liệu ở thẻ **Browse** (Duyệt). Quá trình nhập có thể mất tới vài giờ.
+
+![Screenshot 2023-05-17 at 17.27.46.png](/images/Screenshot%202023-05-17%20at%2017.27.46.png)
+
+### Chuyển file của người dùng
+
+Tiếp theo, chúng ta chuyển file của người dùng (ảnh, nhạc, video…) từ phpFox V4 sang MetaFox. Bạn có thể sao chép các thư mục sau từ máy chủ chạy phpFox V4 sang máy chủ chạy MetaFox:
+
+- Đường dẫn trên máy chủ phpFox V4 -> Đường dẫn trên máy chủ MetaFox
+- PF.Base/file/pic -> storage/app/public/file/pic
+- PF.Base/file/attachment -> storage/app/public/file/attachment
+- PF.Base/file/video -> storage/app/public/file/video
+- PF.Base/file/music -> storage/app/public/file/music
+- PF.Site/Apps/core-comments/assets/images/stickers -> storage/app/public/PF.Site/Apps/core-comments/assets/images/stickers
+- PF.Site/Apps/p-status-background/assets/images -> storage/app/public/PF.Site/Apps/p-status-background/assets/images
+
+Với các file lưu trên hệ thống lưu trữ bên ngoài như Amazon S3, Digital Ocean Space…, chúng vẫn hoạt động bình thường trên trang MetaFox vì cấu hình lưu trữ ngoài sẽ được tự động chuyển sang MetaFox. Không cần thêm bước nào để chuyển chúng.
+
+### Cập nhật cho tìm kiếm
+
+Chúng ta cần đánh chỉ mục lại dữ liệu đã chuyển để tìm kiếm toàn trang. Vào trang **AdminCP > Maintenance > Reindexing** (Trang quản trị > Bảo trì > Đánh chỉ mục lại) và nhấn nút **Reindexing**. Lưu ý rằng sẽ mất một lúc trước khi dữ liệu đã chuyển có thể được tìm thấy.
+
+**Chúc mừng. Bạn đã hoàn tất việc chuyển từ phpFox V4 sang MetaFox.**

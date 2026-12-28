@@ -1,0 +1,38 @@
+---
+title: Configurar o gateway NOWPayments
+---
+
+# Configurar o gateway NOWPayments
+
+Este guia mostra como integrar o gateway NOWPayments como forma de pagamento, com transações fluidas e seguras.
+
+### Pré-requisitos
+
+Antes de continuar, crie uma conta no [NOWPayments](https://nowpayments.io) (https://nowpayments.io) e instale o aplicativo NOWPayments no seu site MetaFox.
+
+### Configurar o NOWPayments no AdminCP do MetaFox
+
+Entre no site com um usuário administrador e vá para **AdminCP** > **App Settings > Payment > Gateways** (Painel de administração > Configurações de aplicativos > Pagamento > Gateways). Depois edite a opção NOWPayments.
+
+No formulário de edição, configure os campos como abaixo:
+
+![nowpayments - guide 2.jpg](/images/nowpayments%20-%20guide%202.jpg)
+
+1.  **Title** (Título): o nome do gateway exibido aos usuários. Pode ser definido livremente.
+2.  **API Key** (Chave de API): deve ser configurada depois de gerar as credenciais de API no NOWPayments. Acesse as URLs abaixo para obter sua chave de API:
+    -   Produção: [https://account.nowpayments.io/store-settings#keys](https://account.nowpayments.io/store-settings#keys)
+    -   Sandbox: [https://account-sandbox.nowpayments.io/store-settings#keys](https://account-sandbox.nowpayments.io/store-settings#keys)
+3.  **IPN Secret** (Segredo IPN): deve ser configurado para verificar os callbacks IPN enviados pelo gateway e evitar fraudes. O segredo IPN fica disponível depois de configurar as Instant Payment Notifications no NOWPayments.
+    -   Produção: [https://account.nowpayments.io/store-settings#notifications](https://account.nowpayments.io/store-settings#notifications)
+    -   Sandbox: [https://account-sandbox.nowpayments.io/store-settings#notifications](https://account-sandbox.nowpayments.io/store-settings#notifications)
+    -   O manipulador IPN deve apontar para [*https://YOUR\_DOMAIN/api/v1/nowpayments/notify*](https://your_domain/api/v1/nowpayments/notify)
+4.  **Active** (Ativo): marque para ativar o gateway e permitir que os usuários paguem com o NOWPayments.
+5.  **Test Mode** (Modo de teste): marque para ativar o modo de teste (sandbox) e testar todo o fluxo sem afetar saldos reais.
+    -   Verifique se as credenciais de API e IPN configuradas correspondem ao modo escolhido.
+
+### REFERÊNCIAS
+
+-   Guia de integração: [https://nowpayments.io/blog/integration-guide](https://nowpayments.io/blog/integration-guide)
+-   Chave de API: [https://nowpayments.io/help/dashboard/how-to-create-an-api-key](https://nowpayments.io/help/dashboard/how-to-create-an-api-key)
+-   IPN: [https://nowpayments.io/help/what-is/what-is-ipn](https://nowpayments.io/help/what-is/what-is-ipn)
+-   Modo de teste (sandbox): [https://nowpayments.io/blog/how-to-use-the-sandbox-a-guide](https://nowpayments.io/blog/how-to-use-the-sandbox-a-guide)

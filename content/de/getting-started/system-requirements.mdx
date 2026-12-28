@@ -1,0 +1,74 @@
+---
+title: Systemanforderungen
+---
+
+# Systemanforderungen
+
+In diesem Artikel findest du ausführliche Standardempfehlungen für einen Server, auf dem MetaFox läuft.
+
+### Minimale Serverkonfiguration
+
+-   CPU: ein Kern (2 GHz)
+-   RAM: 2GB
+-   Festplatte: SSD
+
+MetaFox kann entweder mit **Docker** oder bei einem **normalen Hosting-Anbieter** installiert werden. Im Folgenden sehen wir uns die Anforderungen für jede Installationsart genauer an.
+
+### Installation mit Docker
+
+Dies ist die einfachste und dringend empfohlene Installationsart für MetaFox, da es sich schnell installieren lässt und zuverlässig auf Servern oder Cloud-Hosting mit Unterstützung für [Docker](https://www.docker.com/)-Anwendungen läuft. Folgende Hosting-Arten kommen für eine MetaFox-Seite in Frage:
+
+-   ***Dedizierter Server***: Auf einem dedizierten Server hast du Root-Rechte, um die Docker-Umgebung einzurichten und MetaFox schnell und einfach zu installieren.
+-   ***VPS / Cloud-Hosting***: Dein SSH-Konto benötigt die Berechtigung, Docker-Anwendungen auszuführen.
+-   ***Docker-Hosting-Plattformen***: Viele Plattformen bieten leistungsstarke, zuverlässige Infrastruktur und Dienste für Docker-Anwendungen, z. B. Amazon ECS, Digital Ocean, Google Cloud Run usw.
+
+### Normale Installation bei einem Hosting-Anbieter mit LAMP- oder LEMP-Stack
+
+Hosting-Tarife unterstützen in der Regel standardmäßig ein **Software-Paket** zum Betrieb von Websites, etwa einen LAMP- oder LEMP-Stack. MetaFox kann auch auf solchen Servern oder Webhosting-Angeboten installiert werden, sofern folgende Anforderungen erfüllt sind:
+
+-   ***Server-Betriebssystem***: Linux
+-   ***Webserver***: Apache oder (Nginx + PHP-FPM)
+    -   Bei Apache ist mod\_rewrite erforderlich
+-   ***Datenbank***: Postgres (13.0 oder höher), MySQL (8.0 oder höher), MariaDB (10.6 oder höher)
+    -   Postgres wird empfohlen
+-   ***PHP***: PHP 8.2 oder höher
+    -   *Das neue PHP 8.4 wurde kürzlich veröffentlicht und wird bald vollständig mit MetaFox kompatibel sein.*
+-   **PHP-Parameter**:
+    -   *disable\_function* darf Folgendes nicht enthalten:
+        -   exec
+        -   shell\_exec
+        -   proc\_open
+        -   proc\_close
+    -   *memory\_limit*: mindestens 256MB
+-   ***PHP-Erweiterungen***:
+    -   *Erforderlich*:
+        -   **mysqlnd** (nd\_pdo\_mysql) (empfohlen) oder MySQLi: bei Verwendung einer MySQL-Datenbank
+        -   pgsql: bei Verwendung einer Postgres-Datenbank
+        -   gd
+        -   cURL
+        -   zip
+        -   mbstring
+        -   xml
+        -   dom
+        -   json
+        -   bcmath
+        -   ctype
+        -   openssl
+        -   pcntl
+        -   pcre
+        -   fileinfo
+        -   tokenizer
+        -   exif
+        -   sodium
+        -   intl
+        -   socket
+    -   *Optional*:
+        -   imagick
+        -   redis
+        -   apcu
+        -   opcache
+-   ***Zusätzliche Anforderung für die [Video-App](https://store.phpfox.com/product/1819/videos):***
+
+    -   Wenn Benutzer ***Videos von ihrem Computer hochladen*** dürfen sollen, muss dein Server Videos kodieren/transkodieren können, damit sie auf deiner Website korrekt angezeigt werden. Dafür muss [FFMPEG](https://www.ffmpeg.org/) auf dem Server installiert sein. Beachte, dass **das Kodieren/Transkodieren von Videos sehr CPU-intensiv** ist und lange dauern kann. Installiere es daher nur in einer dedizierten Umgebung wie einem dedizierten Server. Wenn du Shared Hosting oder VPS / Cloud-Hosting nutzt, frage bei deinem Hosting-Anbieter nach, ob diese Kodierung erlaubt ist.
+
+Wenn du nicht sicher bist, ob dein Server die Produktanforderungen erfüllt, wende dich an deinen Hosting-Anbieter und schicke ihm diese Seite.

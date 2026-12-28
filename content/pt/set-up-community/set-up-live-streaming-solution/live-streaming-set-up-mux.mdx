@@ -1,0 +1,69 @@
+---
+title: Live Streaming - Configurar o Mux
+---
+
+# Live Streaming - Configurar o Mux
+
+Este guia mostra, passo a passo, como configurar o Mux e o aplicativo Live Video no site MetaFox para ativar o recurso de transmissão ao vivo.
+
+## Criar uma conta no Mux e configurá-lo
+
+Se ainda não tiver, crie uma conta no Mux em [https://mux.com/](https://mux.com/). O Mux oferece recursos avançados de processamento de vídeo, incluindo streaming adaptativo e análises.
+
+Depois de criar a conta, configure o Mux para obter o Access Token (**Client ID** e **Client Secret**) e o Webhook Secret.
+
+**Configurar o Access Token**
+
+Depois do cadastro, entre no painel do Mux.
+
+Acesse "Settings" (Configurações): no painel do Mux, localize e clique na opção "Settings", normalmente no canto superior direito da página.
+
+![Screenshot 2023-08-02 at 16.54.59.png](/images/Screenshot%202023-08-02%20at%2016.54.59.png)
+
+Escolha o menu Access Tokens ou, dentro da seção "Settings", selecione "Access Tokens". Ali você gerencia seus tokens de API.
+
+![Screenshot 2023-08-02 at 16.57.59.png](/images/Screenshot%202023-08-02%20at%2016.57.59.png)
+
+Clique no botão "Create New Token" (Criar novo token) para gerar um novo Access Token. Dê um nome descritivo ao token e, se quiser, atribua permissões para controlar o acesso à API, como abaixo. Depois clique em "Create" (Criar) para gerar o Access Token.
+
+![Screenshot 2023-08-02 at 17.00.39.png](/images/Screenshot%202023-08-02%20at%2017.00.39.png)
+
+Assim que o Access Token for gerado, copie-o imediatamente e guarde-o em local seguro. Ele é essencial para autenticar as solicitações do site MetaFox à API do Mux.
+
+**Configurar o webhook do Mux**
+
+No painel do Mux, vá para a seção "Settings".
+
+Dentro da seção "Settings", selecione "Webhooks". É ali que você configura e gerencia os webhooks.
+
+![Screenshot 2023-08-02 at 17.03.26.png](/images/Screenshot%202023-08-02%20at%2017.03.26.png)
+
+Clique no botão "Create New Webhook" (Criar novo webhook) para configurar um novo webhook. Você precisará informar alguns detalhes.
+
+No campo "URL to notify" (URL a notificar), informe a URL que receberá as notificações do webhook: ***https://yourdomain.com/api/v1/live-video/callback/mux***. Substitua a parte ***yourdomain.com*** da URL pelo domínio do seu site MetaFox.
+
+![Screenshot 2023-08-16 at 15.08.29.png](/images/Screenshot%202023-08-16%20at%2015.08.29.png)
+
+Depois de configurar o webhook, clique em "Create Webhook" (Criar webhook).
+
+Em seguida, clique em **Show Signing Secret** (Mostrar segredo de assinatura) no webhook criado para ver o segredo de assinatura. Copie-o e guarde-o para usar depois.
+
+Sua conta Mux está configurada. Agora vamos configurar o serviço Mux no site MetaFox.
+
+## Configurar o serviço Mux no aplicativo Live Video
+
+Suponha que você já instalou o aplicativo Live Video no site MetaFox.
+
+Vá para **AdminCP Dashboard** > **App Settings** > **Live Video** > **Streaming Services** (Painel de administração > Configurações de aplicativos > Vídeo ao vivo > Serviços de streaming). Depois escolha o item **Mux**, como abaixo.
+
+![Screenshot 2023-08-16 at 15.10.18.png](/images/Screenshot%202023-08-16%20at%2015.10.18.png)
+
+Preencha as configurações com os valores obtidos ao configurar a conta Mux. Depois salve as alterações.
+
+![Screenshot 2023-08-16 at 15.14.15.png](/images/Screenshot%202023-08-16%20at%2015.14.15.png)
+
+Vá para a seção **Settings** (Configurações) pelo menu superior Settings. Escolha a opção **Mux** na configuração **Streaming Service** (Serviço de streaming) e salve as alterações, como na captura de tela abaixo.
+
+![Screenshot 2023-08-16 at 15.16.52.png](/images/Screenshot%202023-08-16%20at%2015.16.52.png)
+
+Parabéns! Você configurou o recurso Live Video usando o Mux.

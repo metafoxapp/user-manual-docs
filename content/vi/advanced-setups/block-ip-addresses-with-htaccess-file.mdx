@@ -1,0 +1,70 @@
+---
+title: Chặn địa chỉ IP bằng file htaccess
+---
+
+# Chặn địa chỉ IP bằng file htaccess
+
+Chặn địa chỉ IP trong file `.htaccess` là cách phổ biến để ngăn lưu lượng không mong muốn truy cập website. Các bước chặn một địa chỉ IP bằng file `.htaccess` như sau:
+
+**Mở file `.htaccess`**:
+
+File này thường nằm ở thư mục gốc của website.
+
+Dùng FTP, trình quản lý file trong bảng điều khiển hosting, hoặc SSH để mở file.
+
+**Thêm quy tắc chặn IP**:
+
+Để chặn một địa chỉ IP cụ thể, thêm các dòng sau vào đầu file `.htaccess`:
+
+```apache
+order allow,deny
+deny from 123.456.789.000
+allow from all
+```
+
+Thay `123.456.789.000` bằng địa chỉ IP bạn muốn chặn.
+
+Bạn có thể chặn nhiều địa chỉ IP bằng cách thêm các dòng **`deny from`**:
+
+```apache
+order allow,deny
+deny from 123.456.789.000
+deny from 111.222.333.444
+allow from all
+```
+
+**Lưu và tải file `.htaccess` lên**:
+
+Lưu thay đổi của file `.htaccess`.
+
+Nếu dùng FTP hoặc SSH, hãy tải file đã sửa trở lại máy chủ.
+
+**Kiểm tra cấu hình**:
+
+Xác nhận địa chỉ IP đã bị chặn bằng cách truy cập website từ chính địa chỉ IP đó.
+
+Bạn có thể dùng dịch vụ proxy hoặc nhờ người có địa chỉ IP đó kiểm tra giúp.
+
+### Lưu ý thêm
+
+**Chặn một dải IP**: Nếu cần chặn cả một dải địa chỉ IP, bạn có thể dùng ký hiệu CIDR hoặc khớp một phần IP:
+
+```apache
+deny from 123.456.789.0/24
+```
+
+Hoặc:
+
+```apache
+deny from 123.456.789.
+```
+
+**Chặn theo hostname**: Để chặn theo hostname, dùng:
+
+```apache
+deny from .example.com
+```
+
+Hãy cẩn thận khi sửa file `.htaccess` vì cấu hình sai có thể khiến website ngừng hoạt động hoặc gặp lỗi khác. Luôn giữ bản sao lưu của file `.htaccess` gốc trước khi thay đổi.
+
+Làm theo các bước trên, bạn có thể chặn hiệu quả các địa chỉ IP cụ thể truy cập website bằng file `.htaccess`.

@@ -1,0 +1,61 @@
+---
+title: In-App-Käufe einrichten
+---
+
+# In-App-Käufe einrichten
+
+In diesem Artikel erfährst du, wie du In-App-Käufe (In-App Purchases) für deine phpFox-V5-Plattform einrichtest. Mit In-App-Käufen können Benutzer Abonnements direkt in deiner App kaufen. Richtig konfiguriert bieten sie deinen Benutzern einen reibungslosen Kaufvorgang und deiner Community zusätzliche Einnahmen.
+
+Installiere dafür zuerst die App In-App Purchases aus dem phpFox App Store.
+
+## App In-App Purchases konfigurieren
+
+1. Melde dich mit einem Administratorkonto im AdminCP (Adminbereich) an.
+2. Gehe zu **Apps** > **App Settings** > **In-App Purchases** > **Settings** (Apps > App-Einstellungen > In-App-Käufe > Einstellungen).
+3. In den Einstellungen von In-App Purchases findest du die Optionen für die iOS- und die Android-App.
+
+### In-App-Käufe für die iOS-App einrichten
+
+#### Apple App Store Connect
+
+Du musst die Server-to-Server Notifications (Server-zu-Server-Benachrichtigungen) aktivieren, damit sich automatisch verlängernde Abonnementpakete in der iOS-App funktionieren. Details findest du in der [offiziellen Apple-Dokumentation](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/enter-server-urls-for-app-store-server-notifications).
+
+Trage in Apple App Store Connect im Feld **Subscription Status URL** folgende URL ein: https://[yourdomain.com]/api/v1/in-app-purchase/callback/ios
+
+Wie du Schlüssel für In-App-Käufe erzeugst, steht in dieser [offiziellen Apple-Dokumentation](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/generate-keys-for-in-app-purchases/).
+
+#### iOS-Einstellungen im AdminCP konfigurieren
+
+1. Melde dich mit einem Administratorkonto im AdminCP an.
+2. Gehe zu **Apps** > **App Settings** > **In-App Purchases** > **Settings**.
+3. In den Einstellungen von In-App Purchases findest du die Optionen für iOS:
+    - **Enable In-App Purchases for iOS** (In-App-Käufe für iOS aktivieren): aktiviert oder deaktiviert In-App-Käufe in der iOS-App.
+    - **Apple App ID**: deine Apple App ID, die deine iOS-App mit dem In-App-Kaufsystem verbindet.
+    - **Apple Issuer ID**: deine Apple Issuer ID zur Authentifizierung.
+    - **Apple Key ID**: deine Apple Key ID für die sichere Kommunikation zwischen App und Apple-Servern.
+    - **Apple Private Key**: Lade die Datei mit deinem privaten Apple-Schlüssel hoch, um die Einrichtung für iOS abzuschließen.
+    - **Apple Bundle ID**: deine Apple Bundle ID, die deine App für In-App-Käufe identifiziert.
+
+### In-App-Käufe für die Android-App einrichten
+
+#### In-App-Käufe in der Google Play Console einrichten
+
+Für In-App-Käufe in deiner Android-App musst du deine Produkte in der Google Play Console konfigurieren.
+
+Für wiederkehrende Abonnements musst du in der Google Cloud Console und der Google Play Console die Echtzeit-Entwicklerbenachrichtigungen (Real-time developer notifications) einrichten. Folge der Schritt-für-Schritt-Anleitung unter [diesem Link](https://developer.android.com/google/play/billing/getting-ready#configure-rtdn), um Berechtigungen zu erteilen und in der Google Cloud Console (Pub/Sub) ein neues "Topic" anzulegen.
+
+Außerdem musst du eine "Subscription" mit dem Zustellungstyp "Push" anlegen und unter **Endpoint URL** https://your_domain_here/api/v1/in-app-purchase/callback/android eintragen.
+
+#### Android-Einstellungen im AdminCP konfigurieren
+
+1. Melde dich mit einem Administratorkonto im AdminCP an.
+2. Gehe zu **Apps** > **App Settings** > **In-App Purchases** > **Settings**.
+3. In den Einstellungen von In-App Purchases findest du die Optionen für Android:
+    - **Enable In-App Purchases for Android** (In-App-Käufe für Android aktivieren): aktiviert oder deaktiviert In-App-Käufe in der Android-App.
+    - **Google Package Name** (Google-Paketname): dein Paketname, der deine Android-App mit dem In-App-Kaufsystem verbindet.
+
+### Hinweis
+
+- Die mobilen Apps (iOS und Android) müssen neu erstellt werden, um In-App-Käufe zu aktivieren.
+
+Fertig! Du hast In-App-Käufe für deine phpFox-V5-Plattform eingerichtet.

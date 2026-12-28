@@ -1,0 +1,69 @@
+---
+title: Phát trực tiếp - Thiết lập Mux
+---
+
+# Phát trực tiếp - Thiết lập Mux
+
+Hướng dẫn này đi qua từng bước thiết lập Mux và cấu hình ứng dụng Video trực tiếp trên trang MetaFox để bật tính năng Phát trực tiếp.
+
+## Tạo tài khoản Mux và cấu hình Mux
+
+Nếu chưa có, hãy đăng ký tài khoản Mux tại [https://mux.com/](https://mux.com/). Mux cung cấp khả năng xử lý video mạnh mẽ, gồm streaming thích ứng và phân tích.
+
+Sau khi đăng ký tài khoản Mux thành công, bạn cần thiết lập Mux để lấy Access Token (**Client ID** và **Client Secret**) và Webhook Secret.
+
+**Thiết lập Access Token**
+
+Sau khi đăng ký, đăng nhập vào bảng điều khiển Mux.
+
+Vào "Settings": trong bảng điều khiển Mux, tìm và nhấn mục "Settings", thường nằm ở góc trên bên phải trang.
+
+![Screenshot 2023-08-02 at 16.54.59.png](/images/Screenshot%202023-08-02%20at%2016.54.59.png)
+
+Chọn menu "Access Tokens" trong phần "Settings". Tại đây bạn quản lý các API token.
+
+![Screenshot 2023-08-02 at 16.57.59.png](/images/Screenshot%202023-08-02%20at%2016.57.59.png)
+
+Nhấn nút "Create New Token" để tạo Access Token mới. Đặt tên dễ hiểu cho token, và có thể gán quyền để kiểm soát truy cập API như dưới đây. Sau đó nhấn "Create" để tạo Access Token.
+
+![Screenshot 2023-08-02 at 17.00.39.png](/images/Screenshot%202023-08-02%20at%2017.00.39.png)
+
+Khi Access Token đã được tạo, hãy sao chép ngay và lưu ở nơi an toàn. Access Token này cần thiết để xác thực các request từ trang MetaFox tới Mux API.
+
+**Thiết lập Mux Webhook**
+
+Trong bảng điều khiển Mux, vào phần "Settings".
+
+Trong phần "Settings", chọn "Webhooks". Đây là nơi bạn thiết lập và quản lý Webhook.
+
+![Screenshot 2023-08-02 at 17.03.26.png](/images/Screenshot%202023-08-02%20at%2017.03.26.png)
+
+Nhấn nút "Create New Webhook" để tạo webhook mới. Bạn cần cung cấp một số thông tin cho webhook.
+
+Nhập URL nhận thông báo webhook vào ô "URL to notify". Hãy điền URL ***https://yourdomain.com/api/v1/live-video/callback/mux***, thay phần ***yourdomain.com*** bằng tên miền của trang MetaFox.
+
+![Screenshot 2023-08-16 at 15.08.29.png](/images/Screenshot%202023-08-16%20at%2015.08.29.png)
+
+Sau khi cấu hình webhook, nhấn "Create Webhook".
+
+Sau đó nhấn **Show Signing Secret** của webhook vừa tạo để xem signing secret. Sao chép và lưu lại để dùng sau.
+
+Bạn đã thiết lập tài khoản Mux thành công. Bây giờ chuyển sang bước cấu hình dịch vụ Mux trên trang MetaFox.
+
+## Cấu hình dịch vụ Mux cho ứng dụng Video trực tiếp
+
+Giả sử bạn đã cài thành công ứng dụng Video trực tiếp trên trang MetaFox.
+
+Vào **AdminCP Dashboard** > **App Settings** > **Live Video** > **Streaming Services** (Bảng điều khiển Trang quản trị > Cài đặt ứng dụng > Video trực tiếp > Dịch vụ streaming). Sau đó chọn mục **Mux** như dưới đây.
+
+![Screenshot 2023-08-16 at 15.10.18.png](/images/Screenshot%202023-08-16%20at%2015.10.18.png)
+
+Điền các cài đặt với giá trị đã có khi thiết lập tài khoản Mux. Sau đó lưu thay đổi.
+
+![Screenshot 2023-08-16 at 15.14.15.png](/images/Screenshot%202023-08-16%20at%2015.14.15.png)
+
+Vào phần **Settings** (Cài đặt) bằng cách nhấn menu **Settings** phía trên. Chọn **Mux** cho cài đặt **Streaming Services** và lưu thay đổi như ảnh dưới đây.
+
+![Screenshot 2023-08-16 at 15.16.52.png](/images/Screenshot%202023-08-16%20at%2015.16.52.png)
+
+Chúc mừng! Bạn đã thiết lập thành công chức năng Video trực tiếp bằng Mux.

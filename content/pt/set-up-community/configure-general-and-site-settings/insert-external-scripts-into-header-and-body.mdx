@@ -1,0 +1,21 @@
+---
+title: Inserir scripts externos no head e no body
+---
+
+# Inserir scripts externos no head e no body
+
+Às vezes você pode querer adicionar scripts ao head ou ao body de todas as páginas, seja para **personalização** ou para **integrações com terceiros** (ferramentas de análise, redes de anúncios, widgets de redes sociais ou plugins de chat). Este artigo mostra passo a passo como adicionar scripts ao head de todas as páginas do site MetaFox.
+
+Entre no site MetaFox como administrador e vá para o Painel do AdminCP.
+
+Vá para a página **Settings** > **Site Settings** (Configurações > Configurações do site) e adicione os scripts externos às configurações adequadas:
+
+-   **Append Head Scripts** (Scripts no final do head): os scripts são inseridos antes da tag `</head>` de todas as páginas do site MetaFox
+-   **Prepend Body Scripts** (Scripts no início do body): os scripts são inseridos logo após a tag `<body>` de todas as páginas
+-   **Append Body Scripts** (Scripts no final do body): os scripts são inseridos logo antes da tag `</body>` de todas as páginas
+
+Veja um exemplo de scripts do Google Tag Manager configurados no site MetaFox:
+
+![Screenshot 2023-08-01 at 11.30.05.png](/images/Screenshot%202023-08-01%20at%2011.30.05.png)
+
+Depois de adicionar e salvar todos os scripts, [recompile o site](/set-up-community/configure-appearances-layout-and-themes/rebuild-web-frontend/) para aplicar as alterações.

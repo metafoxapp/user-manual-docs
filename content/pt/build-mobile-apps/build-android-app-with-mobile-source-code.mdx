@@ -1,0 +1,97 @@
+---
+title: Criar o app Android com o código-fonte Mobile
+---
+
+# Criar o app Android com o código-fonte Mobile
+
+Este artigo mostra como criar os seus apps Android com o código-fonte Mobile.
+
+## Pré-requisitos
+
+### Dispositivos móveis
+
+- Versões do Android suportadas: 8.0+
+
+### Ambiente de desenvolvimento
+
+Recomendamos usar o macOS como ambiente de desenvolvimento porque:
+
+-   Permite desenvolver apps móveis multiplataforma (Android, iOS).
+-   Temos muitos scripts utilitários escritos principalmente em Bash, testados e compatíveis apenas com ambientes Unix.
+
+Supomos que você tenha experiência com projetos React Native e saiba criar apps móveis React Native. Siga este [guia de configuração do ambiente](https://reactnative.dev/docs/environment-setup) para preparar o ambiente de desenvolvimento do projeto React Native (RN):
+
+-   Node versão >= 16.14
+-   Yarn versão = 1.21.0
+-   React Native versão: 0.70.6
+
+## Estrutura do projeto
+
+Pasta ***packages***: contém todo o código RN/JavaScript principal
+
+Pasta ***app***: contém o ponto de entrada de cada módulo da pasta ***packages***. Não altere nada aqui; temos um script que cuida desse código gerado
+
+Pasta ***android***: contém o código nativo Java/Kotlin — cuida principalmente das partes nativas do app Android
+
+Pasta ***scripts***: contém todos os scripts utilitários
+
+## Configuração
+
+### Configuração do app
+
+Você pode atualizar a configuração e os recursos do app Android em:
+
+-   Copie ***android/app/configuration_example.json*** para ***android/app/configuration.json*** e configure esse arquivo com os valores corretos.
+    -   Defina `enableGooglePay: true` para ativar o Google Pay
+-   Arquivo de configuração do Firebase ***android/app/google-services.json***
+    -   Veja este [guia](https://support.google.com/firebase/answer/7015592?hl=en#zippy=%2Cin-this-article) para baixá-lo do seu projeto Firebase para o app Android
+-   Arquivo KeyStore em ***android/app/&lt;your_app&gt;.keystore***
+    -   Veja este [guia](https://developer.android.com/studio/publish/app-signing) para criar o arquivo keystore
+
+### Recursos móveis
+
+-   Atualize as imagens do ícone do app, do logo e do fundo de login na pasta ***android/app/src/main/res***
+
+-   Atualize a splash screen: depois de atualizar o ícone do app, execute o comando abaixo para gerar a splash screen:
+
+```bash
+yarn react-native generate-bootsplash splash/splash.png --background-color=<your_background_color> --logo-width=100 --assets-path=assets
+```
+
+### Carregar a configuração
+
+Sempre que alterar os arquivos de configuração acima, você precisa executar os passos abaixo novamente:
+
+```bash
+yarn install
+yarn android-config
+yarn reload
+```
+
+## Início rápido
+
+Inicie o gerenciador de pacotes Metro do React Native:
+
+```bash
+yarn start
+```
+
+Execute os comandos para iniciar o app Android no emulador Android (por padrão, conforme a configuração do Android Studio):
+
+```bash
+yarn android-run
+```
+
+## Outros scripts utilitários - CLI
+
+Gerar o ***app.apk*** de release para Android, como alternativa ao Gradle build:
+
+```bash
+yarn android-build
+```
+
+Gerar o ***app.bundle*** de release para Android, como alternativa ao Gradle bundle:
+
+```bash
+yarn android-bundle
+```

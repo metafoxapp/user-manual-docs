@@ -1,0 +1,57 @@
+---
+title: Domain ändern
+---
+
+# Domain ändern
+
+Dieser Artikel zeigt dir, wie du die Domain deiner MetaFox-Website änderst. Angenommen, deine MetaFox-Website ist unter ***https://olddomain.com*** installiert und du möchtest sie auf ***https://newdomain.com*** umstellen.
+
+Aktualisiere zuerst die Lizenzdomain im Kundenbereich, bevor du die Domain auf deiner MetaFox-Website änderst.
+
+### Neue Domain auf dem Server einrichten
+
+Angenommen, du hast die neue Domain bereits gekauft. Stelle sicher, dass die neue Domain (newdomain.com) korrekt eingerichtet ist:
+
+-   Der DNS der neuen Domain zeigt auf deinen aktuellen Server
+-   Die neue Domain ist im Webserver (Apache oder Nginx) eingerichtet
+-   SSL für die neue Domain ist auf dem Server eingerichtet (optional)
+
+Wenn du nicht weißt, wie das geht, hilft dir dein Hosting-Anbieter.
+
+### Die .env-Datei aktualisieren
+
+Die Datei ***.env*** wird bei der Installation von MetaFox automatisch im Webroot-Verzeichnis erzeugt. Sie enthält wichtige Einstellungen für die Datenbank und die Website-URL.
+
+Um sie mit der neuen Domain zu aktualisieren, brauchst du die FTP-Zugangsdaten deines Hosting-Anbieters oder den Dateimanager eines Server-Verwaltungstools (z. B. cPanel, Plesk).
+
+Wechsle auf dem Server ins Webroot-Verzeichnis (z. B. public\_html) und bearbeite die Datei ***.env***. Du siehst etwa Folgendes:
+
+```bash
+APP_ENV="production"
+APP_DEBUG=false
+APP_URL="https://olddomain.com"
+MFOX_LICENSE_ID="7dc6f977bf1836xxxxxxxxx"
+MFOX_LICENSE_KEY="9a0506e57c0335xxxxxxxxx"
+MFOX_DAT_DRIVER="pgsql"
+MFOX_DAT_HOST="localhost"
+MFOX_DAT_PORT=5432
+MFOX_DAT_DBNAME="metafoxdb"
+MFOX_DAT_USR="metafox"
+MFOX_DAT_PW="wLcktnCxxxxxxxxxx"
+# Other configurations
+.....
+```
+
+Suche die Einstellung **APP\_URL** und trage die neue Domain ein:
+
+```bash
+APP_URL="https://newdomain.com"
+```
+
+Speichere dann die .env-Datei.
+
+### Cache leeren und Frontend im AdminCP neu erstellen
+
+Melde dich im AdminCP an, um den [Cache zu leeren](/advanced-setups/configure-cache/clear-cache/) und das [Web-Frontend neu zu erstellen](/set-up-community/configure-appearances-layout-and-themes/rebuild-web-frontend/).
+
+Glückwunsch. Die Domain ist geändert. Du kannst deine Website jetzt unter der neuen Domain aufrufen.

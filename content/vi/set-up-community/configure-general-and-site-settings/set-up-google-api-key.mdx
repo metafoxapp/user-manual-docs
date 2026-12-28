@@ -1,0 +1,94 @@
+---
+title: Thiết lập Google API Key
+---
+
+# Thiết lập Google API Key
+
+API key là một mã định danh duy nhất. Mỗi khi dùng Google Maps API hoặc Google YouTube API, bạn phải kèm theo key (hoặc thông tin xác thực khác) để xác thực request.
+
+Google API key cần thiết để nhiều ứng dụng và trang hiển thị nội dung đúng và đầy đủ, như Bản đồ, Địa điểm, YouTube, Ngày tháng… Hướng dẫn này chỉ cách lấy và thiết lập Google API key với các dịch vụ cơ bản.
+
+## Tạo ứng dụng Google
+
+Trước hết, bạn cần tạo một ứng dụng Google để sinh key.
+
+1/ Vào trang Google Console và đăng nhập tài khoản Google.
+
+[https://console.cloud.google.com/apis/dashboard?project=php-app-9d6e6](https://console.cloud.google.com/apis/dashboard?project=php-app-9d6e6)
+
+2/ Chọn **Create Project** từ Console Dashboard, hoặc chọn menu dự án rồi nhấn dấu **+** trên cửa sổ hiện ra để tạo dự án mới.
+
+![image2022-11-22_16-50-48.png](/images/image2022-11-22_16-50-48.png)
+
+3/ Nhập tên dự án mới, chọn tuỳ chọn nhận email thông báo, cuối cùng chọn **Yes** để đồng ý Điều khoản dịch vụ > **Create**.
+
+![image2022-11-22_16-51-46.png](/images/image2022-11-22_16-51-46.png)
+
+## Bật dịch vụ cho ứng dụng Google
+
+Từ Dashboard của dự án, nhấn **Go to APIs overview** trong phần API.
+
+![image2022-11-22_16-53-8.png](/images/image2022-11-22_16-53-8.png)
+
+Ở trang tiếp theo, chọn **Enable APIs and Services** ở đầu trang.
+
+![image2022-11-22_16-53-20.png](/images/image2022-11-22_16-53-20.png)
+
+Bạn sẽ thấy thư viện các dịch vụ có thể áp dụng cho ứng dụng Google. Tại đây bạn có thể tìm dịch vụ muốn bật trong danh sách hoặc dùng ô tìm kiếm.
+
+![image2022-11-22_16-53-59.png](/images/image2022-11-22_16-53-59.png)
+
+Tiếp theo là cách bật một dịch vụ, ví dụ "Google Calendar API" — dịch vụ quan trọng để hiển thị ngày giờ ở nhiều thành phần.
+
+1.  Gõ "Google Calendar API" vào ô tìm kiếm và chọn nó trong danh sách kết quả.
+
+![image2022-11-22_16-54-42.png](/images/image2022-11-22_16-54-42.png)
+
+2.  Chọn **Enable** để kích hoạt dịch vụ. Bạn đã *bật thành công dịch vụ* cho ứng dụng Google.
+
+![image2022-11-22_17-16-23.png](/images/image2022-11-22_17-16-23.png)
+
+Bạn nên bật các dịch vụ dưới đây cho ứng dụng Google để mọi cài đặt hoạt động và nội dung hiển thị đúng trên trang.
+
+**Dịch vụ bản đồ & vị trí:**
+
+-   Google Places API Web Service
+-   Google Places API (New) (từ phpFox v5.2.7)
+-   Google Maps Geocoding API
+-   Google Maps Geolocation API
+-   Google Maps JavaScript API
+-   Google Static Maps API
+
+**Dịch vụ YouTube:**
+
+-   YouTube Data API v3
+
+## Tạo Google API Key từ ứng dụng Google
+
+Sau khi bật các dịch vụ cần thiết, chúng ta cần tạo API key để thiết lập trong cài đặt phpFox.
+
+Quay lại **Dashboard** và chọn **Credentials** ở menu bên trái.
+
+![image2022-11-22_17-19-24.png](/images/image2022-11-22_17-19-24.png)
+
+Chọn **Create credentials** và chọn **API key** trong danh sách thả xuống.
+
+![image2022-11-22_17-22-13.png](/images/image2022-11-22_17-22-13.png)
+
+Một cửa sổ sẽ hiện ra với **API key vừa được tạo** của ứng dụng. Bạn đã có Google API key, *hãy ghi lại key này*.
+
+![image2022-11-22_17-25-9.png](/images/image2022-11-22_17-25-9.png)
+
+## Thiết lập Google API Key trong cài đặt MetaFox
+
+Sau khi có Google API key, bạn cần đưa nó vào cài đặt của MetaFox.
+
+Trong Trang quản trị, gõ "**Google Map API Key**" vào ô tìm kiếm cài đặt và chọn kết quả, hoặc vào **AdminCP > Settings > Site Settings** (Trang quản trị > Cài đặt > Cài đặt trang).
+
+![Screen Shot 2023-02-12 at 23.43.34.png](/images/Screen%20Shot%202023-02-12%20at%2023.43.34.png)
+
+Nhập Google Map API key vào cài đặt và nhấn **Save Changes** (Lưu thay đổi).
+
+Làm tương tự để tìm và cấu hình cài đặt "**YouTube Data API Key**" với Google API key của bạn.
+
+Chúc mừng, bạn đã thiết lập thành công Google API key cho trang MetaFox.

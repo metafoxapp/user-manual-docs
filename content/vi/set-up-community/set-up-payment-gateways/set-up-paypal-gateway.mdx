@@ -1,0 +1,67 @@
+---
+title: Thiết lập cổng PayPal
+---
+
+# Thiết lập cổng PayPal
+
+Hướng dẫn này đi qua cách tích hợp PayPal làm phương thức thanh toán, giúp giao dịch suôn sẻ và an toàn.
+
+#### Yêu cầu trước
+
+Trước khi bắt đầu, bạn cần tạo tài khoản PayPal Business.
+
+## Tạo tài khoản PayPal Business
+
+#### Đăng ký tài khoản PayPal Business
+
+1.  Truy cập [website PayPal](https://www.paypal.com/).
+2.  Đăng ký tài khoản PayPal Business bằng địa chỉ email của bạn.
+3.  Làm theo hướng dẫn để cung cấp thông tin cần thiết và xác minh tài khoản.
+
+Bạn cần hoàn thành quy trình xác minh của PayPal, có thể gồm liên kết tài khoản ngân hàng và xác nhận danh tính.
+
+## Lấy Client ID và Client Secret của PayPal
+
+Các tích hợp PayPal dùng client ID và client secret để xác thực lời gọi API:
+
+-   Client ID định danh một ứng dụng.
+-   Client secret xác thực client ID, vì vậy bạn cần giữ bí mật này an toàn.
+
+Cách lấy client ID và client secret:
+
+1.  Chọn [Log in to Dashboard](https://developer.paypal.com/dashboard/) và đăng nhập hoặc đăng ký.
+2.  Chọn **Apps & Credentials**.
+3.  Tài khoản mới có sẵn Default Application trong phần REST API apps. Để tạo dự án mới, chọn **Create App** với loại **Merchant**.
+4.  Sao chép **Client ID** và **Client Secret** để cấu hình trên trang MetaFox ở bước tiếp theo.
+
+![Screenshot 2023-08-16 at 16.15.09.png](/images/Screenshot%202023-08-16%20at%2016.15.09.png)
+
+Sau khi tạo ứng dụng thành công, ở trang App Details, thêm Webhook với URL **https://yourdomain.com/api/v1/paypal/notify** (thay *yourdomain.com* bằng tên miền thực tế) và chọn **All Events** như ảnh dưới đây.
+
+![Screenshot 2023-10-05 at 11.14.48.png](/images/Screenshot%202023-10-05%20at%2011.14.48.png)
+
+Nhấn nút **Save** trên cửa sổ Add Webhook để hoàn tất thiết lập phía PayPal. Bạn sẽ thấy **Webhook ID** như dưới đây. Hãy lưu giá trị này để cấu hình trên trang MetaFox sau.
+
+![Screenshot 2023-12-01 at 10.19.34.png](/images/Screenshot%202023-12-01%20at%2010.19.34.png)
+
+## Cấu hình tích hợp PayPal trong MetaFox
+
+Đăng nhập vào Trang quản trị của nền tảng MetaFox bằng tài khoản quản trị và vào **App Settings > Payments** (Cài đặt ứng dụng > Thanh toán). Sau đó nhấn tuỳ chọn **Edit** (Sửa) của mục PayPal như dưới đây.
+
+![Screenshot 2023-08-16 at 16.17.30.png](/images/Screenshot%202023-08-16%20at%2016.17.30.png)
+
+Trong cửa sổ **Edit Gateway** (Sửa cổng thanh toán), điền Client ID, Client Secret và Webhook ID đã lấy ở trên. Sau đó lưu thay đổi.
+
+![Screenshot 2023-12-01 at 10.24.35.png](/images/Screenshot%202023-12-01%20at%2010.24.35.png)
+
+Lưu ý cổng PayPal chỉ hiển thị như một lựa chọn thanh toán cho người dùng khi:
+- Cổng thanh toán đã được bật.
+- Tiền tệ dùng trong giao dịch được PayPal hỗ trợ. PayPal hỗ trợ nhiều loại tiền tệ, nhưng bạn cần đảm bảo tiền tệ định dùng tương thích với dịch vụ của PayPal. Xem danh sách tiền tệ được hỗ trợ mới nhất trong tài liệu chính thức của PayPal [tại đây](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/).
+
+## Bật chế độ Sandbox
+
+Để thử thanh toán, bạn có thể thiết lập PayPal ở chế độ Sandbox như sau:
+
+1.  Trong PayPal Developer Dashboard, chuyển sang chế độ Sandbox rồi tạo ứng dụng PayPal.
+2.  Cấu hình Client ID và Client Secret tương ứng của ứng dụng Sandbox cho cổng PayPal.
+3.  Bật cài đặt **Test Mode** (Chế độ thử nghiệm).

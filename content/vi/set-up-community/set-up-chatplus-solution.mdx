@@ -1,0 +1,45 @@
+---
+title: Thiết lập giải pháp ChatPlus
+asIndexPage: true
+---
+
+# Thiết lập giải pháp ChatPlus
+
+ChatPlus là giải pháp giao tiếp trên trang phpFox với các chức năng nhắn tin nâng cao, biểu cảm vui nhộn, tin nhắn thoại, gọi video và nhiều hơn nữa. ChatPlus được hỗ trợ trên cả phiên bản web và ứng dụng di động, giúp người dùng tương tác với nhau thú vị hơn.
+
+Giá trọn gói một lần của giải pháp này ($539) chỉ gồm phần mềm ChatPlus và việc cài đặt. Giá này không gồm phí hạ tầng hằng tháng (máy chủ, dịch vụ) để vận hành tính năng.
+
+Giải pháp ChatPlus gồm 2 phần:
+
+-   **Ứng dụng ChatPlus** được cài trên trang phpFox. Ứng dụng cung cấp các chức năng ChatPlus ở giao diện web, API cho ứng dụng di động và giao tiếp với máy chủ ChatPlus. Ứng dụng này có thể được cài và nâng cấp trong Trang quản trị như các ứng dụng khác trên Cửa hàng ứng dụng phpFox.
+-   **Máy chủ ChatPlus** xử lý và lưu trữ toàn bộ cuộc trò chuyện. Lưu ý xử lý gọi video luôn tốn nhiều CPU. Để tránh ảnh hưởng lớn tới hiệu năng web và ứng dụng di động khi có quá nhiều cuộc gọi video, máy chủ ChatPlus nên được cài trên một máy chủ khác với máy chủ chạy trang phpFox. Xem thêm [Yêu cầu máy chủ ChatPlus](/set-up-community/set-up-chatplus-solution/chatplus-server-requirements/).
+
+### Danh sách tính năng chính
+
+1.  Nhắn tin tức thời nâng cao:
+    1.  Hỗ trợ chat riêng (giữa 2 người dùng) hoặc chat nhóm (nhiều người dùng). Với chat nhóm, người dùng có thể tham gia nhóm riêng tư (cần lời mời) hoặc nhóm công khai.
+    2.  Chia sẻ ảnh, video, GIF, file, emoji và sticker trong cuộc trò chuyện
+    3.  Hỗ trợ gửi tin nhắn thoại (chỉ trên ứng dụng di động)
+    4.  Thả biểu cảm cho tin nhắn
+2.  Tính năng gọi:
+    1.  Hỗ trợ cả gọi thoại và gọi video.
+    2.  Người dùng có thể gọi trực tiếp (2 thành viên) và họp hội nghị (trong nhóm chat).
+3.  Phía quản trị: hỗ trợ nhiều cài đặt chung và cài đặt theo nhóm người dùng để cấu hình ChatPlus trong Trang quản trị. Mọi cài đặt sẽ được đồng bộ với máy chủ ChatPlus.
+    1.  Phần **Quản lý quyền** cho phép quản trị viên cấu hình thành viên có được tạo kênh (nhóm chat), kênh phát sóng, kênh chỉ đọc… hay không.
+    2.  Cài đặt
+        1.  Cấu hình và bảo mật máy chủ ChatPlus và VoIP
+        2.  Bật chat video/thoại
+        3.  Bật chat video/thoại cho kênh (nhóm chat)
+    3.  Cài đặt quyền riêng tư:
+        1.  Chỉ bạn bè: người dùng chỉ chat được với bạn bè
+        2.  Công khai: người dùng chat được với mọi thành viên
+    4.  Cấu hình thông báo đẩy trên ứng dụng di động:
+        1.  Firebase/APN để đẩy thông báo tới thiết bị di động
+
+## Thiết lập ChatPlus
+
+- [Yêu cầu máy chủ ChatPlus](/set-up-community/set-up-chatplus-solution/chatplus-server-requirements/)
+- [Thiết lập máy chủ ChatPlus](/set-up-community/set-up-chatplus-solution/set-up-chatplus-server/)
+- [Thiết lập reverse proxy với Nginx](/set-up-community/set-up-chatplus-solution/set-up-reverse-proxy-with-nginx/)
+- [Cập nhật máy chủ ChatPlus](/set-up-community/set-up-chatplus-solution/update-chatplus-server/)
+- [Thiết lập bot ChatGPT](/set-up-community/set-up-chatplus-solution/set-up-chatgpt-bot/)

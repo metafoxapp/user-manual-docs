@@ -1,0 +1,56 @@
+---
+title: Configurar o processador de pagamentos
+---
+
+# Configurar o processador de pagamentos
+
+Este guia ajuda você a configurar o Stripe como processador de pagamentos do Apple Pay na sua plataforma MetaFox. O Stripe oferece uma solução robusta de processamento de pagamentos que se integra perfeitamente ao Apple Pay, proporcionando aos usuários uma experiência de transação simplificada.
+
+#### Vantagens do processador de pagamentos Stripe
+
+-   Processamento de pagamentos seguro, com recursos de segurança no padrão do setor.
+
+#### Pré-requisitos
+
+Antes de continuar, você precisa de uma conta Stripe ativa. Crie e verifique uma conta Stripe ativa para habilitar o processamento de pagamentos.
+
+## Configurar a conta Stripe
+
+Com a conta Stripe ativa, você precisa:
+
+-   [Ativar o Apple Pay no Stripe](https://support.stripe.com/questions/enable-apple-pay-on-your-stripe-account), se pretende usar o Stripe com o Apple Pay
+
+![Screenshot 2025-04-23 at 10.05.32.png](/images/Screenshot%202025-04-23%20at%2010.05.32.png)
+
+-   Ativar o Google Pay no Stripe, se pretende usar o Stripe com o Google Pay
+
+![Screenshot 2025-04-23 at 10.05.53.png](/images/Screenshot%202025-04-23%20at%2010.05.53.png)
+
+-   [Obter a **Public Key** e a **Secret Key**](https://support.stripe.com/questions/locate-api-keys-in-the-dashboard)
+    -   Guarde essas chaves para configurar o processador de pagamentos no site MetaFox depois.
+-   [Adicionar um webhook](https://stripe.com/docs/webhooks#add-a-webhook-endpoint) como abaixo:
+    -   Use a Endpoint URL ***https://yourdomain.com/api/v1/payment-processor/callback/stripe***. Substitua ***yourdomain.com*** pelo domínio real do seu site MetaFox.
+    -   Ative os seguintes eventos do Stripe: Payment Intent, Customer, Invoice.
+    -   Obtenha o segredo do webhook em **Stripe Dashboard** > **Webhooks settings**: selecione o webhook e copie o segredo para configurar no site MetaFox depois.
+
+Pronto, sua conta Stripe está configurada. Agora vamos configurar o processador de pagamentos para integrá-lo à conta Stripe.
+
+## Configurar o processador de pagamentos Stripe no MetaFox
+
+Entre no AdminCP (Painel de administração) e vá para **App Settings** > **Payment** (Configurações de aplicativos > Pagamento). Depois edite o Apple Pay.
+
+![Screenshot 2023-08-16 at 16.53.29.png](/images/Screenshot%202023-08-16%20at%2016.53.29.png)
+
+No pop-up de edição, clique no link **Click here to setup Payment Processor** (Clique aqui para configurar o processador de pagamentos) para ir à página Manage Processors (Gerenciar processadores). Essa página lista todos os processadores de pagamentos suportados pelo MetaFox.
+
+Clique na opção **Edit** (Editar) do item Stripe, como abaixo.
+
+![Screenshot 2023-08-16 at 16.51.48.png](/images/Screenshot%202023-08-16%20at%2016.51.48.png)
+
+Preencha as configurações Public Key, Secret Key e Webhook Secret com os valores obtidos na etapa anterior. Verifique também se a caixa **Active** (Ativo) está marcada.
+
+![Screenshot 2023-08-16 at 16.52.04.png](/images/Screenshot%202023-08-16%20at%2016.52.04.png)
+
+Depois salve as alterações.
+
+Parabéns! Você configurou o processador de pagamentos Stripe.

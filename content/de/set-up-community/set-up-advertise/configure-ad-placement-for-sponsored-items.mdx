@@ -1,0 +1,19 @@
+---
+title: Werbeplatz für gesponserte Einträge konfigurieren
+---
+
+# Werbeplatz für gesponserte Einträge konfigurieren
+
+Dieser Artikel zeigt dir, wie du einen Werbeplatz für gesponserte Einträge konfigurierst. Angenommen, du möchtest gesponserte Blogs auf der Seite Video - Home anzeigen. Mit den folgenden Schritten fügst du der Seite Video Home einen Block hinzu und konfigurierst ihn für gesponserte Blogs.
+
+-   Melde dich mit einem Super-Administrator- oder Admin-Konto auf deiner MetaFox-Website an. Gehe dann zur Seite Video - Home und aktiviere den **Editor Mode** (Editormodus). Wähle **Edit Page Content** (Seiteninhalt bearbeiten), da der Block nur auf der Seite Video Home erscheinen soll. Für alle Seiten verwendest du **Edit Site Content** (Website-Inhalt bearbeiten).
+-   Klicke im Bereich ***main*** auf das Symbol **Plus**, um dort einen Block hinzuzufügen, denn die gesponserten Blogs sollen im Hauptinhalt der Seite erscheinen.
+-   Suche im Formular **Add Block** (Block hinzufügen) nach *Browse Blogs* und klicke auf **Add Block**.
+-   Konfiguriere den Block Browse Blogs dann wie folgt:
+    -   Titel: `Sponsored Blogs`
+    -   Wähle im Bereich Container Type unter Grid Item Style `Blog - Main Card`.
+    -   Trage im Bereich Data Source unter API URL `/blog` und unter Sort & Filter `view=sponsor&limit=3` ein. Damit zeigt der Block 3 gesponserte Blogs.
+-   Klicke dann auf **Add** (Hinzufügen), um den Block hinzuzufügen.
+-   Speichere zum Schluss die Änderungen im Editor Mode und veröffentliche das Layout (Publish Layout), um das Web-Frontend neu zu erstellen.
+
+Glückwunsch. Du hast einen neuen Werbeplatz für gesponserte Einträge auf der Seite Video Home eingerichtet. Auf dieselbe Weise kannst du Werbeplätze auf anderen Seiten deiner MetaFox-Website hinzufügen.

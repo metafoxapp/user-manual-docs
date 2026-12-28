@@ -1,0 +1,100 @@
+---
+title: Tối ưu cài đặt PHP
+---
+
+# Tối ưu cài đặt PHP
+
+Bạn cần tối ưu một số cài đặt PHP để có thể tải lên file lớn hơn, phục vụ nhiều kết nối cùng lúc hơn…, gồm:
+
+-   Tăng thời gian thực thi
+    -   Tham số PHP max\_execution\_time mặc định là 30 giây. Giá trị khuyến nghị cho trang phpFox là 60 giây.
+-   Tăng dung lượng tải lên tối đa
+    -   Dung lượng tải lên tối đa bị giới hạn bởi 2 tham số PHP: post\_max\_size và upload\_max\_filesize. Giá trị mặc định của PHP là 2 MB cho upload\_max\_filesize và 8 MB cho post\_max\_size. Bạn nên tăng 2 tham số này lên mức phù hợp, đặc biệt nếu trang phpFox cho phép tải video lên.
+
+Nói chung, các cài đặt PHP này được cấu hình trên máy chủ. Nếu bạn KHÔNG quen quản lý máy chủ, chúng tôi khuyên bạn nên nhờ nhà cung cấp hosting hoặc kỹ thuật viên hỗ trợ cấu hình.
+
+Trong hướng dẫn này, chúng tôi trình bày cách cập nhật trên cả máy chủ Nginx và Apache.
+
+# Máy chủ Nginx
+
+## Sửa php.ini
+
+Trên CentOS: php.ini nằm ở */etc/php.ini*
+
+Trên Ubuntu: php.ini nằm ở */etc/php/8.1/fpm/php.ini* (trong đó 8.1 là phiên bản PHP cài trên máy chủ)
+
+```ini
+max_execution_time = 3000
+post_max_size = 20M
+upload_max_filesize = 20M
+```
+
+*(Tăng thời gian thực thi PHP lên 3000 giây, dung lượng tải lên tối đa 20M)*
+
+## Sửa cấu hình Nginx
+
+Trong file cấu hình Nginx của trang, thêm dòng **fastcgi\_read\_timeout 3000;** như sau:
+
+```nginx
+location ~ \.php$ {
+     try_files $uri =404;
+     fastcgi_split_path_info ^(.+\.php)(/.+)$;
+     fastcgi_pass 127.0.0.1:9000;
+     fastcgi_index index.php;
+     fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+     include fastcgi_params;
+     fastcgi_read_timeout 3000;
+}
+```
+
+*(Tăng thời gian chờ request lên 3000 giây.)* Chỉ cần thêm dòng **fastcgi\_read\_timeout 3000;**, giữ nguyên các cấu hình mặc định khác.
+
+Mặc định, file cấu hình Nginx nằm ở */etc/nginx/nginx.conf* (CentOS) hoặc */etc/nginx/sites-available/default* (Ubuntu).
+
+## Tải lại Nginx và PHP
+
+Chạy các lệnh sau:
+
+```bash
+systemctl restart nginx
+
+#CentOS
+systemctl restart php-fpm
+
+#Ubuntu (which 8.1 is php version)
+systemctl restart php8.1-fpm
+```
+
+## Kiểm tra kết quả
+
+Kiểm tra trong phpinfo
+
+![check-result.png](/images/check-result.png)
+
+# Máy chủ Apache
+
+## Sửa php.ini
+
+Trên CentOS: php.ini nằm ở */etc/php.ini*
+
+Trên Ubuntu: php.ini nằm ở */etc/php/8.1/apache2/php.ini* (trong đó **8.1** là phiên bản PHP cài trên máy chủ)
+
+```ini
+max_execution_time = 3000
+post_max_size = 20M
+upload_max_filesize = 20M
+```
+
+*(Tăng thời gian thực thi PHP lên 3000 giây, dung lượng tải lên tối đa 20M)*
+
+## Tải lại Apache
+
+Chạy các lệnh sau:
+
+```bash
+#CentOS
+systemctl restart httpd
+
+#Ubuntu
+systemctl restart apache2
+```

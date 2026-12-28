@@ -1,0 +1,62 @@
+---
+title: Chuẩn bị cài đặt trên máy chủ LAMP
+---
+
+# Chuẩn bị cài đặt trên máy chủ LAMP
+
+Giả sử máy chủ của bạn đã đáp ứng [Yêu cầu hệ thống của MetaFox](/getting-started/system-requirements). Bài viết này hướng dẫn các bước chuẩn bị để cài MetaFox trên máy chủ thông thường dùng LAMP (Apache2, PHP và MySQL), gồm:
+
+1.  Tải mã nguồn MetaFox lên máy chủ
+2.  Cấu hình quyền cho các thư mục
+3.  Tạo cơ sở dữ liệu và người dùng cơ sở dữ liệu
+
+## Tải mã nguồn MetaFox lên máy chủ
+
+Bạn có thể tải file zip của phiên bản MetaFox mới nhất trong [Khu vực khách hàng](https://clients.phpfox.com/) và giải nén trên máy của mình vào thư mục */path/to/metafox*.
+
+![Screen Shot 2023-02-12 at 23.23.11.png](/images/Screen%20Shot%202023-02-12%20at%2023.23.11.png)
+
+Sau đó, giải nén file ***/path/to/metafox/upload.zip***, bạn sẽ thấy cấu trúc mã nguồn như sau trong thư mục **upload**.
+
+![Screen Shot 2022-10-28 at 14.33.31.png](/images/Screen%20Shot%202022-10-28%20at%2014.33.31.png)
+
+Tiếp theo, tải TẤT CẢ thư mục và file trong thư mục **upload** lên thư mục webroot của máy chủ web. Thông thường, thư mục webroot có tên **public\_html**.
+
+-   Nếu không chắc thư mục webroot nằm ở đâu, hãy hỏi nhà cung cấp hosting hoặc quản trị viên hệ thống.
+-   Để tránh lỗi không mong muốn khi tải mã nguồn lên, bạn nên tải file ***upload.zip*** lên máy chủ rồi giải nén vào thư mục webroot.
+
+Để dễ giải thích, từ đây chúng ta giả sử thư mục webroot là /home/metafox/public\_html.
+
+## Tạo file .htaccess
+
+Sau khi giải nén toàn bộ mã nguồn vào /home/metafox/public\_html, hãy vào thư mục /home/metafox/public\_html và sao chép nội dung của *htaccess.example* vào file *.htaccess* có sẵn.
+
+Nếu chưa có file .htaccess, bạn chỉ cần đổi tên ***htaccess.example*** thành ***.htaccess***.
+
+## Cấu hình quyền cho các thư mục
+
+Bạn cần cấp quyền ghi cho các thư mục sau:
+
+-   storage/\* (đệ quy)
+-   public/\* (đệ quy)
+-   bootstrap/cache/\* (đệ quy)
+-   config/\* (đệ quy)
+
+## Tạo cơ sở dữ liệu và người dùng cơ sở dữ liệu
+
+Bước tiếp theo là chuẩn bị người dùng cơ sở dữ liệu và cơ sở dữ liệu cho trang MetaFox. Có nhiều cách để làm việc này trên máy chủ. Nhà cung cấp hosting thường có công cụ quản lý máy chủ như cPanel, Plesk, DirectAdmin…
+
+-   [cPanel](https://support.cpanel.net/hc/en-us/articles/360057550753-How-to-create-a-database-and-database-user-in-cPanel)
+-   [Plesk](https://www.plesk.com/kb/support/how-to-create-a-database-in-plesk-2/)
+
+Nếu hosting của bạn dùng công cụ quản lý khác, họ thường có hướng dẫn chi tiết cho việc này. Nếu không biết cách tạo cơ sở dữ liệu, hãy liên hệ bộ phận hỗ trợ của nhà cung cấp hosting.
+
+Hãy ghi lại các thông tin sau khi hoàn tất bước này:
+
+-   Máy chủ cơ sở dữ liệu (nếu cơ sở dữ liệu nằm cùng máy chủ thì là **localhost**)
+-   Tên cơ sở dữ liệu
+-   Người dùng cơ sở dữ liệu
+-   Mật khẩu
+-   Cổng (mặc định 3306 với MySQL và 5432 với Postgres)
+
+Chúc mừng! Bạn đã hoàn tất các bước chuẩn bị và sẵn sàng cài đặt trang.
